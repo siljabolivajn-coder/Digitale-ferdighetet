@@ -1,6 +1,6 @@
 # Digitale ferdigheter
 
-En øvingsside for alle som en gang har tenkt «Årh! Hvordan var det jeg gjorde det igjen?!»
+En øvingsside for alle som en gang har tenkt «Årh! Hvordan var det jeg gjorde det igjen?!», eller "Dette må jeg kunne."
 
 Interaktive øvelser der elevene øver i en trygg øvingsmaskin i nettleseren:
 
