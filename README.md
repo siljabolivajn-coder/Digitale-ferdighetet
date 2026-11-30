@@ -11,4 +11,4 @@ Interaktive øvelser der elevene øver i en trygg øvingsmaskin i nettleseren:
 
 **Åpne nettsiden:** https://siljabolivajn-coder.github.io/Digitale-ferdighetet/
 
-Laget av Silja Nordvik.
+Laget av Silja Nordvik ved Sauda vgs. 
