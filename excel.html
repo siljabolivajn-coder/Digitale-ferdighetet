@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="nb" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kom i gang med Excel</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="author" content="Silja Nordvik">
+<!-- Laget av Silja Nordvik ved Sauda vgs. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Carlito:wght@400;700&display=swap">
+<style>
+/* Layout: workbook header, then the practice screen beside a mission panel, then reference cards */
+:root{
+  --bg:#eef1ed; --surface:#ffffff; --ink:#17212a; --muted:#55626c; --line:#d3dbd4;
+  --accent:#0e6b62; --accent-ink:#ffffff; --accent-soft:#d8ece8; --mark:#f6d455; --done:#2c8548;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+  /* practice screen keeps a fixed light look, like a real monitor */
+  --x-green:#217346; --x-green2:#185c37; --x-rib:#f3f3f3; --x-line:#dadada; --x-grid:#e1e1e1; --x-head:#f3f3f3; --x-sel:#217346; --x-selbg:rgba(33,115,70,.12);
+  color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11171b; --surface:#1a2228; --ink:#e7edf0; --muted:#9aa8b1; --line:#2b363d;
+  --accent:#4fbfb2; --accent-ink:#0b1a18; --accent-soft:#183a36; --mark:#e3bd38; --done:#5cc27c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11171b; --surface:#1a2228; --ink:#e7edf0; --muted:#9aa8b1; --line:#2b363d;
+  --accent:#4fbfb2; --accent-ink:#0b1a18; --accent-soft:#183a36; --mark:#e3bd38; --done:#5cc27c; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+.wrap{max-width:1480px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 48px}
+header.top{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:end;justify-content:space-between;margin-bottom:22px}
+.eyebrow{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+h1.pt{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4.2vw,3.1rem);line-height:1.05;margin:.2em 0 .25em;text-wrap:balance}
+h1.pt .hl{background:linear-gradient(transparent 58%,var(--mark) 58%,var(--mark) 92%,transparent 92%);padding:0 .08em}
+.lead{max-width:64ch;margin:0;color:var(--muted)}
+.osbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700;font-size:.92rem}
+.seg{display:inline-flex;background:var(--surface);border:1.5px solid var(--line);border-radius:11px;padding:3px;gap:3px}
+.seg button{font:inherit;border:0;background:none;color:var(--ink);padding:7px 14px;border-radius:8px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.narrow-note{display:none;font-size:.88rem;color:var(--muted);margin:0 0 12px}
+@media (max-width:900px){.narrow-note{display:block}}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+@media (max-width:1180px){.work{grid-template-columns:minmax(0,1fr)}.panel{order:-1;position:static!important}}
+.stage{overflow-x:auto;border-radius:14px;min-width:0}
+.bezel{min-width:900px;background:#1d2329;padding:12px 12px 26px;border-radius:14px;position:relative}
+.bezel::after{content:"";position:absolute;left:50%;bottom:9px;width:44px;height:6px;margin-left:-22px;border-radius:3px;background:#3a434b}
+.panel{position:sticky;top:max(16px,env(safe-area-inset-top,0px));background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.prog{display:flex;flex-direction:column;gap:6px;font-size:.85rem;color:var(--muted)}
+.prog b{color:var(--ink)}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .4s}
+.now{background:var(--accent-soft);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.now h2{font-family:var(--display);font-weight:800;font-size:1.3rem;line-height:1.15;margin:0;text-wrap:balance}
+.now p{margin:0;font-size:.95rem}
+.now.pop{animation:pop .6s ease}
+@keyframes pop{0%{transform:scale(.96);background:var(--mark)}100%{transform:none}}
+.hintbtn{align-self:start;font:inherit;font-size:.88rem;font-weight:700;background:var(--surface);color:var(--accent);border:1.5px solid var(--accent);border-radius:8px;padding:6px 12px;cursor:pointer}
+.hint{font-size:.92rem;background:var(--surface);border-radius:8px;padding:10px 12px;border-left:4px solid var(--mark)}
+kbd{font-family:var(--body);font-size:.82em;font-weight:700;border:1px solid var(--line);border-bottom-width:2.5px;border-radius:5px;padding:1px 6px;background:var(--bg);color:var(--ink);white-space:nowrap}
+code{font-family:ui-monospace,"Cascadia Mono",Menlo,monospace;font-size:.88em;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.mlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;font-size:.86rem}
+.mlist li{display:grid;grid-template-columns:24px 1fr;gap:8px;align-items:start;padding:4px 6px;border-radius:7px;color:var(--muted)}
+.mlist li .n{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:.72rem;font-weight:700}
+.mlist li.done{color:var(--ink)}
+.mlist li.done .n{background:var(--done);border-color:var(--done);color:#fff}
+.mlist li.cur{background:var(--accent-soft);color:var(--ink);font-weight:700}
+.mlist li.cur .n{border-color:var(--accent);color:var(--accent)}
+.reset{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.85rem;color:var(--muted)}
+.reset button{font:inherit;font-size:.85rem;background:none;border:1px solid var(--line);color:var(--ink);border-radius:7px;padding:5px 10px;cursor:pointer}
+.reset button.warn{border-color:#c0392b;color:#c0392b}
+.fin{display:flex;flex-direction:column;gap:8px;background:var(--mark);color:#1f1a05;border-radius:12px;padding:18px}
+.fin h2{font-family:var(--display);font-weight:800;font-size:1.5rem;margin:0}
+.fin p{margin:0}
+.ref{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;margin-top:28px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;min-width:0}
+.card h3{font-family:var(--display);font-weight:800;font-size:1.25rem;margin:0 0 12px}
+.card table{width:100%;border-collapse:collapse;font-size:.93rem}
+.card td{padding:6px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.card td:last-child{text-align:right;padding-left:12px}
+.card td:first-child code{white-space:nowrap}
+dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:8px 14px;font-size:.93rem}
+dt{font-weight:700}
+dd{margin:0;color:var(--muted)}
+.teacher{margin-top:20px;font-size:.85rem;color:var(--muted);max-width:90ch}
+.creator{margin-top:12px;font-size:.88rem;color:var(--muted)}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+
+/* ================= practice screen ================= */
+.screen{position:relative;height:680px;border-radius:6px;overflow:hidden;color:#1b1b1b;font-size:12.5px;line-height:1.35;display:flex;flex-direction:column;outline:0}
+.screen.win{font-family:"Segoe UI",system-ui,sans-serif;background:linear-gradient(160deg,#5b93d6,#1d4f9b)}
+.screen.mac{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;background:linear-gradient(170deg,#3e5aa8,#b0679b)}
+.screen button,.screen select,.screen input{font:inherit;color:inherit}
+.screen button{cursor:pointer}
+.screen svg{display:block}
+.mbar{height:24px;flex:none;background:rgba(240,238,246,.9);display:flex;align-items:center;gap:2px;padding:0 8px;font-size:12.5px;user-select:none}
+.mbar span{padding:2px 9px}
+.mbar .r{margin-left:auto}
+.xwin{flex:1;min-height:0;display:flex;flex-direction:column;background:#fff}
+.mac .xwin{margin:5px 8px 70px;border-radius:9px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.qat{display:inline-flex;gap:2px;margin-left:4px}
+.qat button{border:0;background:none;color:inherit;font-size:16px;line-height:1;width:28px;height:26px;border-radius:4px;cursor:pointer;display:grid;place-items:center}
+.qat button:hover{background:rgba(255,255,255,.2)}
+.mac .qat button:hover{background:rgba(0,0,0,.08)}
+.qat button.off{opacity:.45}
+.xtb{height:32px;flex:none;display:flex;align-items:center;gap:10px;padding:0 10px;background:var(--x-green);color:#fff;position:relative;user-select:none}
+.mac .xtb{background:#f3f3f5;color:#333}
+.xtb .title{position:absolute;left:0;right:0;text-align:center;pointer-events:none;font-size:12px}
+.lights{display:flex;gap:7px;margin-right:8px}
+.lights i{width:12px;height:12px;border-radius:50%;display:block}
+.lights i:nth-child(1){background:#ff5f57}.lights i:nth-child(2){background:#febc2e}.lights i:nth-child(3){background:#28c840}
+.aus{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600}
+.sw{width:28px;height:15px;border-radius:8px;background:#fff;position:relative;display:inline-block}
+.sw::after{content:"";position:absolute;top:2.5px;left:15px;width:10px;height:10px;border-radius:50%;background:var(--x-green)}
+.mac .sw{background:var(--x-green)}.mac .sw::after{background:#fff}
+.wctl{margin-left:auto;display:flex;gap:22px;padding-right:6px;font-size:12px}
+.rtabs{flex:none;display:flex;gap:2px;padding:0 6px;background:var(--x-green);user-select:none}
+.mac .rtabs{background:#f3f3f5;border-bottom:1px solid #e1e1e5}
+.rtabs button{border:0;background:none;color:#fff;padding:6px 12px;border-radius:4px 4px 0 0}
+.mac .rtabs button{color:#333}
+.rtabs button:hover{background:rgba(255,255,255,.16)}
+.mac .rtabs button:hover{background:rgba(0,0,0,.05)}
+.rtabs button.on{background:var(--x-rib);color:var(--x-green);font-weight:600}
+.mac .rtabs button.on{background:none;box-shadow:inset 0 -2px 0 var(--x-green);color:var(--x-green)}
+.ribbon{flex:none;height:84px;background:var(--x-rib);border-bottom:1px solid var(--x-line);display:flex;align-items:stretch;padding:6px 8px 0;user-select:none;overflow:hidden}
+.rg{display:flex;flex-direction:column;justify-content:space-between;padding:0 9px;border-right:1px solid #d6d6d6}
+.rg .rows{display:flex;flex-direction:column;gap:4px}
+.rg .row{display:flex;gap:2px;align-items:center}
+.rg .lbl{text-align:center;font-size:10.5px;color:#666;padding:2px 0 3px;white-space:nowrap}
+.rb{border:1px solid transparent;background:none;border-radius:3px;min-width:26px;height:26px;padding:0 5px;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
+.rb:hover{background:#e3e3e3;border-color:#c8c8c8}
+.rb.on{background:#cde3d6;border-color:#9cc5ad}
+.rb svg{width:16px;height:16px}
+.rb.big{flex-direction:column;height:56px;min-width:54px;font-size:11px;gap:3px;padding:2px 6px;line-height:1.15}
+.rb.big svg{width:24px;height:24px}
+.rsel{height:24px;border:1px solid #c8c8c8;border-radius:3px;background:#fff;padding:0 4px;font-size:12px}
+.fbar{flex:none;height:30px;display:flex;align-items:center;gap:6px;padding:0 6px;border-bottom:1px solid var(--x-line);background:#fff}
+.namebox{width:84px;height:22px;border:1px solid #c8c8c8;border-radius:3px;padding:0 6px;font-size:12px;color:#111;background:#fff}
+.fx{color:#777;font-style:italic;font-family:Georgia,serif;padding:0 6px;border-left:1px solid #ddd;border-right:1px solid #ddd}
+#fbin{flex:1;height:22px;border:1px solid transparent;padding:0 6px;font-size:12.5px;color:#111;background:#fff;font-family:Calibri,Carlito,Arial,sans-serif}
+#fbin:focus{outline:0;border-color:var(--x-green)}
+.gridwrap{flex:1;min-height:0;overflow:auto;position:relative;background:#fff;user-select:none;-webkit-user-select:none}
+table.xg{border-collapse:collapse;table-layout:fixed;font-family:Calibri,Carlito,Arial,sans-serif;font-size:13px}
+.xg th{background:var(--x-head);color:#444;font-weight:400;font-size:11.5px;border:1px solid #d4d4d4;height:22px;position:relative;font-family:"Segoe UI",-apple-system,sans-serif}
+.xg th.hl{background:#d2e7d9;color:var(--x-green2);font-weight:600;border-bottom-color:var(--x-green)}
+.xg th.rh.hl{border-right-color:var(--x-green);border-bottom-color:#d4d4d4}
+.xg th.corner{background:#e6e6e6}
+.xg td{border:1px solid var(--x-grid);height:22px;padding:0;position:relative;vertical-align:middle;overflow:visible;cursor:cell}
+.xg td.clip{overflow:hidden}
+.cv{height:21px;line-height:21px;padding:0 4px;white-space:nowrap;position:relative}
+.cv.num{text-align:right}
+.rsz{position:absolute;right:-3px;top:0;bottom:0;width:6px;cursor:col-resize;z-index:2}
+.selbox{position:absolute;border:2px solid var(--x-sel);background:var(--x-selbg);pointer-events:none;z-index:3}
+.selbox .act{position:absolute;background:#fff;mix-blend-mode:normal}
+.fillh{position:absolute;width:7px;height:7px;background:var(--x-sel);border:1px solid #fff;z-index:5;cursor:crosshair}
+.fillprev{position:absolute;border:1.5px dashed #666;pointer-events:none;z-index:4}
+.refbox{position:absolute;border:2px dashed #1f6fd1;pointer-events:none;z-index:4}
+#cedit{position:absolute;z-index:6;border:2px solid var(--x-sel);padding:0 3px;font-family:Calibri,Carlito,Arial,sans-serif;font-size:13px;color:#111;background:#fff;outline:0;box-shadow:0 2px 6px rgba(0,0,0,.2);user-select:text;-webkit-user-select:text}
+.stabs{flex:none;height:30px;display:flex;align-items:stretch;gap:0;background:#f3f3f3;border-top:1px solid var(--x-line);padding-left:8px;user-select:none}
+.stabs button{border:0;background:none;padding:0 16px;border-right:1px solid #ddd;color:#444}
+.stabs button:hover{background:#e8e8e8}
+.stabs button.on{background:#fff;color:var(--x-green);font-weight:700;box-shadow:inset 0 -3px 0 var(--x-green)}
+.stabs .add{font-size:16px;color:#666;padding:0 12px}
+.xstat{height:24px;flex:none;background:#f3f3f3;color:#444;display:flex;align-items:center;gap:18px;padding:0 12px;font-size:11.5px;border-top:1px solid var(--x-line);user-select:none}
+.xstat .r{margin-left:auto;display:flex;gap:16px}
+.taskbar{height:40px;flex:none;background:rgba(232,238,245,.95);display:flex;align-items:center;justify-content:center;gap:8px;position:relative}
+.taskbar span.ic{width:26px;height:26px;border-radius:6px;display:block}
+.taskbar .clock{position:absolute;right:12px;text-align:right;font-size:11px;line-height:1.25}
+.dock{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);padding:6px 10px;background:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.45);border-radius:16px;display:flex;gap:8px}
+.dock span{width:42px;height:42px;border-radius:10px;display:block}
+.menu{position:absolute;z-index:30;min-width:200px;background:#fafafa;border:1px solid #cfcfcf;border-radius:7px;box-shadow:0 10px 30px rgba(0,0,0,.22);padding:4px;display:flex;flex-direction:column;user-select:none}
+.menu button{border:0;background:none;text-align:left;padding:6px 12px;border-radius:4px;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.menu button:hover{background:#e2efe7}
+.mac .menu button:hover{background:#0a63d8;color:#fff}
+.menu .mh{font-size:11px;color:#777;padding:6px 12px 2px;font-weight:600}
+.menu .sw2{width:16px;height:16px;border:1px solid #aaa;display:inline-block}
+.pal{display:grid;grid-template-columns:repeat(6,22px);gap:4px;padding:6px 10px 10px}
+.pal button{width:22px;height:22px;border:1px solid #aaa;padding:0;border-radius:2px}
+.pal button:hover{outline:2px solid #333}
+#toasts{position:absolute;left:0;right:0;top:150px;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;z-index:60}
+.toast{background:rgba(28,32,36,.92);color:#fff;padding:9px 16px;border-radius:8px;font-size:13px;max-width:70%;text-align:center;animation:tin .25s ease}
+.toast.ok{background:#1e7a3e}
+@keyframes tin{from{opacity:0;transform:translateY(-6px)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a href="index.html" style="display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.92rem;color:var(--accent);text-decoration:none;margin-bottom:10px">← Alle øvelser</a>
+  <header class="top">
+    <div>
+      <div class="eyebrow">Digitale ferdigheter · Excel</div>
+      <h1 class="pt">Kom i gang med <span class="hl">Excel</span></h1>
+      <p class="lead">Lær å finne frem i et regneark, lage et budsjett for klasseturen med formler, og sette opp en ryddig timeplan. Løs oppdragene ett for ett. Du kan ikke ødelegge noe her.</p>
+    </div>
+    <div class="osbar">Hva slags maskin har du?
+      <div class="seg" role="group" aria-label="Velg maskin"><button data-os="win" aria-pressed="false">PC</button><button data-os="mac" aria-pressed="false">Mac</button></div>
+    </div>
+  </header>
+  <p class="narrow-note">Øvelsen fungerer best på en datamaskin med mus og tastatur. Skjermen under kan skyves sidelengs.</p>
+  <div class="work">
+    <div class="stage"><div class="bezel"><div class="screen" id="screen" tabindex="0"></div></div></div>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+  <section class="ref">
+    <div class="card">
+      <h3>Ord du bør kunne</h3>
+      <dl>
+        <dt>Celle</dt><dd>En rute i regnearket. Den har et navn, for eksempel B5.</dd>
+        <dt>Kolonne</dt><dd>Loddrett, merket med bokstaver: A, B, C …</dd>
+        <dt>Rad</dt><dd>Vannrett, merket med tall: 1, 2, 3 …</dd>
+        <dt>Område</dt><dd>Flere celler sammen, for eksempel B4:B7 (fra B4 til B7).</dd>
+        <dt>Formel</dt><dd>En utregning. Starter alltid med <code>=</code>.</dd>
+        <dt>Fyllhåndtak</dt><dd>Den lille firkanten nede til høyre i den markerte cellen. Dra i den for å fylle ut.</dd>
+        <dt>Ark</dt><dd>En side i regnearket. Fanene ligger nederst.</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h3>Nyttige formler</h3>
+      <table>
+        <tr><td><code>=SUMMER(B4:B7)</code></td><td>Legger sammen B4 til B7</td></tr>
+        <tr><td><code>=GJENNOMSNITT(B4:B7)</code></td><td>Gjennomsnittet</td></tr>
+        <tr><td><code>=MAKS(B4:B7)</code></td><td>Det største tallet</td></tr>
+        <tr><td><code>=MIN(B4:B7)</code></td><td>Det minste tallet</td></tr>
+        <tr><td><code>=B8/B10</code></td><td>Deler B8 på B10</td></tr>
+        <tr><td><code>=B4*12</code></td><td>Ganger B4 med 12</td></tr>
+      </table>
+    </div>
+    <div class="card"><h3>Hurtigtaster</h3><table id="keys"></table></div>
+  </section>
+  <p class="teacher">Til læreren: Øvingsversjonen av Excel er forenklet. Den bruker norske funksjonsnavn (SUMMER, GJENNOMSNITT, MAKS, MIN) og semikolon mellom argumenter, slik norsk Excel gjør. Angre-knappen øverst til venstre (og Ctrl + Z) husker de siste 50 stegene. Fremgangen lagres ikke. Hver gang siden åpnes eller lastes inn på nytt, starter alle oppgavene fra begynnelsen. Nettleserens automatiske oversettelse er slått av på denne siden, slik at elevene ser de samme norske ordene som på skolens maskiner.</p>
+  <p class="creator">Laget av <b>Silja Nordvik</b> ved Sauda vgs.</p>
+</div>
+
+<script>
+/* ---------- data ---------- */
+const COLS=8,ROWS=16,LET="ABCDEFGH";
+const key=(c,r)=>LET[c]+(r+1);
+const parseKey=k=>{const m=/^([A-H])([0-9]+)$/.exec(k.toUpperCase());if(!m)return null;const r=+m[2]-1;if(r<0||r>=ROWS)return null;return {c:LET.indexOf(m[1]),r}};
+function mkSheet(name,cells,w){const s={name,cells:{},colW:w||Array(COLS).fill(72)};for(const k in cells)s.cells[k]={raw:cells[k]};return s}
+function fresh(){
+  const bud=mkSheet("Budsjett",{A3:"Utgift",B3:"Beløp",A4:"Buss",B4:"4500",A5:"Overnatting",B5:"12000",A6:"Mat",A7:"Aktiviteter",B7:"2500",A8:"Totalt",A10:"Antall elever",B10:"25",A11:"Per elev"});
+  ["A3","B3","A8"].forEach(k=>bud.cells[k].b=true);
+  const tp=mkSheet("Timeplan",{A1:"Tid",B1:"Mandag",
+    A2:"08.15–09.00",B2:"Norsk",C2:"Matematikk",D2:"Engelsk",E2:"Naturfag",F2:"Norsk",
+    A3:"09.05–09.50",B3:"Matematikk",C3:"Norsk",D3:"Samfunnsfag",E3:"Matematikk",F3:"Engelsk",
+    A4:"10.05–10.50",B4:"Engelsk",C4:"Kroppsøving",D4:"Norsk",E4:"Samfunnsfag",F4:"Naturfag",
+    A5:"10.50–11.20",B5:"Lunsj",C5:"Lunsj",D5:"Lunsj",E5:"Lunsj",F5:"Lunsj",
+    A6:"11.20–12.05",B6:"Naturfag",C6:"Kroppsøving",D6:"Matematikk",E6:"Engelsk",F6:"Valgfag",
+    A7:"12.15–13.00",B7:"Samfunnsfag",C7:"Engelsk",D7:"Naturfag",E7:"Norsk",F7:"Valgfag"},[92,92,92,92,92,92,72,72]);
+  return {os:/Mac/.test(navigator.userAgent)?"mac":"win",m:0,flags:{},tab:"hjem",sheets:[bud,tp],si:0,anc:{c:0,r:0},foc:{c:0,r:0}};
+}
+let S=fresh();
+const ui={edit:null,menu:null,hint:false,resetAsk:false,drag:null,fill:null,rsz:null,refIns:null};
+const MAC=()=>S.os==="mac";const MOD=()=>MAC()?"⌘":"Ctrl";
+const sh=()=>S.sheets[S.si];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const cell=(k,s=sh())=>s.cells[k]||(s.cells[k]={raw:""});
+const peek=(k,s=sh())=>s.cells[k];
+
+/* ---------- formulas ---------- */
+function parseNum(s){const t=String(s).replace(/\s|kr/gi,"");if(/^-?\d+([.,]\d+)?%$/.test(t))return parseFloat(t.replace(",","."))/100;if(/^-?\d+([.,]\d+)?$/.test(t))return parseFloat(t.replace(",","."));return null}
+class XErr{constructor(c){this.code=c}}
+function val(k,s=sh(),stack=new Set()){
+  const c=s.cells[k];if(!c||c.raw==="")return "";
+  if(c.raw[0]!=="="){const n=parseNum(c.raw);return n===null?c.raw:n}
+  if(stack.has(k))return "#REF!";stack.add(k);
+  try{const v=evalF(c.raw.slice(1),s,stack);stack.delete(k);return v}catch(e){stack.delete(k);return e instanceof XErr?e.code:"#NAVN?"}
+}
+const FN={SUMMER:a=>a.reduce((x,y)=>x+y,0),SUM:a=>a.reduce((x,y)=>x+y,0),GJENNOMSNITT:a=>{if(!a.length)throw new XErr("#DIV/0!");return a.reduce((x,y)=>x+y,0)/a.length},AVERAGE:a=>FN.GJENNOMSNITT(a),MAKS:a=>a.length?Math.max(...a):0,MAX:a=>FN.MAKS(a),MIN:a=>a.length?Math.min(...a):0,ANTALL:a=>a.length,COUNT:a=>a.length};
+function evalF(src,s,stack){
+  const toks=[];let i=0;const t=src.toUpperCase();
+  while(i<t.length){const ch=t[i];
+    if(ch===" "){i++;continue}
+    let m;
+    if((m=/^[A-H][0-9]{1,2}:[A-H][0-9]{1,2}/.exec(t.slice(i)))){toks.push({k:"rng",v:m[0]});i+=m[0].length;continue}
+    if((m=/^[A-ZÆØÅ]+(?=\()/.exec(t.slice(i)))){toks.push({k:"fn",v:m[0]});i+=m[0].length;continue}
+    if((m=/^[A-H][0-9]{1,2}(?![0-9A-Z])/.exec(t.slice(i)))){toks.push({k:"ref",v:m[0]});i+=m[0].length;continue}
+    if((m=/^\d+(,\d+|\.\d+)?/.exec(t.slice(i)))){toks.push({k:"num",v:m[0].replace(",",".")});i+=m[0].length;continue}
+    if("+-*/^()".includes(ch)){toks.push({k:"op",v:ch==="^"?"**":ch});i++;continue}
+    if(ch===";"){toks.push({k:"sep",v:","});i++;continue}
+    throw new XErr("#NAVN?");
+  }
+  const num=k=>{const v=val(k,s,stack);if(typeof v==="string"&&v.startsWith("#"))throw new XErr(v);if(v==="")return 0;if(typeof v!=="number")throw new XErr("#VERDI!");return v};
+  const rng=r=>{const [a,b]=r.split(":").map(parseKey);if(!a||!b)throw new XErr("#REF!");const out=[];for(let rr=Math.min(a.r,b.r);rr<=Math.max(a.r,b.r);rr++)for(let cc=Math.min(a.c,b.c);cc<=Math.max(a.c,b.c);cc++){const v=val(key(cc,rr),s,stack);if(typeof v==="string"&&v.startsWith("#"))throw new XErr(v);if(typeof v==="number")out.push(v)}return out};
+  let js="";
+  for(const tk of toks){
+    if(tk.k==="num")js+=tk.v;
+    else if(tk.k==="ref"){if(!parseKey(tk.v))throw new XErr("#REF!");js+=`N("${tk.v}")`}
+    else if(tk.k==="rng")js+=`R("${tk.v}")`;
+    else if(tk.k==="fn"){if(!FN[tk.v])throw new XErr("#NAVN?");js+=`F.${tk.v}`}
+    else js+=tk.v;
+  }
+  if(!js)throw new XErr("#NAVN?");
+  const A=(...xs)=>xs.flat();
+  let v;
+  v=evalJS(js,num,rng,A);
+  if(!isFinite(v))throw new XErr("#DIV/0!");
+  return Math.round(v*1e10)/1e10;
+}
+function evalJS(js,N,R,A){
+  /* rewrite F.NAME(A ... ) into F.NAME(A(...)) by tracking parentheses */
+  let out="",depth=0;const stack=[];
+  for(let i=0;i<js.length;i++){
+    if(js.startsWith("F.",i)){const m=/^F\.(\w+)\(/.exec(js.slice(i));if(!m)throw new XErr("#NAVN?");out+=`F.${m[1]}(A(`;i+=m[0].length-1;depth++;stack.push(depth);continue}
+    const ch=js[i];
+    if(ch==="("){depth++;out+=ch;continue}
+    if(ch===")"){if(stack.length&&stack[stack.length-1]===depth){stack.pop();out+="))";depth--;continue}depth--;out+=ch;continue}
+    out+=ch;
+  }
+  if(depth!==0)throw new XErr("#NAVN?");
+  let f;try{f=Function("N","R","F","A",`"use strict";return (${out});`)}catch(e){throw new XErr("#NAVN?")}
+  const v=f(N,R,FN,A);if(typeof v!=="number"||isNaN(v))throw new XErr("#VERDI!");return v;
+}
+function fmtNum(n,f){
+  const nb=(x,d)=>x.toLocaleString("nb-NO",{minimumFractionDigits:d,maximumFractionDigits:d}).replace(/ /g," ");
+  if(f==="kr")return "kr "+nb(n,2);
+  if(f==="num")return nb(n,2);
+  if(f==="pct")return nb(n*100,0)+" %";
+  return String(n).replace(".",",");
+}
+function display(k,s=sh()){const c=s.cells[k];const v=val(k,s);if(typeof v==="number")return {t:fmtNum(v,c&&c.fmt),num:true};return {t:String(v),num:false,err:String(v).startsWith("#")}}
+
+/* ---------- missions ---------- */
+const B=()=>S.sheets[0],T=()=>S.sheets[1];
+const vb=k=>val(k,B()),raw=k=>(B().cells[k]||{}).raw||"";
+function textW(t,bold){const c=textW.c||(textW.c=document.createElement("canvas").getContext("2d"));c.font=`${bold?"700 ":""}13px Calibri, Carlito, Arial, sans-serif`;return c.measureText(t).width}
+const M=[
+ {t:"Finn cellen B5",d:"Hver celle har et navn: først bokstaven for kolonnen, så tallet for raden. Klikk på cellen <b>B5</b>. Hva står det der?",
+  h:()=>"Gå til kolonne <b>B</b> (bokstavene øverst) og rad <b>5</b> (tallene til venstre). Der de møtes, er B5. Du kan også skrive <b>B5</b> i navneboksen øverst til venstre og trykke <kbd>Enter</kbd>.",
+  ok:()=>S.flags.b5},
+ {t:"Skriv en overskrift i A1",d:"Skriv <b>Budsjett for klassetur</b> i cellen A1.",
+  h:()=>"Klikk på A1, skriv teksten og trykk <kbd>Enter</kbd>. Teksten fortsetter inn i B1 fordi den cellen er tom. Det er helt i orden.",
+  ok:()=>String(vb("A1")).trim().toLowerCase()==="budsjett for klassetur"},
+ {t:"Gjør overskriften fet",d:"Overskrifter skal skille seg ut.",
+  h:()=>`Klikk på A1 og klikk <b>F</b> i fanen Hjem, eller trykk <kbd>${MOD()}</kbd> + <kbd>${MAC()?"B":"2"}</kbd>.`,
+  ok:()=>!!(B().cells.A1&&B().cells.A1.b)},
+ {t:"Gjør kolonne A bredere",d:"Teksten «Antall elever» får ikke plass i kolonne A. Gjør kolonnen så bred at all tekst synes.",
+  h:()=>"Pek på streken mellom bokstavene <b>A</b> og <b>B</b> helt øverst. Når pekeren blir en dobbeltpil, kan du dra streken til høyre. Eller dobbeltklikk på streken, så tilpasser Excel bredden selv.",
+  ok:()=>B().colW[0]>=textW("Antall elever")+8},
+ {t:"Skriv inn beløpet for mat",d:"Maten koster <b>6000</b> kroner. Skriv beløpet i riktig celle.",
+  h:()=>"Klikk på cellen til høyre for «Mat», altså <b>B6</b>. Skriv <b>6000</b> og trykk <kbd>Enter</kbd>. Ikke skriv «kr». Det ordner vi senere.",
+  ok:()=>vb("B6")===6000},
+ {t:"Regn ut totalen med SUMMER",d:"Excel kan legge sammen for deg. Lag en formel i <b>B8</b> som summerer B4 til B7.",
+  h:()=>`Klikk på B8. Klikk <b>Σ Autosummer</b> i fanen Hjem og trykk <kbd>Enter</kbd>. Du kan også skrive <code>=SUMMER(B4:B7)</code> selv. Alle formler starter med <code>=</code>.`,
+  ok:()=>raw("B8").startsWith("=")&&vb("B8")===25000},
+ {t:"Regn ut hva hver elev skal betale",d:"Del totalen på antall elever. Skriv en formel i <b>B11</b>.",
+  h:()=>"Klikk på B11 og skriv <code>=B8/B10</code>. Trykk <kbd>Enter</kbd>. Tips: Når du har skrevet <code>=</code>, kan du klikke på B8 i stedet for å skrive det.",
+  ok:()=>{const r=raw("B11").toUpperCase();return r.startsWith("=")&&/B8/.test(r)&&/B10/.test(r)&&Math.abs(vb("B11")-vb("B8")/vb("B10"))<1e-9}},
+ {t:"Endre antall elever til 20",d:"Fem elever kan ikke bli med. Se hva som skjer med prisen per elev når du endrer tallet.",
+  h:()=>"Klikk på B10, skriv <b>20</b> og trykk <kbd>Enter</kbd>. B11 regnes ut på nytt av seg selv, fordi den bruker en formel.",
+  ok:()=>vb("B10")===20&&vb("B11")===1250&&raw("B11").startsWith("=")},
+ {t:"Vis beløpene i kroner",d:"Marker beløpene fra <b>B4 til B8</b> og gi dem tallformatet <b>Valuta</b>.",
+  h:()=>"Klikk på B4 og dra ned til B8, så alle fem blir markert. Velg <b>Valuta</b> i boksen for tallformat under <b>Tall</b> i fanen Hjem. Står det #### eller mangler noe, gjør kolonne B bredere.",
+  ok:()=>["B4","B5","B6","B7","B8"].every(k=>(B().cells[k]||{}).fmt==="kr")},
+ {t:"Gå til arket «Timeplan»",d:"Et regneark kan ha flere ark. Fanene ligger helt nederst.",
+  h:()=>"Klikk på fanen <b>Timeplan</b> nederst til venstre, ved siden av «Budsjett».",
+  ok:()=>S.flags.tp},
+ {t:"Fyll ut ukedagene med autofyll",d:"Bare «Mandag» står i B1. La Excel fylle ut resten av uka til og med fredag.",
+  h:()=>"Klikk på B1. Ta tak i den lille firkanten nede til høyre i cellen (fyllhåndtaket) og dra mot høyre til F1. Excel vet hvilke dager som kommer etter hverandre.",
+  ok:()=>["Mandag","Tirsdag","Onsdag","Torsdag","Fredag"].every((d,i)=>String(val(key(i+1,0),T())).toLowerCase()===d.toLowerCase())},
+ {t:"Lag rutenett med kantlinjer",d:"Gjør timeplanen til en ryddig tabell. Marker <b>A1 til F7</b> og gi alle cellene kantlinjer.",
+  h:()=>"Klikk på A1 og dra til F7. Klikk på pilen ved knappen for <b>kantlinjer</b> i fanen Hjem og velg <b>Alle kantlinjer</b>.",
+  ok:()=>{for(let r=0;r<7;r++)for(let c=0;c<6;c++){const b=(T().cells[key(c,r)]||{}).bd;if(!b||!b.t||!b.r||!b.b||!b.l)return false}return true}},
+ {t:"Gi overskriftsraden en farge",d:"Marker <b>A1 til F1</b> og gi cellene en fyllfarge, så det blir lett å se ukedagene.",
+  h:()=>"Marker A1 til F1. Klikk på pilen ved <b>fyllfarge</b> (malingsspannet) og velg en lys farge. Gjør gjerne raden fet også.",
+  ok:()=>[0,1,2,3,4,5].every(c=>!!(T().cells[key(c,0)]||{}).fill)}
+];
+function check(){let adv=false;while(S.m<M.length&&M[S.m].ok()){S.m++;adv=true}
+  if(adv){ui.hint=false;toast(S.m>=M.length?"Alle oppdrag fullført!":"✓ Oppdrag fullført","ok")}renderPanel(adv)}
+
+/* ---------- panel ---------- */
+const panel=$("panel");
+function renderPanel(pop){
+  const n=M.length,m=Math.min(S.m,n);
+  let h=`<div class="prog"><span>Oppdrag <b>${Math.min(m+1,n)}</b> av ${n}</span><div class="bar"><i style="width:${m/n*100}%"></i></div></div>`;
+  if(S.m>=n)h+=`<div class="fin"><h2>Du klarte alt!</h2><p>Du kan finne celler, skrive formler, endre kolonnebredde, bruke tallformat og autofyll og lage en ryddig tabell. Vis læreren din skjermen.</p></div>`;
+  else{const c=M[m];h+=`<div class="now${pop?" pop":""}"><div class="eyebrow">Ditt oppdrag nå</div><h2>${c.t}</h2><p>${c.d}</p><button class="hintbtn" data-p="hint" aria-expanded="${ui.hint}">${ui.hint?"Skjul hint":"Vis hint"}</button>${ui.hint?`<div class="hint">${c.h()}</div>`:""}</div>`}
+  h+=`<ol class="mlist">${M.map((x,i)=>`<li class="${i<S.m?"done":i===S.m?"cur":""}"><span class="n">${i<S.m?"✓":i+1}</span><span>${x.t}</span></li>`).join("")}</ol>`;
+  h+=`<div class="reset">${ui.resetAsk?`Alt tilbakestilles. Sikker? <button class="warn" data-p="resetyes">Ja, start på nytt</button><button data-p="resetno">Avbryt</button>`:`<button data-p="reset">Start på nytt</button>`}</div>`;
+  panel.innerHTML=h;
+}
+panel.addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;const p=b.dataset.p;
+  if(p==="hint")ui.hint=!ui.hint;if(p==="reset")ui.resetAsk=true;if(p==="resetno")ui.resetAsk=false;
+  if(p==="resetyes"){const os=S.os;S=fresh();S.os=os;Object.assign(ui,{edit:null,menu:null,hint:false,resetAsk:false});build();return}
+  renderPanel()});
+
+/* ---------- icons ---------- */
+const svg=(p,w=16)=>`<svg viewBox="0 0 16 16" width="${w}" height="${w}">${p}</svg>`;
+const IC={
+  bord:svg('<rect x="2" y="2" width="12" height="12" fill="none" stroke="#333"/><path d="M8 2v12M2 8h12" stroke="#333" stroke-dasharray="1.5 1"/>'),
+  fill:svg('<path d="M3 9l5-5 4 4-5 5z" fill="none" stroke="#333" stroke-width="1.2"/><path d="M12 9.5c1 1.4 1.5 2.2 1.5 2.8a1.5 1.5 0 0 1-3 0c0-.6.5-1.4 1.5-2.8z" fill="#333"/><rect x="1" y="14" width="14" height="2" fill="#f6d455" id="fillbar"/>'),
+  al:svg('<path d="M1 3h14M1 6.5h9M1 10h14M1 13.5h9" stroke="#333" stroke-width="1.4"/>'),
+  ac:svg('<path d="M1 3h14M3.5 6.5h9M1 10h14M3.5 13.5h9" stroke="#333" stroke-width="1.4"/>'),
+  ar:svg('<path d="M1 3h14M6 6.5h9M1 10h14M6 13.5h9" stroke="#333" stroke-width="1.4"/>'),
+  sum:svg('<path d="M12 2.5H4l4.5 5.5L4 13.5h8" fill="none" stroke="#333" stroke-width="1.6" stroke-linejoin="round"/>',24),
+  fx:svg('<text x="1" y="12" font-size="10" font-style="italic" font-family="Georgia" fill="#333">fx</text>',24),
+  chart:svg('<path d="M2 14h12" stroke="#333"/><rect x="3" y="8" width="2.5" height="6" fill="#217346"/><rect x="7" y="4" width="2.5" height="10" fill="#217346"/><rect x="11" y="10" width="2.5" height="4" fill="#217346"/>',24),
+  tbl:svg('<rect x="1.5" y="2.5" width="13" height="11" fill="none" stroke="#333"/><path d="M1.5 6h13M1.5 9.7h13M5.8 2.5v11M10.2 2.5v11" stroke="#333"/>',24),
+  sort:svg('<path d="M4 2v12M2 12l2 2 2-2" fill="none" stroke="#333" stroke-width="1.2"/><text x="8" y="7" font-size="5.5" font-family="Arial" font-weight="700" fill="#333">A</text><text x="8" y="14" font-size="5.5" font-family="Arial" font-weight="700" fill="#333">Å</text>',24)
+};
+
+/* ---------- build ---------- */
+const screen=$("screen");
+function build(){
+  screen.className="screen "+S.os;
+  document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.os===S.os));
+  const mbar=MAC()?`<div class="mbar"><span style="font-weight:700">Excel</span><span>Fil</span><span>Rediger</span><span>Vis</span><span>Sett inn</span><span>Format</span><span>Verktøy</span><span>Data</span><span class="r">tor. 26. nov. 14:20</span></div>`:"";
+  const tb=`<div class="xtb">${MAC()?`<span class="lights"><i></i><i></i><i></i></span>`:""}<span class="aus"><span class="sw"></span>Autolagring</span>${QAT()}<span class="title">Klassetur ${MAC()?"—":"•"} Lagret i OneDrive</span>${MAC()?"":`<span class="wctl"><span>─</span><span>▢</span><span>✕</span></span>`}</div>`;
+  const os=MAC()?`<div class="dock"><span style="background:#2f8be6"></span><span style="background:#217346"></span><span style="background:#1e5fbf"></span><span style="background:#8e8e93"></span></div>`
+    :`<div class="taskbar"><span class="ic" style="background:#1a73c8"></span><span class="ic" style="background:#ffc94a"></span><span class="ic" style="background:#217346"></span><span class="clock">14:20<br>26.11.2026</span></div>`;
+  screen.innerHTML=mbar+`<div class="xwin">${tb}<div class="rtabs" id="rtabs"></div><div class="ribbon" id="ribbon"></div>
+    <div class="fbar"><input class="namebox" id="namebox" aria-label="Navneboks" spellcheck="false"><span class="fx">fx</span><input id="fbin" aria-label="Formellinje" spellcheck="false" autocomplete="off"></div>
+    <div class="gridwrap" id="gw"></div><div class="stabs" id="stabs"></div><div class="xstat" id="xstat"></div></div>`+os+`<div id="ov"></div><div id="toasts"></div>`;
+  renderTabs();renderRibbon();renderGrid();renderKeys();renderPanel();
+}
+function renderTabs(){$("rtabs").innerHTML=(MAC()?"":`<button data-a="nope">Fil</button>`)+[["hjem","Hjem"],["sett","Sett inn"],["formler","Formler"],["data","Data"],["vis","Visning"]].map(([k,l])=>`<button class="${S.tab===k?"on":""}" data-a="tab" data-k="${k}">${l}</button>`).join("")}
+function rb(a,inner,title,cls="",k=""){return `<button class="rb ${cls}" data-a="${a}" ${k?`data-k="${k}"`:""} title="${title}" aria-label="${title.replace(/<[^>]+>/g," ")}">${inner}</button>`}
+function renderRibbon(){
+  const t=S.tab;let h="";
+  if(t==="hjem")h=`<div class="rg"><div class="rows"><div class="row"><select class="rsel" style="width:110px" aria-label="Skrifttype"><option>Calibri</option></select><select class="rsel" id="rsize" style="width:46px" aria-label="Skriftstørrelse">${[9,10,11,12,14,16,18,20].map(s=>`<option>${s}</option>`).join("")}</select></div>
+      <div class="row">${rb("bold","<b>F</b>",`Fet (${MOD()}+${MAC()?"B":"2"})`)}${rb("italic","<i>K</i>",`Kursiv (${MOD()}+${MAC()?"I":"3"})`)}${rb("bordmenu",IC.bord+"▾","Kantlinjer")}${rb("fillmenu",IC.fill+"▾","Fyllfarge")}</div></div><div class="lbl">Skrift</div></div>
+    <div class="rg"><div class="rows"><div class="row" style="height:26px"></div><div class="row">${rb("align",IC.al,"Venstrejuster","","left")}${rb("align",IC.ac,"Midtstill","","center")}${rb("align",IC.ar,"Høyrejuster","","right")}</div></div><div class="lbl">Justering</div></div>
+    <div class="rg"><div class="rows"><div class="row"><select class="rsel" id="rfmt" style="width:120px" aria-label="Tallformat"><option value="">Standard</option><option value="num">Tall</option><option value="kr">Valuta</option><option value="pct">Prosent</option></select></div><div class="row"><span style="font-size:11px;color:#666;padding:0 4px">Velg tallformat</span></div></div><div class="lbl">Tall</div></div>
+    <div class="rg"><div class="row">${rb("autosum",IC.sum+"Σ Autosummer","Autosummer","big")}${rb("nope",IC.sort+"Sorter og<br>filtrer","Sorter og filtrer","big")}</div><div class="lbl">Redigering</div></div>`;
+  if(t==="sett")h=`<div class="rg"><div class="row">${rb("nope",IC.tbl+"Tabell","Tabell","big")}${rb("nope",IC.chart+"Diagram","Anbefalte diagrammer","big")}</div><div class="lbl">Tabeller og diagrammer</div></div><div class="rg" style="justify-content:center;color:#666;border:0">Diagrammer er ikke med i denne øvelsen.</div>`;
+  if(t==="formler")h=`<div class="rg"><div class="row">${rb("nope",IC.fx+"Sett inn<br>funksjon","Sett inn funksjon","big")}${rb("autosum",IC.sum+"Autosummer","Autosummer","big")}</div><div class="lbl">Funksjonsbibliotek</div></div><div class="rg" style="justify-content:center;color:#555;border:0;max-width:340px;white-space:normal;line-height:1.35">Norsk Excel bruker norske navn: SUMMER, GJENNOMSNITT, MAKS og MIN. Bruk semikolon mellom tall, for eksempel =SUMMER(B4;B6).</div>`;
+  if(t==="data"||t==="vis")h=`<div class="rg" style="justify-content:center;color:#666;border:0">Denne fanen er ikke med i denne øvelsen.</div>`;
+  $("ribbon").innerHTML=h;syncRibbon();
+}
+function renderKeys(){
+  const m=MAC()?"⌘":"Ctrl";
+  const k=[["Bekreft og gå ned","Enter"],["Bekreft og gå til høyre","Tab"],["Rediger cellen","F2"],["Fet",`${m} + ${MAC()?"B":"2"}`],["Marker flere celler","Shift + piltast"],["Kopier / lim inn",`${m} + C / ${m} + V`],["Angre / gjør om",MAC()?"⌘ + Z / ⌘ + ⇧ + Z":"Ctrl + Z / Ctrl + Y"],["Autosummer",MAC()?"⌘ + ⇧ + T":"Alt + Shift + 0"]];
+  $("keys").innerHTML=k.map(([a,b])=>`<tr><td>${a}</td><td>${b.split(" / ").map(p=>p.split(" + ").map(x=>`<kbd>${x}</kbd>`).join(" + ")).join(" / ")}</td></tr>`).join("");
+}
+function selRect(){return {c1:Math.min(S.anc.c,S.foc.c),c2:Math.max(S.anc.c,S.foc.c),r1:Math.min(S.anc.r,S.foc.r),r2:Math.max(S.anc.r,S.foc.r)}}
+function selKeys(){const s=selRect(),out=[];for(let r=s.r1;r<=s.r2;r++)for(let c=s.c1;c<=s.c2;c++)out.push(key(c,r));return out}
+function renderGrid(){
+  const s=sh(),sr=selRect();
+  let h=`<table class="xg"><colgroup><col style="width:40px">${s.colW.map(w=>`<col style="width:${w}px">`).join("")}</colgroup><thead><tr><th class="corner"></th>`;
+  for(let c=0;c<COLS;c++)h+=`<th class="ch${c>=sr.c1&&c<=sr.c2?" hl":""}" data-col="${c}">${LET[c]}<span class="rsz" data-c="${c}" title="Dra for å endre bredde, dobbeltklikk for å tilpasse"></span></th>`;
+  h+=`</tr></thead><tbody>`;
+  for(let r=0;r<ROWS;r++){h+=`<tr><th class="rh${r>=sr.r1&&r<=sr.r2?" hl":""}">${r+1}</th>`;
+    for(let c=0;c<COLS;c++){const k=key(c,r),cl=s.cells[k];const d=display(k);
+      const right=s.cells[key(c+1,r)];const clip=(right&&right.raw!=="")||d.num;
+      const bd=(cl&&cl.bd)||{};const rn=(s.cells[key(c+1,r)]||{}).bd||{},bn=(s.cells[key(c,r+1)]||{}).bd||{};
+      const sh2=[];if(bd.t)sh2.push(`inset 0 ${bd.t}px 0 #000`);if(bd.l)sh2.push(`inset ${bd.l}px 0 0 #000`);if(bd.r&&!rn.l)sh2.push(`inset -${bd.r}px 0 0 #000`);if(bd.b&&!bn.t)sh2.push(`inset 0 -${bd.b}px 0 #000`);
+      const st=[];if(cl&&cl.b)st.push("font-weight:700");if(cl&&cl.i)st.push("font-style:italic");if(cl&&cl.size)st.push(`font-size:${cl.size}pt`);if(cl&&cl.align)st.push(`text-align:${cl.align}`);if(d.err)st.push("color:#c00");
+      const tdst=[];if(cl&&cl.fill)tdst.push(`background:${cl.fill}`);if(sh2.length)tdst.push(`box-shadow:${sh2.join(",")}`);
+      h+=`<td data-k="${k}" class="${clip?"clip":""}" style="${tdst.join(";")}"><div class="cv${d.num?" num":""}" style="${st.join(";")}">${esc(d.t)}</div></td>`}
+    h+=`</tr>`}
+  h+=`</tbody></table><div class="selbox" id="selbox"></div><div class="fillh" id="fillh" title="Fyllhåndtak: dra for å fylle ut"></div><div class="fillprev" id="fillprev" hidden></div><div class="refbox" id="refbox" hidden></div>${ui.edit&&ui.edit.mode!=="bar"?`<input id="cedit" spellcheck="false" autocomplete="off" aria-label="Rediger celle">`:""}`;
+  const gw=$("gw");const sx=gw.scrollLeft,sy=gw.scrollTop;gw.innerHTML=h;gw.scrollLeft=sx;gw.scrollTop=sy;
+  placeSel();renderStabs();renderStat();syncBar();syncRibbon();
+  if(ui.edit&&ui.edit.mode!=="bar"){const ce=$("cedit");const td=tdOf(ui.edit.k);ce.value=ui.edit.v;ce.style.left=td.offsetLeft+"px";ce.style.top=(td.offsetTop-1)+"px";ce.style.minWidth=(td.offsetWidth+2)+"px";ce.style.width=Math.max(td.offsetWidth+2,textW(ui.edit.v)+16)+"px";ce.style.height=(td.offsetHeight+2)+"px";ce.focus();const n=ce.value.length;ce.setSelectionRange(n,n)}
+}
+const tdOf=k=>$("gw").querySelector(`td[data-k="${k}"]`);
+function placeSel(){const sr=selRect();const a=tdOf(key(sr.c1,sr.r1)),b=tdOf(key(sr.c2,sr.r2));const box=$("selbox"),fh=$("fillh");if(!a||!b)return;
+  const x=a.offsetLeft-1,y=a.offsetTop-1,w=b.offsetLeft+b.offsetWidth-a.offsetLeft+1,hh=b.offsetTop+b.offsetHeight-a.offsetTop+1;
+  Object.assign(box.style,{left:x+"px",top:y+"px",width:w+"px",height:hh+"px"});
+  box.style.background=(sr.c1===sr.c2&&sr.r1===sr.r2)?"transparent":"";
+  Object.assign(fh.style,{left:(x+w-4)+"px",top:(y+hh-4)+"px"});fh.hidden=!!ui.edit;}
+function renderStabs(){$("stabs").innerHTML=S.sheets.map((s,i)=>`<button class="${i===S.si?"on":""}" data-a="sheet" data-k="${i}">${s.name}</button>`).join("")+`<button class="add" data-a="nope" title="Nytt ark" aria-label="Nytt ark">⊕</button>`}
+function renderStat(){const nums=selKeys().map(k=>val(k)).filter(v=>typeof v==="number");const ks=selKeys().filter(k=>val(k)!=="");
+  const mode=ui.edit?(ui.edit.fresh?"Skriv inn":"Rediger"):"Klar";
+  $("xstat").innerHTML=`<span>${mode}</span><span class="r">${selKeys().length>1&&ks.length>1?(nums.length?`<span>Gjennomsnitt: ${fmtNum(Math.round(nums.reduce((a,b)=>a+b,0)/nums.length*100)/100)}</span>`:"")+`<span>Antall: ${ks.length}</span>`+(nums.length?`<span>Summer: ${fmtNum(nums.reduce((a,b)=>a+b,0))}</span>`:""):""}<span>100 %</span></span>`}
+function syncBar(){const k=key(S.foc.c,S.foc.r);const nb=$("namebox");if(document.activeElement!==nb)nb.value=k;const fb=$("fbin");if(document.activeElement!==fb)fb.value=ui.edit?ui.edit.v:((peek(k)||{}).raw||"")}
+function syncRibbon(){const c=peek(key(S.foc.c,S.foc.r))||{};const f=$("rfmt");if(f)f.value=c.fmt||"";const z=$("rsize");if(z)z.value=c.size||11;
+  const b=document.querySelector('.rb[data-a="bold"]');if(b)b.classList.toggle("on",!!c.b);const it=document.querySelector('.rb[data-a="italic"]');if(it)it.classList.toggle("on",!!c.i)}
+function toast(msg,cls){const box=$("toasts");if(!box)return;while(box.children.length>=2)box.firstChild.remove();const t=document.createElement("div");t.className="toast"+(cls?" "+cls:"");t.textContent=msg;box.appendChild(t);setTimeout(()=>t.remove(),3600)}
+
+/* ---------- selection & editing ---------- */
+function select(c,r,extend){c=Math.max(0,Math.min(COLS-1,c));r=Math.max(0,Math.min(ROWS-1,r));S.foc={c,r};if(!extend)S.anc={c,r};
+  if(S.si===0&&c===1&&r===4&&!extend)S.flags.b5=true;renderGrid();check();
+  const td=tdOf(key(c,r)),gw=$("gw");if(td){if(td.offsetTop<gw.scrollTop+22)gw.scrollTop=td.offsetTop-22;else if(td.offsetTop+td.offsetHeight>gw.scrollTop+gw.clientHeight)gw.scrollTop=td.offsetTop+td.offsetHeight-gw.clientHeight}}
+function startEdit(initial,fresh){const k=key(S.foc.c,S.foc.r);S.anc={...S.foc};ui.edit={k,v:fresh?initial:((peek(k)||{}).raw||""),fresh:!!fresh,mode:"cell"};renderGrid()}
+function commit(dc=0,dr=1){const e=ui.edit;if(!e)return;ui.edit=null;ui.refIns=null;const c=cell(e.k);let v=e.v;
+  if(v.startsWith("=")){const o=(v.match(/\(/g)||[]).length-(v.match(/\)/g)||[]).length;if(o>0)v+=")".repeat(o)}
+  c.raw=v.trim()===""?"":v;const p=parseKey(e.k);
+  const d=val(e.k);if(typeof d==="string"&&d.startsWith("#"))toast(d==="#NAVN?"?"#NAVN? betyr at Excel ikke forstår formelen. Sjekk stavemåten, for eksempel SUMMER.":d==="#DIV/0!"?"#DIV/0! betyr at du deler på null eller en tom celle.":"Formelen inneholder en feil: "+d);
+  select(p.c+dc,p.r+dr)}
+function cancelEdit(){ui.edit=null;ui.refIns=null;renderGrid()}
+function applySel(fn){selKeys().forEach(k=>fn(cell(k),k));renderGrid();check()}
+function refAllowed(v){return v.startsWith("=")&&/[=+\-*/^(;:]$/.test(v)}
+
+/* ---------- actions ---------- */
+function menuAt(btn,html){const r=btn.getBoundingClientRect(),sr=screen.getBoundingClientRect();ui.menu={x:Math.min(r.left-sr.left,sr.width-230),y:r.bottom-sr.top+2,html};renderOv()}
+function renderOv(){$("ov").innerHTML=ui.menu?`<div class="menu" data-keep="1" style="left:${ui.menu.x}px;top:${ui.menu.y}px">${ui.menu.html}</div>`:""}
+const FILLS=[["","Ingen fyll"],["#fff2cc","Lys gul"],["#e2efda","Lys grønn"],["#ddebf7","Lys blå"],["#fce4d6","Lys oransje"],["#ededed","Lys grå"],["#f8cbad","Laks"],["#c6e0b4","Grønn"],["#bdd7ee","Blå"],["#ffd966","Gul"],["#d9d2e9","Lilla"],["#a9d08e","Mørkere grønn"]];
+function act(a,el){const k=el&&el.dataset.k;
+  if(ui.edit&&!["fillpick"].includes(a))commit(0,0);
+  switch(a){
+    case "tab":S.tab=k;renderTabs();renderRibbon();break;
+    case "nope":toast("Det er ikke med i denne øvelsen.");break;
+    case "bold":{const on=!(peek(key(S.foc.c,S.foc.r))||{}).b;applySel(c=>c.b=on);break}
+    case "italic":{const on=!(peek(key(S.foc.c,S.foc.r))||{}).i;applySel(c=>c.i=on);break}
+    case "align":applySel(c=>c.align=k);break;
+    case "bordmenu":menuAt(el,`<div class="mh">Kantlinjer</div><button data-a="bord" data-k="all">▦ Alle kantlinjer</button><button data-a="bord" data-k="out">□ Utvendige kantlinjer</button><button data-a="bord" data-k="thick">▣ Tykk boks</button><button data-a="bord" data-k="none">⬚ Ingen kantlinje</button>`);return;
+    case "bord":{ui.menu=null;const s=selRect();applySel((c,kk)=>{const p=parseKey(kk);const b=c.bd||(c.bd={});
+      if(k==="none"){c.bd=null;return}
+      if(k==="all"){b.t=b.r=b.b=b.l=1;return}
+      const w=k==="thick"?2:1;if(p.r===s.r1)b.t=w;if(p.r===s.r2)b.b=w;if(p.c===s.c1)b.l=w;if(p.c===s.c2)b.r=w});break}
+    case "fillmenu":menuAt(el,`<div class="mh">Fyllfarge</div><div class="pal">${FILLS.map(([v,l])=>`<button data-a="fillpick" data-k="${v}" title="${l}" aria-label="${l}" style="background:${v||"#fff"}">${v?"":"✕"}</button>`).join("")}</div>`);return;
+    case "fillpick":ui.menu=null;applySel(c=>c.fill=k||null);break;
+    case "sheet":S.si=+k;S.anc={c:0,r:0};S.foc={c:0,r:0};if(S.si===1)S.flags.tp=true;renderGrid();check();break;
+    case "autosum":{const c=S.foc.c,r=S.foc.r;let r2=r-1;while(r2>=0&&typeof val(key(c,r2))!=="number")r2--;let r1=r2;while(r1-1>=0&&(typeof val(key(c,r1-1))==="number"||(val(key(c,r1-1))===""&&r1-2>=0&&typeof val(key(c,r1-2))==="number")))r1--;
+      const f=r2>=0?`=SUMMER(${key(c,r1)}:${key(c,r2)})`:"=SUMMER()";S.anc={...S.foc};ui.edit={k:key(c,r),v:f,fresh:false,mode:"cell"};renderGrid();toast("Sjekk området i formelen, og trykk Enter for å bekrefte.");break}
+  }
+  renderOv();
+}
+
+/* ---------- autofill ---------- */
+const DAYS=["mandag","tirsdag","onsdag","torsdag","fredag","lørdag","søndag"],MONTHS=["januar","februar","mars","april","mai","juni","juli","august","september","oktober","november","desember"];
+function caseLike(src,w){return src[0]===src[0].toUpperCase()?w[0].toUpperCase()+w.slice(1):w}
+function shiftRefs(f,dc,dr){return f.replace(/(\$?)([A-H])(\$?)([0-9]{1,2})(?![0-9])/gi,(m,a,c,b,r)=>{const nc=a?c.toUpperCase():LET[LET.indexOf(c.toUpperCase())+dc]||c;const nr=b?+r:+r+dr;return `${a}${nc}${b}${nr}`})}
+function doFill(dir,n){/* dir: "r"|"d", n: extra cells */
+  const s=selRect();const lines=dir==="r"?range(s.r1,s.r2):range(s.c1,s.c2);
+  lines.forEach(line=>{const src=dir==="r"?range(s.c1,s.c2).map(c=>key(c,line)):range(s.r1,s.r2).map(r=>key(line,r));
+    const raws=src.map(k=>(peek(k)||{}).raw||"");const nums=raws.map(parseNum);
+    for(let i=1;i<=n;i++){const tk=dir==="r"?key(s.c2+i,line):key(line,s.r2+i);if(!parseKey(tk))continue;const si=(i-1)%src.length;const from=src[si];const sc=peek(from)||{};const t=cell(tk);
+      let v=raws[si];const low=v.trim().toLowerCase();
+      if(raws.length===1&&DAYS.includes(low))v=caseLike(v.trim(),DAYS[(DAYS.indexOf(low)+i)%7]);
+      else if(raws.length===1&&MONTHS.includes(low))v=caseLike(v.trim(),MONTHS[(MONTHS.indexOf(low)+i)%12]);
+      else if(raws.length>1&&nums.every(x=>x!==null)){const step=nums[nums.length-1]-nums[nums.length-2];v=String(nums[nums.length-1]+step*i).replace(".",",")}
+      else if(v.startsWith("=")){const off=dir==="r"?{dc:(s.c2-s.c1+1)*Math.ceil(i/src.length),dr:0}:{dc:0,dr:(s.r2-s.r1+1)*Math.ceil(i/src.length)};v=shiftRefs(v,off.dc,off.dr)}
+      t.raw=v;["b","i","fill","fmt","align","size"].forEach(p=>{if(sc[p]!=null)t[p]=sc[p]})}});
+  if(dir==="r")S.foc={c:Math.min(COLS-1,s.c2+n),r:s.r2};else S.foc={c:s.c2,r:Math.min(ROWS-1,s.r2+n)};S.anc={c:s.c1,r:s.r1};
+  renderGrid();check();
+}
+const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+
+/* ---------- events ---------- */
+screen.addEventListener("mousedown",e=>{
+  if(e.target.closest(".rb,.menu button,.pal button,.stabs button,.rtabs button"))e.preventDefault();
+  if(ui.menu&&!e.target.closest("[data-keep]")&&!e.target.closest('[data-a$="menu"]')){ui.menu=null;renderOv()}
+  const rz=e.target.closest(".rsz");if(rz){e.preventDefault();const c=+rz.dataset.c;ui.rsz={c,x:e.clientX,w:sh().colW[c]};return}
+  if(e.target.id==="fillh"){e.preventDefault();ui.fill={dir:null,n:0};return}
+  const td=e.target.closest("td[data-k]");
+  if(td&&e.button===0){
+    const p=parseKey(td.dataset.k);
+    if(ui.edit&&refAllowed(ui.edit.v)){e.preventDefault();ui.refIns={start:ui.edit.v.length,anchor:td.dataset.k};ui.edit.v+=td.dataset.k;renderGrid();showRef(td.dataset.k,td.dataset.k);return}
+    if(ui.edit)commit(0,0);
+    e.preventDefault();screen.focus({preventScroll:true});
+    if(e.shiftKey){select(p.c,p.r,true)}else select(p.c,p.r,false);ui.drag=true;return}
+  const ch=e.target.closest("th.ch");if(ch&&!rz){e.preventDefault();if(ui.edit)commit(0,0);const c=+ch.dataset.col;S.anc={c,r:0};S.foc={c,r:ROWS-1};renderGrid();return}
+});
+document.addEventListener("mousemove",e=>{
+  if(ui.rsz){const w=Math.max(20,ui.rsz.w+e.clientX-ui.rsz.x);sh().colW[ui.rsz.c]=Math.round(w);const cols=$("gw").querySelectorAll("col");cols[ui.rsz.c+1].style.width=w+"px";placeSel();return}
+  const td=document.elementFromPoint(e.clientX,e.clientY)?.closest?.("td[data-k]");
+  if(ui.refIns&&e.buttons&&td){const e2=ui.edit;const a=ui.refIns.anchor,b=td.dataset.k;const ref=a===b?a:`${a}:${b}`;e2.v=e2.v.slice(0,ui.refIns.start)+ref;const ce=$("cedit");if(ce)ce.value=e2.v;$("fbin").value=e2.v;showRef(a,b);return}
+  if(ui.fill&&td){const s=selRect(),p=parseKey(td.dataset.k);const dn=p.r-s.r2,dr=p.c-s.c2;let dir=null,n=0;if(dn>0&&dn>=dr){dir="d";n=dn}else if(dr>0){dir="r";n=dr}
+    ui.fill={dir,n};const pv=$("fillprev");if(!dir){pv.hidden=true;return}const a=tdOf(key(s.c1,s.r1)),b=tdOf(dir==="d"?key(s.c2,s.r2+n):key(s.c2+n,s.r2));
+    Object.assign(pv.style,{left:a.offsetLeft+"px",top:a.offsetTop+"px",width:(b.offsetLeft+b.offsetWidth-a.offsetLeft)+"px",height:(b.offsetTop+b.offsetHeight-a.offsetTop)+"px"});pv.hidden=false;return}
+  if(ui.drag&&e.buttons&&td){const p=parseKey(td.dataset.k);if(p.c!==S.foc.c||p.r!==S.foc.r){S.foc=p;renderGrid()}}
+});
+document.addEventListener("mouseup",()=>{
+  if(ui.rsz){ui.rsz=null;check();return}
+  if(ui.fill){const f=ui.fill;ui.fill=null;if(f.dir&&f.n)doFill(f.dir,f.n);else renderGrid();return}
+  if(ui.refIns){const ce=$("cedit");if(ce){ce.focus()}}
+  ui.drag=false;
+});
+function showRef(a,b){const pa=parseKey(a),pb=parseKey(b);const x=tdOf(key(Math.min(pa.c,pb.c),Math.min(pa.r,pb.r))),y=tdOf(key(Math.max(pa.c,pb.c),Math.max(pa.r,pb.r)));const r=$("refbox");if(!r||!x)return;
+  Object.assign(r.style,{left:x.offsetLeft+"px",top:x.offsetTop+"px",width:(y.offsetLeft+y.offsetWidth-x.offsetLeft)+"px",height:(y.offsetTop+y.offsetHeight-x.offsetTop)+"px"});r.hidden=false}
+screen.addEventListener("dblclick",e=>{
+  const rz=e.target.closest(".rsz");if(rz){const c=+rz.dataset.c;let w=30;for(let r=0;r<ROWS;r++){const k=key(c,r),cl=peek(k);if(!cl||cl.raw==="")continue;w=Math.max(w,textW(display(k).t,cl.b)*(cl.size?cl.size/11:1)+12)}sh().colW[c]=Math.ceil(w);renderGrid();check();return}
+  const td=e.target.closest("td[data-k]");if(td&&!ui.edit){startEdit("",false)}
+});
+screen.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b&&!b.disabled)act(b.dataset.a,b)});
+screen.addEventListener("change",e=>{const t=e.target;
+  if(t.id==="rfmt"){applySel(c=>c.fmt=t.value||null);if(t.value==="kr"){const w=sh().colW;const need=Math.max(...selKeys().map(k=>textW(display(k).t)+12));const c=S.foc.c;if(w[c]<need){toast("Tallene ble for brede. Gjør kolonnen bredere ved å dobbeltklikke på streken til høyre for kolonnebokstaven.")}}screen.focus()}
+  if(t.id==="rsize"){applySel(c=>c.size=+t.value===11?null:+t.value);screen.focus()}
+});
+screen.addEventListener("input",e=>{const t=e.target;
+  if(t.id==="cedit"){ui.edit.v=t.value;ui.refIns=null;$("fbin").value=t.value;t.style.width=Math.max(parseFloat(t.style.minWidth),textW(t.value)+16)+"px";const rb=$("refbox");if(rb)rb.hidden=true;return}
+  if(t.id==="fbin"){if(!ui.edit){ui.edit={k:key(S.foc.c,S.foc.r),v:t.value,fresh:false,mode:"bar"};S.anc={...S.foc}}else ui.edit.v=t.value;renderStat();return}
+});
+screen.addEventListener("focusin",e=>{if(e.target.id==="fbin"&&!ui.edit){ui.edit={k:key(S.foc.c,S.foc.r),v:e.target.value,fresh:false,mode:"bar"};S.anc={...S.foc};renderStat();placeSel()}});
+document.addEventListener("keydown",e=>{
+  if(!screen.contains(e.target)&&e.target!==screen)return;
+  const t=e.target;const mod=MAC()?e.metaKey:e.ctrlKey;
+  if(t.id==="namebox"){if(e.key==="Enter"){e.preventDefault();const p=parseKey(t.value.trim().split(":")[0]);if(p){t.blur();screen.focus();select(p.c,p.r)}else toast("Skriv et cellenavn, for eksempel B5.")}return}
+  if(t.id==="fbin"||t.id==="cedit"){
+    if(e.key==="Enter"){e.preventDefault();ui.edit&&(ui.edit.v=t.value);screen.focus();commit(0,e.shiftKey?-1:1);return}
+    if(e.key==="Tab"){e.preventDefault();ui.edit&&(ui.edit.v=t.value);screen.focus();commit(e.shiftKey?-1:1,0);return}
+    if(e.key==="Escape"){e.preventDefault();screen.focus();cancelEdit();return}
+    if(t.id==="cedit"&&ui.edit&&ui.edit.fresh&&!refAllowed(ui.edit.v)&&["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.key)){e.preventDefault();ui.edit.v=t.value;screen.focus();const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];commit(d[0],d[1]);return}
+    if(mod&&e.key.toLowerCase()==="b"){e.preventDefault();return}
+    return}
+  if(t!==screen)return;
+  if(mod&&!e.altKey&&(e.key.toLowerCase()==="b"||(!MAC()&&e.code==="Digit2"))){e.preventDefault();act("bold");return}
+  if(mod&&!e.altKey&&(e.key.toLowerCase()==="i"||(!MAC()&&e.code==="Digit3"))){e.preventDefault();act("italic");return}
+  if((e.altKey&&(e.key==="="||(e.shiftKey&&e.code==="Digit0")))||(MAC()&&e.metaKey&&e.shiftKey&&e.key.toLowerCase()==="t")){e.preventDefault();act("autosum");return}
+  const mv={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],Enter:[0,1],Tab:[1,0]}[e.key];
+  if(mv){e.preventDefault();let [dc,dr]=mv;if(e.shiftKey&&(e.key==="Enter"||e.key==="Tab")){dc=-dc;dr=-dr;select(S.foc.c+dc,S.foc.r+dr);return}select(S.foc.c+dc,S.foc.r+dr,e.shiftKey&&e.key.startsWith("Arrow"));return}
+  if(e.key==="F2"){e.preventDefault();startEdit("",false);return}
+  if(e.key==="Delete"||e.key==="Backspace"){e.preventDefault();applySel(c=>c.raw="");return}
+  if(e.key==="Escape"){ui.menu=null;renderOv();return}
+  if(e.key.length===1&&!mod&&!e.altKey){e.preventDefault();startEdit(e.key,true);return}
+});
+document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{S.os=b.dataset.os;build();screen.focus({preventScroll:true})}));
+function __GET(){return JSON.stringify(S.sheets.map(sh=>({...sh,cells:Object.fromEntries(Object.entries(sh.cells).filter(([k,v])=>Object.entries(v).some(([p,x])=>x!==""&&x!=null&&x!==false&&!(typeof x==="object"&&!Object.values(x).some(Boolean)))))})))}
+function __SET(x){S.sheets=JSON.parse(x);if(S.si>=S.sheets.length)S.si=0;ui.edit=null;ui.refIns=null;build()}
+/* ---------- Angre / Gjør om (som i ekte Office) ---------- */
+const UNDO={st:[],rd:[],last:null,owner:null,t:null,max:50};
+function uState(){try{return __GET()}catch(e){return null}}
+function uSync(){const cur=uState();if(cur==null)return;if(UNDO.owner!==S){UNDO.owner=S;UNDO.st=[];UNDO.rd=[];UNDO.last=cur;uBtns();return}
+  if(cur!==UNDO.last){UNDO.st.push(UNDO.last);if(UNDO.st.length>UNDO.max)UNDO.st.shift();UNDO.rd=[];UNDO.last=cur}uBtns()}
+function uLater(){clearTimeout(UNDO.t);UNDO.t=setTimeout(uSync,450)}
+function uApply(x){__SET(x);UNDO.last=uState();uBtns();if(typeof check==="function")check()}
+function doUndo(){clearTimeout(UNDO.t);uSync();if(!UNDO.st.length){toast("Det er ingenting å angre.");return}UNDO.rd.push(UNDO.last);uApply(UNDO.st.pop())}
+function doRedo(){clearTimeout(UNDO.t);uSync();if(!UNDO.rd.length){toast("Det er ingenting å gjøre om.");return}UNDO.st.push(UNDO.last);uApply(UNDO.rd.pop())}
+function uBtns(){document.querySelectorAll("[data-u]").forEach(b=>{const on=b.dataset.u==="undo"?UNDO.st.length:UNDO.rd.length;b.classList.toggle("off",!on);b.setAttribute("aria-disabled",on?"false":"true")})}
+const QAT=()=>`<span class="qat"><button type="button" data-u="undo" title="Angre (${MAC()?"⌘+Z":"Ctrl+Z"})" aria-label="Angre">↶</button><button type="button" data-u="redo" title="Gjør om (${MAC()?"⌘+Shift+Z":"Ctrl+Y"})" aria-label="Gjør om">↷</button></span>`;
+["mouseup","keyup","input","change","drop","paste","cut"].forEach(ev=>screen.addEventListener(ev,uLater,true));
+screen.addEventListener("mousedown",e=>{if(e.target.closest("[data-u]"))e.preventDefault()},true);
+screen.addEventListener("click",e=>{const b=e.target.closest("[data-u]");if(!b)return;e.preventDefault();e.stopPropagation();b.dataset.u==="undo"?doUndo():doRedo()},true);
+document.addEventListener("keydown",e=>{const t=e.target;if(!(screen.contains(t)||t===document.body))return;if(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.tagName==="SELECT")return;
+  const mod=MAC()?e.metaKey:e.ctrlKey,k=(e.key||"").toLowerCase();if(!mod||e.altKey)return;
+  if(k==="z"&&!e.shiftKey){e.preventDefault();e.stopImmediatePropagation();doUndo()}
+  else if((!MAC()&&k==="y")||(MAC()&&k==="z"&&e.shiftKey)){e.preventDefault();e.stopImmediatePropagation();doRedo()}},true);
+panel.addEventListener("click",()=>setTimeout(uSync,0));
+build();check();uSync();
+</script>
+</body>
+</html>

@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="nb" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lær hurtigtaster</title>
+<meta name="author" content="Silja Nordvik">
+<!-- Laget av Silja Nordvik ved Sauda vgs. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
+<style>
+/* Layout: workbook header, then the practice screen beside a mission panel, then reference cards */
+:root{
+  --bg:#eef1ed; --surface:#ffffff; --ink:#17212a; --muted:#55626c; --line:#d3dbd4;
+  --accent:#0e6b62; --accent-ink:#ffffff; --accent-soft:#d8ece8; --mark:#f6d455; --done:#2c8548;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+  /* practice screen keeps a fixed light look, like a real monitor */
+  --t-p:#5b5fc7; --t-p2:#4f52b2; --t-pl:#e8ebfa; --t-bg:#f5f5f5; --t-rail:#ebebeb; --t-line:#e0e0e0; --t-text:#242424; --t-sub:#616161;
+  color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11171b; --surface:#1a2228; --ink:#e7edf0; --muted:#9aa8b1; --line:#2b363d;
+  --accent:#4fbfb2; --accent-ink:#0b1a18; --accent-soft:#183a36; --mark:#e3bd38; --done:#5cc27c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11171b; --surface:#1a2228; --ink:#e7edf0; --muted:#9aa8b1; --line:#2b363d;
+  --accent:#4fbfb2; --accent-ink:#0b1a18; --accent-soft:#183a36; --mark:#e3bd38; --done:#5cc27c; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+.wrap{max-width:1480px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 48px}
+header.top{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:end;justify-content:space-between;margin-bottom:22px}
+.eyebrow{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+h1.pt{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4.2vw,3.1rem);line-height:1.05;margin:.2em 0 .25em;text-wrap:balance}
+h1.pt .hl{background:linear-gradient(transparent 58%,var(--mark) 58%,var(--mark) 92%,transparent 92%);padding:0 .08em}
+.lead{max-width:64ch;margin:0;color:var(--muted)}
+.osbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700;font-size:.92rem}
+.seg{display:inline-flex;background:var(--surface);border:1.5px solid var(--line);border-radius:11px;padding:3px;gap:3px}
+.seg button{font:inherit;border:0;background:none;color:var(--ink);padding:7px 14px;border-radius:8px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.narrow-note{display:none;font-size:.88rem;color:var(--muted);margin:0 0 12px}
+@media (max-width:900px){.narrow-note{display:block}}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+@media (max-width:1180px){.work{grid-template-columns:minmax(0,1fr)}.panel{order:-1;position:static!important}}
+.stage{overflow-x:auto;border-radius:14px;min-width:0}
+.bezel{min-width:900px;background:#1d2329;padding:12px 12px 26px;border-radius:14px;position:relative}
+.bezel::after{content:"";position:absolute;left:50%;bottom:9px;width:44px;height:6px;margin-left:-22px;border-radius:3px;background:#3a434b}
+.panel{position:sticky;top:max(16px,env(safe-area-inset-top,0px));background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.prog{display:flex;flex-direction:column;gap:6px;font-size:.85rem;color:var(--muted)}
+.prog b{color:var(--ink)}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .4s}
+.now{background:var(--accent-soft);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.now h2{font-family:var(--display);font-weight:800;font-size:1.3rem;line-height:1.15;margin:0;text-wrap:balance}
+.now p{margin:0;font-size:.95rem}
+.now.pop{animation:pop .6s ease}
+@keyframes pop{0%{transform:scale(.96);background:var(--mark)}100%{transform:none}}
+.hintbtn{align-self:start;font:inherit;font-size:.88rem;font-weight:700;background:var(--surface);color:var(--accent);border:1.5px solid var(--accent);border-radius:8px;padding:6px 12px;cursor:pointer}
+.hint{font-size:.92rem;background:var(--surface);border-radius:8px;padding:10px 12px;border-left:4px solid var(--mark)}
+kbd{font-family:var(--body);font-size:.82em;font-weight:700;border:1px solid var(--line);border-bottom-width:2.5px;border-radius:5px;padding:1px 6px;background:var(--bg);color:var(--ink);white-space:nowrap}
+.mlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;font-size:.86rem}
+.mlist li{display:grid;grid-template-columns:24px 1fr;gap:8px;align-items:start;padding:4px 6px;border-radius:7px;color:var(--muted)}
+.mlist li .n{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:.72rem;font-weight:700}
+.mlist li.done{color:var(--ink)}
+.mlist li.done .n{background:var(--done);border-color:var(--done);color:#fff}
+.mlist li.cur{background:var(--accent-soft);color:var(--ink);font-weight:700}
+.mlist li.cur .n{border-color:var(--accent);color:var(--accent)}
+.reset{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.85rem;color:var(--muted)}
+.reset button{font:inherit;font-size:.85rem;background:none;border:1px solid var(--line);color:var(--ink);border-radius:7px;padding:5px 10px;cursor:pointer}
+.reset button.warn{border-color:#c0392b;color:#c0392b}
+.fin{display:flex;flex-direction:column;gap:8px;background:var(--mark);color:#1f1a05;border-radius:12px;padding:18px}
+.fin h2{font-family:var(--display);font-weight:800;font-size:1.5rem;margin:0}
+.fin p{margin:0}
+.ref{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;margin-top:28px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;min-width:0}
+.card h3{font-family:var(--display);font-weight:800;font-size:1.25rem;margin:0 0 12px}
+.card ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:7px;font-size:.93rem}
+.card table{width:100%;border-collapse:collapse;font-size:.93rem}
+.card td{padding:6px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.card td:last-child{text-align:right;padding-left:12px}
+dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:8px 14px;font-size:.93rem}
+dt{font-weight:700}
+dd{margin:0;color:var(--muted)}
+.teacher{margin-top:20px;font-size:.85rem;color:var(--muted);max-width:90ch}
+.creator{margin-top:12px;font-size:.88rem;color:var(--muted)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+
+
+/* ================= practice screen ================= */
+.screen{position:relative;height:560px;border-radius:6px;overflow:hidden;color:#1f1f1f;font-size:13px;line-height:1.4;display:flex;flex-direction:column;user-select:none}
+.screen.win{font-family:"Segoe UI",system-ui,sans-serif;background:linear-gradient(160deg,#5b93d6,#1d4f9b)}
+.screen.mac{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;background:linear-gradient(170deg,#3e5aa8,#b0679b)}
+.screen button,.screen input{font:inherit;color:inherit}
+.screen button{cursor:pointer}
+.mbar{height:24px;flex:none;background:rgba(240,238,246,.9);display:flex;align-items:center;gap:2px;padding:0 8px;font-size:12.5px}
+.mbar span{padding:2px 9px}.mbar .r{margin-left:auto}
+.desk{flex:1;position:relative;min-height:0}
+.dicons{position:absolute;left:14px;top:12px;display:flex;flex-direction:column;gap:14px}
+.dicon{width:76px;border:0;background:none;color:#fff;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px;text-shadow:0 1px 2px rgba(0,0,0,.6);border-radius:4px;padding:4px}
+.dicon:hover{background:rgba(255,255,255,.15)}
+.dicon span{width:40px;height:40px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:16px;text-shadow:none}
+.appw{position:absolute;background:#fff;border-radius:8px;box-shadow:0 14px 40px rgba(0,0,0,.35);display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(0,0,0,.12)}
+.appw.inactive{filter:saturate(.7) brightness(.97)}
+.appw.closed{display:none}
+#wWord{left:110px;top:14px;right:30px;bottom:14px;z-index:2}
+#wWeb{left:150px;top:40px;right:90px;bottom:40px;z-index:1}
+.appw.front{z-index:3!important}
+.tb{height:34px;flex:none;display:flex;align-items:center;gap:10px;padding:0 0 0 12px;background:#185abd;color:#fff;font-size:12.5px}
+#wWeb .tb{background:#e8eaed;color:#222}
+.mac .tb{justify-content:flex-start}
+.tb .ttl{flex:1;text-align:center;font-weight:600}
+.tb .ctl{display:flex}
+.tb .ctl span{width:42px;height:34px;display:grid;place-items:center}
+.lights{display:flex;gap:7px}
+.lights i{width:12px;height:12px;border-radius:50%;display:block}
+.lights i:nth-child(1){background:#ff5f57}.lights i:nth-child(2){background:#febc2e}.lights i:nth-child(3){background:#28c840}
+.rib{flex:none;display:flex;gap:16px;padding:6px 14px;background:#f3f6fb;border-bottom:1px solid #dde3ec;font-size:12px;color:#333}
+.rib b{color:#185abd}
+.findbar{flex:none;display:flex;align-items:center;gap:8px;padding:6px 14px;background:#fffbe6;border-bottom:1px solid #f0e2a0}
+.findbar input{width:240px;border:1px solid #c8c8c8;border-radius:4px;padding:4px 8px;background:#fff;color:#111;user-select:text}
+.findbar button{border:0;background:none;width:24px;height:24px;border-radius:4px}
+.pagewrap{flex:1;overflow:auto;background:#e9ebee;padding:16px 0}
+.page{width:520px;max-width:92%;min-height:330px;margin:0 auto;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.18);padding:30px 44px;font-family:Calibri,Carlito,"Segoe UI",sans-serif;font-size:14.5px;line-height:1.5;outline:0;user-select:text;cursor:text;color:#111}
+.page .h{font-size:22px;color:#1f3864;margin-bottom:6px}
+.page:focus{box-shadow:0 1px 4px rgba(0,0,0,.18),0 0 0 2px #9ec1f0}
+::highlight(finn){background:#f6d455;color:#000}
+.status{flex:none;height:24px;display:flex;align-items:center;gap:14px;padding:0 12px;background:#f3f3f3;border-top:1px solid #ddd;font-size:11.5px;color:#555}
+.status .saved{color:#107c10;font-weight:700}
+.webc{flex:1;padding:22px 28px;display:flex;flex-direction:column;gap:10px;color:#333}
+.webc .bar{height:28px;border-radius:14px;background:#f1f3f4;display:flex;align-items:center;padding:0 14px;color:#555}
+.webc i{display:block;height:9px;border-radius:4px;background:#e2e5e9}
+.taskbar{height:40px;flex:none;background:rgba(232,238,245,.95);display:flex;align-items:center;justify-content:center;gap:6px;position:relative}
+.taskbar .ti{width:34px;height:32px;border-radius:5px;display:grid;place-items:center;position:relative;border:0;background:none}
+.taskbar .ti span{width:22px;height:22px;border-radius:5px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:11px}
+.taskbar .ti.open::after{content:"";position:absolute;bottom:1px;left:12px;right:12px;height:3px;border-radius:2px;background:#888}
+.taskbar .ti.act::after{background:#1a73c8;left:9px;right:9px}
+.taskbar .clock{position:absolute;right:12px;text-align:right;font-size:11px;line-height:1.25}
+.dock{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);padding:6px 10px;background:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.45);border-radius:16px;display:flex;gap:8px;z-index:5}
+.dock span{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:800;position:relative}
+.dock span.open::after{content:"";position:absolute;bottom:-5px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#333}
+.mac .desk{margin-bottom:62px}
+#ov{position:absolute;inset:0;pointer-events:none;z-index:20}
+#ov>*{pointer-events:auto}
+.switcher{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);background:rgba(40,40,46,.82);backdrop-filter:blur(8px);border-radius:14px;padding:16px;display:flex;gap:14px;color:#fff}
+.switcher div{width:130px;border-radius:10px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px}
+.switcher div.sel{background:rgba(255,255,255,.22);outline:2px solid #fff}
+.switcher b{width:100px;height:62px;border-radius:6px;display:grid;place-items:center;font-size:20px}
+.snip{position:absolute;inset:0;background:rgba(0,0,0,.42);cursor:crosshair;display:flex;flex-direction:column;align-items:center;padding-top:16px;gap:10px;color:#fff}
+.snip .tools{background:#2b2b2b;border-radius:8px;padding:6px 12px;display:flex;gap:12px;font-size:12px}
+.snip .msg{background:rgba(0,0,0,.6);padding:6px 14px;border-radius:6px}
+.snip .rect{position:absolute;border:2px dashed #fff;background:rgba(255,255,255,.12);pointer-events:none}
+.search{position:absolute;left:50%;transform:translateX(-50%);width:460px;background:#fff;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.45);overflow:hidden;color:#222}
+.screen.win .search{bottom:48px}
+.mac .search{top:90px;border-radius:12px}
+.search input{width:100%;border:0;border-bottom:1px solid #e3e3e3;padding:14px 16px;font-size:16px;outline:0;color:#111;background:#fff;user-select:text}
+.search .res{padding:8px;display:flex;flex-direction:column;gap:2px;min-height:60px}
+.search .res div{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:6px}
+.search .res div.top{background:#e8f0fe}
+.search .res span{width:26px;height:26px;border-radius:5px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px}
+.lock{position:absolute;inset:0;background:linear-gradient(160deg,#2c4f7c,#0f2440);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+.mac .lock{background:linear-gradient(170deg,#3e5aa8,#b0679b)}
+.lock .t{font-size:64px;font-weight:300;line-height:1}
+.lock small{opacity:.8;margin-top:18px}
+.print{position:absolute;inset:0;background:rgba(0,0,0,.4);display:grid;place-items:center}
+.print .dlg{width:520px;background:#fff;border-radius:8px;box-shadow:0 24px 70px rgba(0,0,0,.45);display:grid;grid-template-columns:200px 1fr;overflow:hidden}
+.print .opts{padding:18px;display:flex;flex-direction:column;gap:10px;border-right:1px solid #e3e3e3}
+.print .opts h4{margin:0;font-size:16px}
+.print .opts label{font-size:12px;color:#555;display:flex;flex-direction:column;gap:3px}
+.print .opts select{font:inherit;padding:4px}
+.print .prev{background:#eee;display:grid;place-items:center;padding:18px}
+.print .prev div{width:140px;height:190px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.2);padding:14px;display:flex;flex-direction:column;gap:6px}
+.print .prev i{display:block;height:5px;border-radius:2px;background:#ddd}
+.print .btns{grid-column:1/-1;display:flex;justify-content:flex-end;gap:8px;padding:10px 16px;border-top:1px solid #e3e3e3}
+.btn{border:1px solid #c8c8c8;background:#fff;border-radius:5px;padding:5px 14px;font-weight:600}
+.btn.prim{background:#185abd;border-color:#185abd;color:#fff}
+#toasts{position:absolute;left:0;right:0;top:44px;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;z-index:60}
+.toast{background:rgba(28,32,36,.92);color:#fff;padding:9px 16px;border-radius:8px;font-size:13px;max-width:70%;text-align:center;animation:tin .25s ease}
+.toast.ok{background:#1e7a3e}
+@keyframes tin{from{opacity:0;transform:translateY(-6px)}}
+.vkwarn{display:flex;gap:10px;align-items:flex-start;background:var(--mark);color:#1f1a05;border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:.95rem;line-height:1.45}
+.vkwarn .ico{font-size:1.3rem;line-height:1}
+.vkb.pulse{animation:vpulse .9s ease 3}
+@keyframes vpulse{50%{box-shadow:0 0 0 5px var(--mark)}}
+/* on-screen keyboard */
+.vkb{min-width:900px;margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px 16px}
+.vkb .vh{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+.vkb .vh b{font-family:var(--display);font-size:1.05rem}
+.vkb .vh span{font-size:.88rem;color:var(--muted)}
+.readout{font-size:.9rem;min-height:1.6em;margin-bottom:8px;color:var(--muted)}
+.readout b{color:var(--ink)}
+.kb{display:flex;flex-direction:column;gap:5px;user-select:none}
+.kr{display:flex;gap:5px}
+.k{flex:1 1 0;min-width:0;height:40px;border:1px solid var(--line);border-bottom-width:3px;border-radius:7px;background:var(--bg);color:var(--ink);font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;display:grid;place-items:center;padding:0 4px;white-space:nowrap;overflow:hidden}
+.k:hover{border-color:var(--accent)}
+.k:active{transform:translateY(1px)}
+.k.mod{background:var(--surface)}
+.k.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.k.dis{opacity:.45;cursor:default}
+.k.fn{height:28px;font-size:.72rem}
+.k.flash{background:var(--mark);color:#1f1a05}
+.k small{font-weight:400;font-size:.7rem}
+.sc td:last-child,.sc th:last-child{text-align:right}
+.sc th{text-align:left;font-size:.8rem;color:var(--muted);padding-bottom:4px;font-weight:700}
+.sc td:nth-child(2){text-align:right;padding-left:10px}
+.sc td{white-space:nowrap}
+@media (max-width:480px){.sc td{white-space:normal}.sc kbd{padding:1px 4px}}
+.sc td:first-child{white-space:normal}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a href="index.html" style="display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.92rem;color:var(--accent);text-decoration:none;margin-bottom:10px">← Alle øvelser</a>
+  <header class="top">
+    <div>
+      <div class="eyebrow">Digitale ferdigheter · Snarveier</div>
+      <h1 class="pt">Lær <span class="hl">hurtigtaster</span></h1>
+      <p class="lead">Med hurtigtaster sparer du mange klikk. Først øver du på snarveier i et dokument med ditt eget tastatur. Deretter bruker du tastaturet på skjermen til snarveiene som datamaskinen ellers ville reagert på selv.</p>
+    </div>
+    <div class="osbar">Hva slags maskin har du?
+      <div class="seg" role="group" aria-label="Velg maskin"><button data-os="win" aria-pressed="false">PC</button><button data-os="mac" aria-pressed="false">Mac</button></div>
+    </div>
+  </header>
+  <p class="narrow-note">Øvelsen fungerer best på en datamaskin med tastatur. Skjermen under kan skyves sidelengs.</p>
+  <div class="work">
+    <div class="stage">
+      <div class="bezel"><div class="screen" id="screen"></div></div>
+      <div class="vkb" id="vkb"></div>
+    </div>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+  <section class="ref">
+    <div class="card"><h3>I dokumenter og programmer</h3><table class="sc" id="sc1"></table></div>
+    <div class="card"><h3>På datamaskinen</h3><table class="sc" id="sc2"></table></div>
+    <div class="card">
+      <h3>Slik bruker du en hurtigtast</h3>
+      <ul>
+        <li><b>Hold inne</b> den første tasten (for eksempel <kbd>Ctrl</kbd> eller <kbd>⌘</kbd>), og trykk så den andre. Slipp etterpå.</li>
+        <li>På Mac gjør <kbd>⌘ Cmd</kbd> det samme som <kbd>Ctrl</kbd> gjør på PC.</li>
+        <li>Merk teksten først, så vet maskinen hva du vil kopiere, klippe ut eller gjøre fet.</li>
+        <li>Har du gjort noe dumt? <kbd>Ctrl</kbd> + <kbd>Z</kbd> (Mac: <kbd>⌘</kbd> + <kbd>Z</kbd>) angrer. Du kan trykke flere ganger.</li>
+        <li>I <b>norsk Word</b> på PC er fet skrift <kbd>Ctrl</kbd> + <kbd>F</kbd>, kursiv <kbd>Ctrl</kbd> + <kbd>K</kbd> og søk <kbd>Ctrl</kbd> + <kbd>B</kbd>. I nettleseren, Teams og engelsk Word er det motsatt: <kbd>Ctrl</kbd> + <kbd>B</kbd> gir fet skrift og <kbd>Ctrl</kbd> + <kbd>F</kbd> søker.</li>
+        <li>Lås maskinen når du går fra den, så ingen kan bruke kontoen din.</li>
+      </ul>
+    </div>
+  </section>
+  <p class="teacher">Til læreren: Snarveiene i dokumentet bruker elevens ekte tastatur. Snarveier som Alt+Tab, Win+L og skjermbilde ville den ekte datamaskinen reagert på selv, så de øves på tastaturet på skjermen. Elevene kan også bruke tastaturet på skjermen til alle oppdragene, for eksempel på nettbrett. Fremgangen lagres ikke. Hver gang siden åpnes eller lastes inn på nytt, starter alle oppgavene fra begynnelsen. Nettleserens automatiske oversettelse er slått av på denne siden, slik at elevene ser de samme norske ordene som på skolens maskiner.</p>
+  <p class="creator">Laget av <b>Silja Nordvik</b> ved Sauda vgs.</p>
+</div>
+
+<script>
+const DOC0=`<div class="h">Klassefest fredag 🎉</div><div>Mat:</div><div>- Pizza</div><div>- Gulrøtter</div><div>Drikke:</div><div>- Brus</div><div>- Kake</div><div>- Vann</div><div><br></div><div>Husk: Alle tar med en kopp og servietter.</div>`;
+const SC={win:{selall:"ctrl+a",copy:"ctrl+c",cut:"ctrl+x",paste:"ctrl+v",undo:"ctrl+z",redo:"ctrl+y",bold:"ctrl+f",italic:"ctrl+k",under:"ctrl+u",find:"ctrl+b",save:"ctrl+s",print:"ctrl+p",switch:"alt+tab",snip:"shift+win+s",search:"win+s",lock:"win+l",close:"alt+f4"},
+          mac:{selall:"cmd+a",copy:"cmd+c",cut:"cmd+x",paste:"cmd+v",undo:"cmd+z",redo:"shift+cmd+z",bold:"cmd+b",italic:"cmd+i",under:"cmd+u",find:"cmd+f",save:"cmd+s",print:"cmd+p",switch:"cmd+tab",snip:"shift+cmd+4",search:"cmd+space",lock:"ctrl+cmd+q",close:"cmd+q"}};
+const NAMES={selall:"Merk alt",copy:"Kopier",cut:"Klipp ut",paste:"Lim inn",undo:"Angre",redo:"Gjør om",bold:"Fet skrift",italic:"Kursiv",under:"Understreking",find:"Søk i dokumentet",save:"Lagre",print:"Skriv ut",switch:"Bytt program",snip:"Skjermbilde av et utsnitt",search:"Søk etter programmer",lock:"Lås maskinen",close:"Lukk programmet"};
+const DOCACTS=["selall","copy","cut","paste","undo","redo","bold","italic","under","find","save","print"];
+function fresh(){return {os:/Mac/.test(navigator.userAgent)?"mac":"win",m:0,flags:{},active:"word",closed:{},saved:false,clip:""}}
+let S=fresh();
+let ui={hint:false,resetAsk:false,ov:null,vmods:new Set(),snipRect:null,searchQ:""};
+const MAC=()=>S.os==="mac";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const KL={win:{ctrl:"Ctrl",alt:"Alt",shift:"Shift",win:"⊞ Win",cmd:"⊞ Win"},mac:{ctrl:"⌃ Control",alt:"⌥ Option",shift:"⇧ Shift",cmd:"⌘ Cmd",win:"⌘ Cmd"}};
+const keyLabel=(k,os=S.os)=>KL[os][k]||({space:"Mellomrom",tab:"Tab",f4:"F4",enter:"Enter",backspace:"⌫",esc:"Esc"}[k])||k.toUpperCase();
+const kbdHTML=(spec,os=S.os)=>spec.split("+").map(k=>`<kbd>${keyLabel(k,os)}</kbd>`).join(" + ");
+const K=a=>kbdHTML(SC[S.os][a]);
+const ed=()=>$("ed");
+const lines=()=>ed().innerText.split("\n").map(s=>s.trim()).filter(Boolean);
+
+/* ---------- missions ---------- */
+const VK="Denne snarveien ville den ekte datamaskinen brukt selv. Trykk den derfor på <b>tastaturet på skjermen</b>, under øvingsskjermen.";
+const M=[
+ {t:"Merk all teksten",d:"Klikk i dokumentet og merk all teksten med én hurtigtast.",h:()=>`Klikk et sted i teksten. Hold inne ${K("selall").split(" + ")[0]} og trykk ${K("selall").split(" + ")[1]}.`,ok:()=>S.flags.selall},
+ {t:"Gjør overskriften fet",d:"Merk overskriften «Klassefest fredag» og gjør den <b>fet</b>.",h:()=>`Dra med musen over overskriften så den blir merket. Trykk ${K("bold")}.`,
+  ok:()=>{const t=ed().firstElementChild;return S.flags.bold&&t&&/Klassefest/.test(t.textContent)&&!!t.querySelector("b,strong")}},
+ {t:"Kopier og lim inn",d:"Vi trenger mer drikke. Kopier linjen «- Brus» og lim den inn under «- Vann».",
+  h:()=>`Merk «- Brus» og trykk ${K("copy")}. Klikk på slutten av linjen «- Vann», trykk <kbd>Enter</kbd> og så ${K("paste")}.`,
+  ok:()=>S.flags.copy&&S.flags.paste&&(ed().innerText.match(/Brus/g)||[]).length>=2},
+ {t:"Klipp ut og flytt",d:"«- Kake» står under Drikke! Klipp den ut og lim den inn under «- Gulrøtter».",
+  h:()=>`Merk «- Kake» og trykk ${K("cut")}. Klikk på slutten av «- Gulrøtter», trykk <kbd>Enter</kbd> og så ${K("paste")}.`,
+  ok:()=>{const l=lines(),iM=l.findIndex(x=>/^Mat:/.test(x)),iD=l.findIndex(x=>/^Drikke:/.test(x)),iK=l.findIndex(x=>/Kake/.test(x));return S.flags.pasteAfterCut&&iK>iM&&iK<iD}},
+ {t:"Angre et uhell",d:"Slett <b>all</b> teksten med vilje. Få den så tilbake med angre-snarveien.",
+  h:()=>`Trykk ${K("selall")} og så <kbd>Delete</kbd> eller <kbd>${MAC()?"⌫":"Backspace"}</kbd>. Alt er borte! Trykk ${K("undo")} for å få det tilbake.`,ok:()=>S.flags.restored},
+ {t:"Finn et ord",d:"Bruk søk i dokumentet til å finne ordet «servietter».",h:()=>`Trykk ${K("find")}. Skriv <b>servietter</b> i søkefeltet som dukker opp.`,ok:()=>S.flags.found},
+ {t:"Lagre dokumentet",d:"Lagre dokumentet med en hurtigtast.",h:()=>`Trykk ${K("save")}. Se etter «Lagret» nederst i vinduet.`,ok:()=>S.saved},
+ {t:"Skriv ut",d:"Åpne utskriftsvinduet med en hurtigtast.",h:()=>`Trykk ${K("print")}. Du kan lukke vinduet med «Avbryt».`,ok:()=>S.flags.print},
+ {t:"Bytt til nettleseren",d:"Bytt fra Word til nettleseren uten å bruke musen. "+VK,h:()=>`Klikk ${K("switch").split(" + ")[0]} på tastaturet på skjermen, og så <kbd>Tab</kbd>.`,ok:()=>S.flags.switch},
+ {t:"Ta et skjermbilde av et utsnitt",d:"Ta et skjermbilde av bare en del av skjermen. "+VK,h:()=>`Klikk ${K("snip")} på tastaturet på skjermen, én tast om gangen. Dra så et område på øvingsskjermen.`,ok:()=>S.flags.snip},
+ {t:"Søk etter Word",d:"Finn et program raskt ved å søke. Åpne søket og skriv <b>word</b>. "+VK,h:()=>`Klikk ${K("search")} på tastaturet på skjermen. Skriv så <b>word</b> med ditt eget tastatur.`,ok:()=>S.flags.searched},
+ {t:"Lås maskinen",d:"Du skal gå fra maskinen. Lås den, så ingen andre kan bruke den. "+VK,h:()=>`Klikk ${K("lock")} på tastaturet på skjermen. Klikk på låseskjermen for å låse opp igjen.`,ok:()=>S.flags.lock},
+ {t:"Lukk programmet",d:"Lukk programmet som er åpent foran med en hurtigtast. "+VK,h:()=>`Klikk ${K("close")} på tastaturet på skjermen.`,ok:()=>S.flags.close}
+];
+function check(){let adv=false;while(S.m<M.length&&M[S.m].ok()){S.m++;adv=true}
+  if(adv){ui.hint=false;toast(S.m>=M.length?"Alle oppdrag fullført!":"✓ Oppdrag fullført","ok");renderVKB()}renderPanel(adv)}
+const panel=$("panel");
+function renderPanel(pop){
+  const n=M.length,m=Math.min(S.m,n);
+  let h=`<div class="prog"><span>Oppdrag <b>${Math.min(m+1,n)}</b> av ${n}</span><div class="bar"><i style="width:${m/n*100}%"></i></div></div>`;
+  if(S.m>=n)h+=`<div class="fin"><h2>Du klarte alt!</h2><p>Nå kan du de viktigste hurtigtastene. Bruk dem hver dag, så sitter de etter en uke. Vis læreren din skjermen.</p></div>`;
+  else{const c=M[m];h+=`<div class="now${pop?" pop":""}"><div class="eyebrow">${m<8?"Del 1 · Ditt eget tastatur":"Del 2 · Tastaturet på skjermen"}</div><h2>${c.t}</h2><p>${c.d}</p><button class="hintbtn" data-p="hint" aria-expanded="${ui.hint}">${ui.hint?"Skjul hint":"Vis hint"}</button>${ui.hint?`<div class="hint">${c.h()}</div>`:""}</div>`}
+  h+=`<ol class="mlist">${M.map((x,i)=>`<li class="${i<S.m?"done":i===S.m?"cur":""}"><span class="n">${i<S.m?"✓":i+1}</span><span>${x.t}</span></li>`).join("")}</ol>`;
+  h+=`<div class="reset">${ui.resetAsk?`Alt tilbakestilles. Sikker? <button class="warn" data-p="resetyes">Ja, start på nytt</button><button data-p="resetno">Avbryt</button>`:`<button data-p="reset">Start på nytt</button>`}</div>`;
+  panel.innerHTML=h;
+}
+panel.addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;const p=b.dataset.p;
+  if(p==="hint")ui.hint=!ui.hint;if(p==="reset")ui.resetAsk=true;if(p==="resetno")ui.resetAsk=false;
+  if(p==="resetyes"){const os=S.os;S=fresh();S.os=os;ui={hint:false,resetAsk:false,ov:null,vmods:new Set(),snipRect:null,searchQ:""};build(true);return}
+  renderPanel()});
+
+/* ---------- screen ---------- */
+const screen=$("screen");
+function build(resetDoc){
+  const old=!resetDoc&&ed()?ed().innerHTML:DOC0;
+  screen.className="screen "+S.os;
+  document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.os===S.os));
+  const tbR=MAC()?"":`<span class="ctl"><span>─</span><span>▢</span><span>✕</span></span>`,tbL=MAC()?`<span class="lights"><i></i><i></i><i></i></span>`:"";
+  screen.innerHTML=(MAC()?`<div class="mbar"><span style="font-weight:700" id="mapp">Word</span><span>Arkiv</span><span>Rediger</span><span>Vis</span><span>Vindu</span><span>Hjelp</span><span class="r">tir. 1. des. 10:28</span></div>`:"")+
+  `<div class="desk" id="desk"><div class="dicons"><button class="dicon" data-a="open" data-k="word"><span style="background:#185abd">W</span>Klassefest</button><button class="dicon" data-a="open" data-k="web"><span style="background:#e8eaed;color:#1a73e8">🌐</span>Nettleser</button></div>
+   <div class="appw" id="wWeb" data-w="web"><div class="tb">${tbL}<span class="ttl">Skoleportalen – Nettleser</span>${tbR}</div><div class="webc"><div class="bar">🔒 skoleportalen.no/timeplan</div><b style="font-size:18px">Timeplan uke 49</b><i style="width:80%"></i><i style="width:65%"></i><i style="width:72%"></i><i style="width:50%"></i></div></div>
+   <div class="appw" id="wWord" data-w="word"><div class="tb">${tbL}<span class="ttl" id="wtitle">Klassefest.docx – Word</span>${tbR}</div>
+    <div class="rib"><span>Fil</span><b>Hjem</b><span>Sett inn</span><span>Oppsett</span><span>Se gjennom</span><span>Visning</span></div>
+    <div class="findbar" id="findbar" hidden><span>🔍</span><input id="findin" placeholder="Søk i dokumentet" autocomplete="off" aria-label="Søk i dokumentet"><span id="findc" style="color:#555"></span><button data-a="closefind" aria-label="Lukk søk">✕</button></div>
+    <div class="pagewrap"><div class="page" id="ed" contenteditable="true" spellcheck="false" aria-label="Dokument">${old}</div></div>
+    <div class="status"><span>Side 1 av 1</span><span id="wstat">${S.saved?`<span class="saved">✓ Lagret</span>`:"Ikke lagret"}</span></div></div>
+  </div><div id="ov"></div>`+
+  (MAC()?`<div class="dock"><span style="background:#2f8be6">F</span><span id="dWord" style="background:#185abd">W</span><span id="dWeb" style="background:#e8eaed;color:#1a73e8">🌐</span><span style="background:#8e8e93">⚙</span></div>`
+        :`<div class="taskbar"><button class="ti"><span style="background:#1a73c8">⊞</span></button><button class="ti"><span style="background:#ffc94a">📁</span></button><button class="ti" id="tWord" data-a="open" data-k="word"><span style="background:#185abd">W</span></button><button class="ti" id="tWeb" data-a="open" data-k="web"><span style="background:#e8eaed;color:#1a73e8">🌐</span></button><span class="clock">10:28<br>01.12.2026</span></div>`)+`<div id="toasts"></div>`;
+  ed().addEventListener("input",afterEdit);
+  $("findin").addEventListener("input",doFind);
+  updWin();renderOv();renderVKB();renderRef();renderPanel();
+}
+function updWin(){
+  ["word","web"].forEach(w=>{const el=$(w==="word"?"wWord":"wWeb");el.classList.toggle("closed",!!S.closed[w]);el.classList.toggle("front",S.active===w);el.classList.toggle("inactive",S.active!==w)});
+  if(MAC()){$("mapp").textContent=S.closed[S.active]?"Finder":S.active==="word"?"Word":"Nettleser";$("dWord").classList.toggle("open",!S.closed.word);$("dWeb").classList.toggle("open",!S.closed.web)}
+  else{[["tWord","word"],["tWeb","web"]].forEach(([id,w])=>{$(id).classList.toggle("open",!S.closed[w]);$(id).classList.toggle("act",S.active===w&&!S.closed[w])})}
+  const st=$("wstat");if(st)st.innerHTML=S.saved?`<span class="saved">✓ Lagret</span>`:"Ikke lagret";
+}
+function afterEdit(){const t=ed().innerText.trim();if(t==="")S.flags.emptied=true;if(S.flags.emptied&&/Mat:/.test(t)&&S.flags.undo)S.flags.restored=true;if(S.saved){S.saved=false;updWin()}check()}
+function doFind(){const q=$("findin").value.trim().toLowerCase();let n=0;const ranges=[];
+  if(q){const w=document.createTreeWalker(ed(),NodeFilter.SHOW_TEXT);let node;while(node=w.nextNode()){const t=node.textContent.toLowerCase();let i=t.indexOf(q);while(i>=0){n++;const r=new Range();r.setStart(node,i);r.setEnd(node,i+q.length);ranges.push(r);i=t.indexOf(q,i+q.length)}}}
+  if(window.CSS&&CSS.highlights){CSS.highlights.delete("finn");if(ranges.length)CSS.highlights.set("finn",new Highlight(...ranges))}
+  $("findc").textContent=q?(n?`${n} treff`:"Ingen treff"):"";if(n&&q.includes("servietter")){S.flags.found=true;check()}}
+function renderOv(){const o=$("ov");if(!o)return;const v=ui.ov;let h="";
+  if(v==="switch")h=`<div class="switcher">${[["word","W","#185abd","Word – Klassefest"],["web","🌐","#e8eaed","Nettleser"]].filter(x=>!S.closed[x[0]]).map(([w,i,c,l])=>`<div class="${w!==S.active?"sel":""}"><b style="background:${c};color:${w==="web"?"#1a73e8":"#fff"}">${i}</b>${l}</div>`).join("")}</div>`;
+  if(v==="snip")h=`<div class="snip" id="snip"><div class="tools">${MAC()?"Dra for å velge et område · Esc avbryter":"✂️ Rektangel · Fritt · Vindu · Fullskjerm"}</div><div class="msg">Dra med musen over et område</div>${ui.snipRect?`<div class="rect" style="left:${ui.snipRect.x}px;top:${ui.snipRect.y}px;width:${ui.snipRect.w}px;height:${ui.snipRect.h}px"></div>`:""}</div>`;
+  if(v==="search"){const q=ui.searchQ.toLowerCase();h=`<div class="search" role="dialog" aria-label="Søk"><input id="sin" value="${esc(ui.searchQ)}" placeholder="${MAC()?"Spotlight-søk":"Skriv her for å søke"}" autocomplete="off"><div class="res">${q?[["Word","W","#185abd"],["WordPad","📝","#0b6a9e"],["Nettleser","🌐","#1a73e8"]].filter(x=>x[0].toLowerCase().includes(q)).map(([n,i,c],j)=>`<div class="${j?"":"top"}"><span style="background:${c}">${i}</span><b>${n}</b>${j?"":`<small style="margin-left:auto;color:#666">Program</small>`}</div>`).join("")||`<div style="color:#666">Ingen treff</div>`:`<div style="color:#666">Skriv for å søke etter programmer og filer</div>`}</div></div>`}
+  if(v==="lock")h=`<div class="lock" data-a="unlock"><div class="t">10:28</div><div>tirsdag 1. desember</div><small>Maskinen er låst. Klikk for å låse opp.</small></div>`;
+  if(v==="print")h=`<div class="print"><div class="dlg" role="dialog" aria-label="Skriv ut"><div class="opts"><h4>Skriv ut</h4><label>Skriver<select><option>Skolens skriver – 2. etg.</option></select></label><label>Kopier<select><option>1</option></select></label><label>Farge<select><option>Svart-hvitt</option></select></label></div><div class="prev"><div><b style="font-size:9px">Klassefest fredag</b><i style="width:60%"></i><i style="width:80%"></i><i style="width:70%"></i><i style="width:50%"></i></div></div><div class="btns"><button class="btn" data-a="closeov">Avbryt</button><button class="btn prim" data-a="doprint">Skriv ut</button></div></div></div>`;
+  o.innerHTML=h;
+  if(v==="search"){const i=$("sin");i.focus();i.setSelectionRange(i.value.length,i.value.length);i.addEventListener("input",()=>{ui.searchQ=i.value;if(/word/i.test(ui.searchQ))S.flags.searched=true;renderOv();check()})}
+}
+function toast(msg,cls){const box=$("toasts");if(!box)return;while(box.children.length>=2)box.firstChild.remove();const t=document.createElement("div");t.className="toast"+(cls?" "+cls:"");t.innerHTML=msg;box.appendChild(t);setTimeout(()=>t.remove(),3800)}
+
+/* ---------- shortcut engine ---------- */
+const ORDER=["ctrl","alt","shift","win","cmd"];
+const comboStr=(mods,key)=>[...ORDER.filter(m=>mods.has(m)),key].join("+");
+function edSel(){const s=getSelection();return s.rangeCount&&ed().contains(s.anchorNode)?s:null}
+function needDoc(){if(S.closed.word||S.active!=="word"){toast("Denne snarveien virker i dokumentet. Klikk i Word-vinduet først.");return false}return true}
+function run(a,src){
+  if(DOCACTS.includes(a)&&!needDoc())return;
+  const e=ed();
+  switch(a){
+    case "selall":{e.focus();const r=document.createRange();r.selectNodeContents(e);const s=getSelection();s.removeAllRanges();s.addRange(r);S.flags.selall=true;toast("Alt er merket.");break}
+    case "copy":case "cut":{const s=edSel(),t=s?s.toString():"";if(!t){toast("Merk tekst først. Dra med musen over teksten.");return}S.clip=t;if(a==="cut"){document.execCommand("delete");S.flags.cut=true;toast("Klippet ut. Nå kan du lime inn et annet sted.")}else{S.flags.copy=true;toast("Kopiert!")}break}
+    case "paste":{if(!S.clip){toast("Utklippstavlen er tom. Kopier eller klipp ut noe først.");return}if(!edSel())e.focus();document.execCommand("insertText",false,S.clip);S.flags.paste=true;if(S.flags.cut)S.flags.pasteAfterCut=true;break}
+    case "undo":if(!edSel())e.focus();document.execCommand("undo");S.flags.undo=true;afterEdit();break;
+    case "redo":if(!edSel())e.focus();document.execCommand("redo");break;
+    case "bold":case "italic":case "under":{const s=edSel();if(!s||s.isCollapsed){toast("Merk teksten du vil endre først.");return}document.execCommand({bold:"bold",italic:"italic",under:"underline"}[a]);if(a==="bold")S.flags.bold=true;break}
+    case "find":if(!MAC()&&S.m===1)toast("Ctrl + B er Søk i norsk Word. Fet skrift er "+K("bold")+".");$("findbar").hidden=false;$("findin").focus();$("findin").select();break;
+    case "save":S.saved=true;updWin();toast("Dokumentet er lagret.");break;
+    case "print":ui.ov="print";S.flags.print=true;renderOv();break;
+    case "switch":{const open=["word","web"].filter(w=>!S.closed[w]);if(open.length<2){toast("Bare ett program er åpent.");return}ui.ov="switch";renderOv();setTimeout(()=>{S.active=S.active==="word"?"web":"word";ui.ov=null;S.flags.switch=true;renderOv();updWin();check()},900);return}
+    case "snip":ui.ov="snip";ui.snipRect=null;renderOv();break;
+    case "search":ui.ov="search";ui.searchQ="";renderOv();break;
+    case "lock":ui.ov="lock";S.flags.lock=true;renderOv();break;
+    case "close":{if(S.closed[S.active]){toast("Ingen programmer er åpne foran.");return}const w=S.active;S.closed[w]=true;S.active=w==="word"?"web":"word";if(S.closed[S.active])S.active=w;S.flags.close=true;updWin();toast((w==="word"?"Word":"Nettleseren")+" ble lukket. Dobbeltklikk på ikonet på skrivebordet for å åpne igjen.");break}
+  }
+  check();
+}
+function handleCombo(mods,key,src){
+  const c=comboStr(mods,key);
+  const a=Object.keys(SC[S.os]).find(k=>SC[S.os][k]===c);
+  const label=mods.size?[...ORDER.filter(m=>mods.has(m)),key].map(k=>`<kbd>${keyLabel(k)}</kbd>`).join(" + "):"";
+  if(label&&$("readout"))$("readout").innerHTML=`Du trykket: ${label}${a?` → <b>${NAMES[a]}</b>`:""}`;
+  if(a){run(a,src);return true}
+  if(!MAC()&&c==="ctrl+i"){toast("I norsk Word er kursiv "+K("italic")+".");return true}
+  const other=MAC()?"win":"mac",oa=Object.keys(SC[other]).find(k=>SC[other][k]===c);
+  if(oa&&mods.size){toast(`Det er snarveien på ${MAC()?"PC":"Mac"}. På ${MAC()?"Mac":"PC"} er «${NAMES[oa]}» ${K(oa)}.`);return true}
+  return false;
+}
+/* real keyboard */
+function keyFromEvent(e){const c=e.code||"";if(/^Key[A-Z]$/.test(c))return c.slice(3).toLowerCase();if(/^Digit\d$/.test(c))return c.slice(5);if(c==="Space")return "space";if(c==="Tab")return "tab";if(/^F\d+$/.test(c))return c.toLowerCase();return (e.key||"").toLowerCase()}
+/* del 2: eleven bruker sitt eget tastatur til snarveier som datamaskinen tar selv */
+let lastWarn=0,away=false;
+function warnReal(){if(!(S.m>=8&&S.m<M.length))return;const now=Date.now();if(now-lastWarn<4000)return;lastWarn=now;
+  toast(`Det du trykket, skjedde på din egen ${MAC()?"Mac":"PC"}. Her må du klikke på <b>tastaturet under øvingsskrivebordet</b>.`);
+  vkb.classList.remove("pulse");void vkb.offsetWidth;vkb.classList.add("pulse");try{vkb.scrollIntoView({block:"center",behavior:"smooth"})}catch(e){}}
+document.addEventListener("keydown",e=>{if(S.m>=8&&S.m<M.length&&["Meta","OS","Alt","AltGraph"].includes(e.key))warnReal()},true);
+addEventListener("blur",()=>{if(S.m>=8&&S.m<M.length)away=true});
+addEventListener("focus",()=>{if(away){away=false;setTimeout(warnReal,150)}});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&S.m>=8&&S.m<M.length)away=true;else if(away){away=false;setTimeout(warnReal,150)}});
+document.addEventListener("keydown",e=>{
+  if(!(screen.contains(e.target)||e.target===document.body))return;
+  if(e.key==="Escape"){if(ui.ov&&ui.ov!=="lock"){ui.ov=null;renderOv()}if(!$("findbar").hidden&&document.activeElement===$("findin")){$("findbar").hidden=true;ed().focus()}return}
+  if(ui.ov==="lock"){e.preventDefault();unlock();return}
+  if(e.target.id==="sin"&&e.key==="Enter"){e.preventDefault();if(/wor/i.test(ui.searchQ)){ui.ov=null;renderOv();S.closed.word=false;S.active="word";updWin();toast("Word er åpnet.")}return}
+  const mods=new Set();if(e.ctrlKey)mods.add("ctrl");if(e.altKey)mods.add("alt");if(e.shiftKey)mods.add("shift");if(e.metaKey)mods.add(MAC()?"cmd":"win");
+  if(!(mods.has("ctrl")||mods.has("alt")||mods.has("cmd")||mods.has("win")))return;
+  const k=keyFromEvent(e);if(["control","alt","shift","meta","os"].includes(k))return;
+  if(handleCombo(mods,k,"real"))e.preventDefault();
+});
+document.addEventListener("copy",e=>{if(ed()&&ed().contains(e.target)){e.preventDefault()}});
+document.addEventListener("cut",e=>{if(ed()&&ed().contains(e.target)){e.preventDefault()}});
+document.addEventListener("paste",e=>{if(ed()&&ed().contains(e.target)){e.preventDefault()}});
+function unlock(){ui.ov=null;renderOv();toast("Velkommen tilbake!")}
+/* mouse on screen */
+screen.addEventListener("mousedown",e=>{const w=e.target.closest(".appw");if(w&&!ui.ov){S.active=w.dataset.w;updWin()}
+  const sn=e.target.closest("#snip");if(sn){const r=screen.getBoundingClientRect(),sc=r.width/screen.offsetWidth;const x0=(e.clientX-r.left)/sc,y0=(e.clientY-r.top)/sc;
+    const mv=ev=>{const x=(ev.clientX-r.left)/sc,y=(ev.clientY-r.top)/sc;ui.snipRect={x:Math.min(x,x0),y:Math.min(y,y0),w:Math.abs(x-x0),h:Math.abs(y-y0)};renderOv()};
+    const up=()=>{removeEventListener("mousemove",mv);removeEventListener("mouseup",up);ui.ov=null;ui.snipRect=null;S.flags.snip=true;renderOv();toast(MAC()?"Skjermbildet er lagret på skrivebordet.":"Skjermbildet er kopiert. Du kan lime det inn med "+K("paste")+".");check()};
+    addEventListener("mousemove",mv);addEventListener("mouseup",up);e.preventDefault()}});
+screen.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,k=b.dataset.k;
+  if(a==="unlock")unlock();
+  if(a==="closeov"){ui.ov=null;renderOv()}
+  if(a==="doprint"){ui.ov=null;renderOv();toast("Dokumentet er sendt til skriveren 🖨️")}
+  if(a==="closefind"){$("findbar").hidden=true;if(window.CSS&&CSS.highlights)CSS.highlights.delete("finn")}
+  if(a==="open"&&!e.target.closest(".dicon")){S.closed[k]=false;S.active=k;updWin()}});
+screen.addEventListener("dblclick",e=>{const b=e.target.closest(".dicon");if(b){S.closed[b.dataset.k]=false;S.active=b.dataset.k;updWin()}});
+
+/* on-screen keyboard */
+const vkb=$("vkb");
+function renderVKB(){
+  const L=r=>r.split(" ").map(k=>({k,l:k.toUpperCase()}));
+  const fn=[{k:"esc",l:"Esc"},...[1,2,3,4,5,6,7,8,9,10,11,12].map(i=>({k:"f"+i,l:"F"+i}))];
+  const num=[...L("1 2 3 4 5 6 7 8 9 0"),{k:"backspace",l:"⌫",w:1.6}];
+  const r1=[{k:"tab",l:"Tab",w:1.5},...L("q w e r t y u i o p å")];
+  const r2=[{k:"caps",l:"Caps",w:1.8,dis:1},...L("a s d f g h j k l ø æ"),{k:"enter",l:"Enter",w:1.6}];
+  const r3=[{k:"shift",l:MAC()?"⇧ Shift":"Shift",w:2.2,mod:1},...L("z x c v b n m , . -"),{k:"shift",l:MAC()?"⇧ Shift":"Shift",w:2.2,mod:1}];
+  const r4=MAC()?[{k:"fn",l:"fn",dis:1},{k:"ctrl",l:"⌃ control",w:1.4,mod:1},{k:"alt",l:"⌥ option",w:1.4,mod:1},{k:"cmd",l:"⌘ command",w:1.8,mod:1},{k:"space",l:"",w:6},{k:"cmd",l:"⌘ command",w:1.8,mod:1},{k:"alt",l:"⌥ option",w:1.4,mod:1}]
+                 :[{k:"ctrl",l:"Ctrl",w:1.5,mod:1},{k:"win",l:"⊞ Win",w:1.3,mod:1},{k:"alt",l:"Alt",w:1.3,mod:1},{k:"space",l:"",w:6.5},{k:"altgr",l:"Alt Gr",w:1.3,dis:1},{k:"ctrl",l:"Ctrl",w:1.5,mod:1}];
+  const row=(r,cls="")=>`<div class="kr">${r.map(x=>`<button class="k ${cls} ${x.mod?"mod":""} ${x.dis?"dis":""} ${ui.vmods.has(x.k)?"on":""}" data-vk="${x.k}" ${x.mod?`aria-pressed="${ui.vmods.has(x.k)}"`:""} style="flex-grow:${x.w||1}" ${x.dis?"tabindex='-1'":""}>${esc(x.l)||"&nbsp;"}</button>`).join("")}</div>`;
+  const part2=S.m>=8&&S.m<M.length;
+  vkb.innerHTML=`${part2?`<div class="vkwarn" role="note"><span class="ico" aria-hidden="true">⚠️</span><span><b>Bruk tastaturet her, ikke ditt eget.</b> Snarveiene i del 2 bruker datamaskinen selv. Trykker du dem på ditt eget tastatur, skjer det på din egen ${MAC()?"Mac":"PC"} (du bytter program eller tar et ekte skjermbilde), ikke i øvingsskrivebordet. Klikk på tastene under, én om gangen.</span></div>`:""}<div class="vh"><b>Tastaturet på skjermen</b><span>Klikk på tastene én om gangen. ${MAC()?"⌘, ⌥, ⌃":"Ctrl, Alt, Win"} og Shift blir «holdt inne» til du klikker neste tast.</span></div><div class="readout" id="readout">${ui.vmods.size?"Holder inne: "+[...ORDER.filter(m=>ui.vmods.has(m))].map(k=>`<kbd>${keyLabel(k)}</kbd>`).join(" + ")+" + …":"Du trykket: –"}</div>
+   <div class="kb">${row(fn,"fn")}${row(num)}${row(r1)}${row(r2)}${row(r3)}${row(r4)}</div>`;
+}
+vkb.addEventListener("mousedown",e=>{const b=e.target.closest("[data-vk]");if(!b)return;e.preventDefault();if(b.classList.contains("dis"))return;const k=b.dataset.vk;
+  if(["ctrl","alt","shift","win","cmd"].includes(k)){ui.vmods.has(k)?ui.vmods.delete(k):ui.vmods.add(k);renderVKB();return}
+  const mods=new Set(ui.vmods);ui.vmods.clear();renderVKB();
+  vkb.querySelectorAll(`[data-vk="${CSS.escape(k)}"]`).forEach(x=>{x.classList.add("flash");setTimeout(()=>x.classList.remove("flash"),250)});
+  if(mods.size&&[...mods].some(m=>m!=="shift")){if(!handleCombo(mods,k,"virtual"))$("readout").innerHTML=`Du trykket: ${[...ORDER.filter(m=>mods.has(m)),k].map(x=>`<kbd>${keyLabel(x)}</kbd>`).join(" + ")} – det er ikke en snarvei i denne øvelsen.`;return}
+  if(ui.ov==="lock"){unlock();return}
+  // plain typing
+  const ch=k==="space"?" ":k.length===1?(mods.has("shift")?k.toUpperCase():k):null;
+  const act=document.activeElement;
+  if(act&&act.tagName==="INPUT"){if(k==="backspace")act.value=act.value.slice(0,-1);else if(ch)act.value+=ch;act.dispatchEvent(new Event("input",{bubbles:true}));if(k==="enter")act.dispatchEvent(new KeyboardEvent("keydown",{key:"Enter",bubbles:true}));return}
+  if(edSel()){if(k==="backspace")document.execCommand("delete");else if(k==="enter")document.execCommand("insertParagraph");else if(ch)document.execCommand("insertText",false,ch);return}
+  if(k==="tab"&&!mods.size)toast("Tab alene flytter til neste felt. Prøv sammen med "+(MAC()?"⌘":"Alt")+".");
+});
+
+function renderRef(){
+  const row=a=>`<tr><td>${NAMES[a]}</td><td>${kbdHTML(SC.win[a],"win")}</td><td>${kbdHTML(SC.mac[a],"mac").replace(/⌘ Cmd/g,"⌘").replace(/⇧ Shift/g,"⇧").replace(/⌃ Control/g,"⌃").replace(/⌥ Option/g,"⌥")}</td></tr>`;
+  const head=`<tr><th></th><th>PC</th><th>Mac</th></tr>`;
+  $("sc1").innerHTML=head+["copy","cut","paste","undo","redo","selall","bold","italic","under","find","save","print"].map(row).join("");
+  $("sc2").innerHTML=head+["switch","snip","search","lock","close"].map(row).join("");
+}
+document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{S.os=b.dataset.os;ui.vmods.clear();build()}));
+build(true);check();
+</script>
+</body>
+</html>

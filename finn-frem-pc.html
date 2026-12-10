@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="nb" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Finn frem på PC-en</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="author" content="Silja Nordvik">
+<!-- Laget av Silja Nordvik ved Sauda vgs. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Noto+Sans:wght@400;700&family=Noto+Sans+Thai:wght@400;700&display=swap">
+<style>
+/* Layout: workbook header, then a workspace with the practice screen and a mission panel side by side, then reference cards */
+:root{
+  --bg:#eef1ed; --surface:#ffffff; --ink:#17212a; --muted:#55626c; --line:#d3dbd4;
+  --accent:#0e6b62; --accent-ink:#ffffff; --accent-soft:#d8ece8; --mark:#f6d455; --done:#2c8548;
+  --display:"Bricolage Grotesque","Noto Sans","Noto Sans Thai","Segoe UI",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible","Noto Sans","Noto Sans Thai","Segoe UI",system-ui,sans-serif;
+  /* the practice screen keeps a fixed light look, like a real monitor */
+  --s-win:#ffffff; --s-chrome:#f3f3f3; --s-line:#e2e2e2; --s-text:#1b1b1b; --s-sub:#616161;
+  --s-sel:#cce4f7; --s-hover:#e9eef4; --s-acc:#0067c0; --s-word:#185abd; --s-dim:rgba(0,0,0,.28);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11171b; --surface:#1a2228; --ink:#e7edf0; --muted:#9aa8b1; --line:#2b363d;
+  --accent:#4fbfb2; --accent-ink:#0b1a18; --accent-soft:#183a36; --mark:#e3bd38; --done:#5cc27c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11171b; --surface:#1a2228; --ink:#e7edf0; --muted:#9aa8b1; --line:#2b363d;
+  --accent:#4fbfb2; --accent-ink:#0b1a18; --accent-soft:#183a36; --mark:#e3bd38; --done:#5cc27c; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+.wrap{max-width:1480px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 48px}
+header.top{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between;margin-bottom:22px}
+.eyebrow{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4.2vw,3.1rem);line-height:1.05;margin:.2em 0 .25em;text-wrap:balance}
+h1 .hl{background:linear-gradient(transparent 58%,var(--mark) 58%,var(--mark) 92%,transparent 92%);padding:0 .08em}
+.lead{max-width:62ch;margin:0;color:var(--muted)}
+.other{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:10px;font-weight:700;font-size:.92rem}
+.other:hover{border-color:var(--accent)}
+.narrow-note{display:none;font-size:.88rem;color:var(--muted);margin:0 0 12px}
+@media (max-width:900px){.narrow-note{display:block}}
+
+.work{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+@media (max-width:1180px){.work{grid-template-columns:minmax(0,1fr)}.panel{order:-1;position:static!important}}
+.stage{overflow-x:auto;border-radius:14px;min-width:0}
+.bezel{min-width:860px;background:#1d2329;padding:12px 12px 26px;border-radius:14px;position:relative}
+.bezel::after{content:"";position:absolute;left:50%;bottom:9px;width:44px;height:6px;margin-left:-22px;border-radius:3px;background:#3a434b}
+
+/* ---------- mission panel ---------- */
+.panel{position:sticky;top:max(16px,env(safe-area-inset-top,0px));background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.prog{display:flex;flex-direction:column;gap:6px;font-size:.85rem;color:var(--muted)}
+.prog b{color:var(--ink)}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .4s}
+.now{background:var(--accent-soft);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.now h2{font-family:var(--display);font-weight:800;font-size:1.35rem;line-height:1.15;margin:0;text-wrap:balance}
+.now p{margin:0;font-size:.95rem}
+.now.pop{animation:pop .6s ease}
+@keyframes pop{0%{transform:scale(.96);background:var(--mark)}100%{transform:none}}
+.hintbtn{align-self:start;font:inherit;font-size:.88rem;font-weight:700;background:var(--surface);color:var(--accent);border:1.5px solid var(--accent);border-radius:8px;padding:6px 12px;cursor:pointer}
+.hint{font-size:.92rem;background:var(--surface);border-radius:8px;padding:10px 12px;border-left:4px solid var(--mark)}
+kbd{font-family:var(--body);font-size:.82em;font-weight:700;border:1px solid var(--line);border-bottom-width:2.5px;border-radius:5px;padding:1px 6px;background:var(--bg);color:var(--ink);white-space:nowrap}
+.mlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;font-size:.88rem}
+.mlist li{display:grid;grid-template-columns:24px 1fr;gap:8px;align-items:start;padding:5px 6px;border-radius:7px;color:var(--muted)}
+.mlist li .n{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:.72rem;font-weight:700;font-variant-numeric:tabular-nums}
+.mlist li.done{color:var(--ink)}
+.mlist li.done .n{background:var(--done);border-color:var(--done);color:#fff}
+.mlist li.cur{background:var(--accent-soft);color:var(--ink);font-weight:700}
+.mlist li.cur .n{border-color:var(--accent);color:var(--accent)}
+.reset{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.85rem;color:var(--muted)}
+.reset button{font:inherit;font-size:.85rem;background:none;border:1px solid var(--line);color:var(--ink);border-radius:7px;padding:5px 10px;cursor:pointer}
+.reset button.warn{border-color:#c0392b;color:#c0392b}
+.fin{display:flex;flex-direction:column;gap:8px;background:var(--mark);color:#1f1a05;border-radius:12px;padding:18px}
+.fin h2{font-family:var(--display);font-weight:800;font-size:1.5rem;margin:0}
+.fin p{margin:0}
+
+/* ---------- reference ---------- */
+.ref{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;margin-top:28px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;min-width:0}
+.card h3{font-family:var(--display);font-weight:800;font-size:1.25rem;margin:0 0 12px}
+dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:8px 14px;font-size:.93rem}
+dt{font-weight:700}
+dd{margin:0;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+td{padding:7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:last-child{text-align:right;padding-left:12px}
+.card ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px;font-size:.93rem}
+.bad{color:#b23a2c;text-decoration:line-through}
+.good{color:var(--done);font-weight:700}
+.teacher{margin-top:20px;font-size:.85rem;color:var(--muted)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+
+/* =========================================================
+   Practice screen (simulated computer)
+   ========================================================= */
+.screen{position:relative;height:600px;border-radius:6px;overflow:hidden;color:var(--s-text);font-size:13px;line-height:1.35;user-select:none;-webkit-user-select:none;cursor:default}
+.screen.win{font-family:"Segoe UI","Segoe UI Variable",system-ui,sans-serif;background:radial-gradient(ellipse at 70% 110%,#1f5fbf 0%,transparent 55%),radial-gradient(ellipse at 20% 0%,#9cc6ef 0%,transparent 60%),linear-gradient(160deg,#5b93d6,#1d4f9b)}
+.screen.mac{--s-acc:#0a63d8;--s-sel:#0a63d8;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;background:radial-gradient(ellipse at 15% 100%,#f0a35e 0%,transparent 50%),radial-gradient(ellipse at 85% 10%,#7a6fd6 0%,transparent 55%),linear-gradient(170deg,#3e5aa8,#b0679b)}
+.screen button{font:inherit;color:inherit;cursor:default}
+.screen svg{display:block}
+#layer{position:absolute;inset:0}
+#toasts{position:absolute;left:0;right:0;top:44px;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;z-index:60}
+.toast{background:rgba(28,32,36,.92);color:#fff;padding:9px 16px;border-radius:8px;font-size:13px;max-width:80%;text-align:center;animation:tin .25s ease}
+.toast.ok{background:#1e7a3e}
+@keyframes tin{from{opacity:0;transform:translateY(8px)}}
+
+/* desktop icons */
+.desk{position:absolute;inset:8px 8px 56px;display:grid;grid-template-rows:repeat(auto-fill,88px);grid-auto-flow:column;grid-auto-columns:86px;gap:4px;align-content:start}
+.mac .desk{inset:34px 12px 84px;direction:rtl}
+.dicon{direction:ltr;background:none;border:1px solid transparent;border-radius:4px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.7);font-size:12px;text-align:center;line-height:1.2}
+.dicon svg{width:44px;height:44px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
+.dicon:hover{background:rgba(255,255,255,.14)}
+.dicon.sel{background:rgba(255,255,255,.28);border-color:rgba(255,255,255,.45)}
+.mac .dicon.sel{background:none;border-color:transparent}
+.mac .dicon.sel svg{background:rgba(0,0,0,.22);border-radius:5px}
+.mac .dicon.sel span{background:var(--s-acc);border-radius:4px;text-shadow:none;padding:0 4px}
+.dicon input{width:84px;font:inherit;font-size:12px;text-align:center;color:#000;text-shadow:none}
+
+/* windows taskbar */
+.taskbar{position:absolute;left:0;right:0;bottom:0;height:48px;background:rgba(232,238,245,.86);backdrop-filter:blur(18px);border-top:1px solid rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;z-index:25}
+.tb-mid{display:flex;align-items:center;gap:4px}
+.tb{position:relative;width:42px;height:40px;border:0;background:none;border-radius:5px;display:grid;place-items:center}
+.tb:hover,.tb.act{background:rgba(255,255,255,.7)}
+.tb svg{width:26px;height:26px}
+.tb.on::after{content:"";position:absolute;bottom:2px;left:50%;width:6px;height:3px;margin-left:-3px;border-radius:2px;background:#8a8a8a}
+.tb.on.fr::after{width:16px;margin-left:-8px;background:var(--s-acc)}
+.tb-search{display:flex;align-items:center;gap:8px;height:32px;width:170px;border-radius:16px;border:1px solid #d6d6d6;background:#fff;padding:0 12px;color:#555;margin:0 4px}
+.tb-search svg{width:14px;height:14px}
+.clock{position:absolute;right:12px;text-align:right;font-size:12px;line-height:1.3}
+/* start menu */
+.startm{position:absolute;bottom:56px;left:50%;width:540px;margin-left:-270px;background:rgba(242,245,249,.97);backdrop-filter:blur(20px);border:1px solid #d9dde2;border-radius:10px;box-shadow:0 18px 50px rgba(0,0,0,.3);z-index:40;display:flex;flex-direction:column}
+.ss{margin:22px 26px 10px;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #d3d3d3;border-bottom:2px solid var(--s-acc);border-radius:18px;padding:0 14px;height:36px}
+.ss svg{width:15px;height:15px;flex:none}
+.ss input{border:0;outline:0;flex:1;font:inherit;background:none;color:#000}
+.sh{margin:10px 34px 6px;font-weight:600}
+.pins{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:0 26px 18px}
+.pin{border:0;background:none;border-radius:6px;padding:10px 2px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px}
+.pin:hover{background:rgba(255,255,255,.9)}
+.pin svg{width:34px;height:34px}
+.sres{padding:0 22px 16px;display:flex;flex-direction:column;gap:2px;min-height:160px}
+.sres button{border:0;background:none;border-radius:6px;padding:7px 10px;display:flex;align-items:center;gap:10px;text-align:left}
+.sres button:hover,.sres button.first{background:rgba(255,255,255,.95)}
+.sres svg{width:26px;height:26px;flex:none}
+.sres small{display:block;color:var(--s-sub)}
+.sfoot{border-top:1px solid #dfe2e6;background:rgba(232,236,241,.9);border-radius:0 0 10px 10px;padding:12px 40px;display:flex;justify-content:space-between;align-items:center}
+.user{display:flex;align-items:center;gap:10px}
+.user i{width:30px;height:30px;border-radius:50%;background:#9db3c9;display:block}
+.sfoot button{border:0;background:none;width:32px;height:32px;border-radius:5px;font-size:15px}
+.sfoot button:hover{background:#fff}
+
+/* mac menubar + dock */
+.menubar{position:absolute;left:0;right:0;top:0;height:26px;background:rgba(240,238,246,.72);backdrop-filter:blur(20px);display:flex;align-items:center;padding:0 10px;z-index:35;font-size:13px}
+.menubar button{border:0;background:none;height:22px;padding:0 9px;border-radius:4px}
+.menubar button:hover,.menubar button.open{background:rgba(0,0,0,.12)}
+.menubar .app{font-weight:700}
+.menubar .sys{width:30px;display:grid;place-items:center}
+.menubar .sys i{width:13px;height:13px;border-radius:50%;background:#222;display:block}
+.menubar .right{margin-left:auto;display:flex;align-items:center;gap:4px}
+.menubar .right svg{width:15px;height:15px}
+.mdrop{position:absolute;top:24px;min-width:230px;background:rgba(246,246,248,.97);backdrop-filter:blur(20px);border:1px solid #cfcfd4;border-radius:7px;box-shadow:0 12px 34px rgba(0,0,0,.25);padding:5px;z-index:45;display:flex;flex-direction:column}
+.dock{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);height:66px;padding:6px 10px;background:rgba(255,255,255,.32);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.45);border-radius:18px;display:flex;align-items:center;gap:8px;z-index:25}
+.dk{position:relative;border:0;background:none;width:52px;height:52px;padding:0;transition:transform .15s}
+.dk:hover{transform:translateY(-6px) scale(1.08)}
+.dk svg{width:52px;height:52px}
+.dk.on::after{content:"";position:absolute;bottom:-6px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#1d1d1f}
+.dk .tip{position:absolute;bottom:64px;left:50%;transform:translateX(-50%);background:rgba(240,240,240,.95);color:#111;padding:2px 9px;border-radius:5px;font-size:12px;white-space:nowrap;display:none}
+.dk:hover .tip{display:block}
+.dsep{width:1px;height:46px;background:rgba(0,0,0,.2)}
+.spot{position:absolute;top:110px;left:50%;width:560px;margin-left:-280px;background:rgba(244,244,246,.97);backdrop-filter:blur(24px);border:1px solid #cfcfd4;border-radius:14px;box-shadow:0 22px 60px rgba(0,0,0,.35);z-index:40;overflow:hidden}
+.spot .ssin{display:flex;align-items:center;gap:12px;padding:12px 16px}
+.spot .ssin svg{width:22px;height:22px;flex:none}
+.spot input{flex:1;border:0;outline:0;background:none;font:inherit;font-size:22px;color:#000}
+.spot .sres{border-top:1px solid #dadade;padding:8px;min-height:0}
+.spot .sres button.first{background:var(--s-acc);color:#fff}
+.spot .sres button.first small{color:#e6eefc}
+
+/* context menu (shared) */
+.ctx{position:absolute;z-index:50;min-width:200px;background:#f9f9f9;border:1px solid #d5d5d5;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:4px;display:flex;flex-direction:column}
+.mac .ctx{background:rgba(246,246,248,.97);border-radius:7px;padding:5px}
+.ci{position:relative;border:0;background:none;text-align:left;padding:6px 12px;border-radius:5px;display:flex;justify-content:space-between;gap:24px;align-items:center;white-space:nowrap}
+.ci:hover{background:var(--s-hover)}
+.mac .ci:hover,.mac .mdrop .ci:hover{background:var(--s-acc);color:#fff}
+.ci[disabled]{color:#a3a3a3;pointer-events:none}
+.ci kbd{border:0;background:none;color:#8a8a8a;font-weight:400;padding:0;font-family:inherit;font-size:12px}
+.mac .ci:hover kbd{color:#fff}
+.csep{height:1px;background:#dedede;margin:4px 6px}
+.ci .sub{display:none;position:absolute;left:100%;top:-5px;min-width:190px;background:#f9f9f9;border:1px solid #d5d5d5;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:4px;flex-direction:column;color:var(--s-text)}
+.ci.has:hover .sub,.ci.has.open .sub{display:flex}
+
+/* windows (shared) */
+.w{position:absolute;background:var(--s-win);border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.18),0 16px 40px rgba(0,0,0,.28);display:flex;flex-direction:column;overflow:hidden;z-index:5;min-width:0}
+.w.front{z-index:6;box-shadow:0 0 0 1px rgba(0,0,0,.24),0 22px 56px rgba(0,0,0,.38)}
+.win .w.max{left:0!important;top:0!important;width:100%!important;height:calc(100% - 48px)!important;border-radius:0}
+.mac .w.max{left:0!important;top:26px!important;width:100%!important;height:calc(100% - 26px - 82px)!important;border-radius:0}
+.w[hidden]{display:none!important}
+.tbar{display:flex;align-items:center;height:34px;flex:none;background:var(--s-chrome)}
+.wctl{margin-left:auto;display:flex;align-self:stretch}
+.wctl button{width:44px;border:0;background:none;font-size:13px}
+.wctl button:hover{background:rgba(0,0,0,.07)}
+.wctl button.x:hover{background:#c42b1c;color:#fff}
+.lights{display:flex;gap:8px;padding:0 12px}
+.lights button{width:13px;height:13px;border-radius:50%;border:0;padding:0;position:relative}
+.lights .r{background:#ff5f57}.lights .y{background:#febc2e}.lights .g{background:#28c840}
+.lights:hover button::after{position:absolute;inset:0;display:grid;place-items:center;font-size:9px;font-weight:700;color:rgba(0,0,0,.55);line-height:13px}
+.lights:hover .r::after{content:"×"}.lights:hover .y::after{content:"–"}.lights:hover .g::after{content:"+"}
+
+/* explorer / finder */
+.ex .tab{display:flex;align-items:center;gap:8px;background:#fff;align-self:flex-end;height:30px;padding:0 14px;margin-left:8px;border-radius:7px 7px 0 0;min-width:180px}
+.ex .tab svg{width:16px;height:16px}
+.navrow{display:flex;align-items:center;gap:4px;padding:6px 8px;border-bottom:1px solid var(--s-line);flex:none}
+.ib{width:30px;height:28px;border:0;background:none;border-radius:4px;font-size:15px;display:grid;place-items:center}
+.ib:hover:not([disabled]){background:var(--s-hover)}
+.ib[disabled]{color:#b9b9b9}
+.addr{flex:1;min-width:0;display:flex;align-items:center;gap:2px;border:1px solid var(--s-line);border-radius:4px;height:28px;padding:0 6px;overflow:hidden;white-space:nowrap}
+.addr button{border:0;background:none;padding:2px 6px;border-radius:3px}
+.addr button:hover{background:var(--s-hover)}
+.addr .ch{color:#888}
+.srch{width:190px;height:28px;border:1px solid var(--s-line);border-radius:4px;padding:0 8px;font:inherit;color:#000;background:#fff}
+.srch:focus{outline:0;border-bottom:2px solid var(--s-acc)}
+.cmdrow{display:flex;align-items:center;gap:2px;padding:4px 8px;border-bottom:1px solid var(--s-line);flex:none;position:relative}
+.cb{border:0;background:none;height:30px;padding:0 10px;border-radius:4px;display:flex;align-items:center;gap:6px}
+.cb:hover:not([disabled]){background:var(--s-hover)}
+.cb[disabled]{color:#b3b3b3}
+.cb.new{font-weight:600}
+.cb .plus{color:var(--s-acc);font-size:17px;line-height:1}
+.vsep{width:1px;height:20px;background:var(--s-line);margin:0 6px}
+.newmenu{position:absolute;top:34px;left:8px;z-index:9;min-width:220px}
+.exbody{flex:1;display:flex;min-height:0}
+.side{width:170px;flex:none;border-right:1px solid var(--s-line);padding:8px 6px;overflow:auto;display:flex;flex-direction:column;gap:1px}
+.side button{border:0;background:none;text-align:left;display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:4px;white-space:nowrap}
+.side button svg{width:16px;height:16px;flex:none}
+.side button:hover{background:var(--s-hover)}
+.side button.on{background:var(--s-sel)}
+.side .lbl{font-size:11px;font-weight:700;color:#8b8b8b;padding:8px 8px 3px}
+.side .hr{height:1px;background:var(--s-line);margin:6px 4px}
+.main{flex:1;min-width:0;overflow:auto;position:relative}
+.lhead,.row{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:8px;align-items:center;padding:0 12px}
+.lhead{height:30px;color:#5f5f5f;font-size:12px;border-bottom:1px solid #eee;position:sticky;top:0;background:#fff}
+.row{height:30px;border:1px solid transparent;margin:0 4px;border-radius:3px}
+.row:hover{background:var(--s-hover)}
+.row.sel{background:var(--s-sel);border-color:#99c9ef}
+.row .nm{display:flex;align-items:center;gap:8px;min-width:0}
+.row .nm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row svg{width:20px;height:20px;flex:none}
+.row .ty{color:#6a6a6a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row.res{height:42px}
+.row.res small{display:block;color:#7a7a7a;font-size:11px}
+.row input,.it input{font:inherit;color:#000;border:1px solid var(--s-acc);padding:1px 4px;width:100%;min-width:0;outline:0}
+.empty{padding:28px;color:#8a8a8a;text-align:center}
+.status{height:24px;flex:none;display:flex;align-items:center;padding:0 12px;font-size:12px;color:#555;border-top:1px solid #f0f0f0}
+/* finder */
+.mac .ex .tbar{height:46px;background:#f6f5f8;border-bottom:1px solid #dedde2;gap:4px}
+.mac .ex .ftitle{font-weight:700;margin-left:6px}
+.mac .ex .srch{margin:0 12px 0 auto;border-radius:6px;width:170px;background:#ecebef;border-color:transparent}
+.mac .side{background:#efedf3;border-right:1px solid #dedde2}
+.mac .side button.on{background:#d9d7df}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,96px);gap:6px;padding:14px;align-content:start}
+.it{display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px;text-align:center;font-size:12px;line-height:1.25}
+.it svg{width:52px;height:52px;padding:3px;border-radius:5px}
+.it span{padding:1px 4px;border-radius:4px;word-break:break-word}
+.it.sel svg{background:#dcdce1}
+.it.sel span{background:var(--s-acc);color:#fff}
+.pathbar{height:26px;flex:none;border-top:1px solid #e4e3e8;display:flex;align-items:center;gap:2px;padding:0 10px;font-size:12px;color:#444;background:#fafafa;overflow:hidden;white-space:nowrap}
+.pathbar button{border:0;background:none;display:flex;align-items:center;gap:4px;padding:1px 4px;border-radius:3px}
+.pathbar button:hover{background:#e7e7ec}
+.pathbar svg{width:14px;height:14px}
+
+/* word */
+.win .wd .tbar{background:var(--s-word);color:#fff}
+.wd .qa{display:flex;align-items:center;gap:2px;padding-left:8px}
+.wd .qa button{border:0;background:none;width:30px;height:28px;border-radius:4px;display:grid;place-items:center}
+.wd .qa button:hover{background:rgba(255,255,255,.18)}
+.wd .qa svg{width:16px;height:16px}
+.wd .wtitle{position:absolute;left:0;right:0;text-align:center;pointer-events:none;font-size:12.5px}
+.wd .tbar{position:relative}
+.win .wd .wctl button:hover{background:rgba(255,255,255,.18)}
+.win .wd .wctl button.x:hover{background:#c42b1c}
+.ribtabs{display:flex;gap:2px;padding:0 6px;flex:none;background:var(--s-word);color:#fff}
+.mac .ribtabs{background:#f3f3f5;color:#222;border-bottom:1px solid #e1e1e5;padding:4px 10px 0}
+.ribtabs button{border:0;background:none;padding:6px 12px;border-radius:4px 4px 0 0;font-size:12.5px}
+.ribtabs button:hover{background:rgba(255,255,255,.15)}
+.ribtabs button.on{background:#f3f3f3;color:#185abd;font-weight:600}
+.mac .ribtabs button.on{background:none;color:var(--s-word);box-shadow:inset 0 -2px 0 var(--s-word)}
+.ribtabs .filetab{background:rgba(0,0,0,.12);font-weight:600}
+.ribbon{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#f3f3f3;border-bottom:1px solid var(--s-line);flex:none}
+.mac .ribbon{background:#f8f8fa}
+.ribbon .sel{border:1px solid #cfcfcf;background:#fff;height:26px;padding:0 8px;display:flex;align-items:center;border-radius:3px;font-size:12px}
+.fmt{width:28px;height:26px;border:1px solid transparent;background:none;border-radius:3px;font-size:14px}
+.fmt:hover{background:#e1e1e1;border-color:#c8c8c8}
+.rgroup{display:flex;gap:2px;align-items:center;padding-right:10px;border-right:1px solid #ddd}
+.rlabel{font-size:11px;color:#777;margin-left:6px}
+.docarea{flex:1;overflow:auto;background:#e9e9e9;padding:18px 0}
+.page{width:440px;min-height:520px;margin:0 auto;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18);padding:44px 48px;font-family:Calibri,Carlito,"Segoe UI",Arial,sans-serif;font-size:14px;line-height:1.5;color:#111;outline:0;cursor:text;user-select:text;-webkit-user-select:text}
+.page:empty::before{content:"Klikk her og begynn å skrive …";color:#a9a9a9}
+.page p{margin:0 0 .6em}
+.wstat{height:24px;flex:none;display:flex;align-items:center;gap:16px;padding:0 12px;font-size:11.5px;background:#f3f3f3;color:#444;border-top:1px solid var(--s-line)}
+.win .wstat{background:var(--s-word);color:#fff;border:0}
+/* backstage */
+.bs{position:absolute;inset:34px 0 0;display:flex;z-index:4;background:#fff}
+.bsl{width:170px;background:var(--s-word);color:#fff;display:flex;flex-direction:column;padding:8px 0}
+.bsl button{border:0;background:none;text-align:left;padding:10px 22px;font-size:13.5px}
+.bsl button:hover{background:rgba(255,255,255,.15)}
+.bsl button.on{background:rgba(255,255,255,.22)}
+.bsl .back{font-size:18px;padding:6px 18px 12px}
+.bsr{flex:1;padding:26px 34px;overflow:auto}
+.bsr h4{font-size:26px;font-weight:300;margin:0 0 18px}
+.tile{border:1px solid #d2d2d2;background:#fff;width:130px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.tile:hover{border-color:var(--s-word);background:#f2f6fc}
+.tile i{display:block;width:100%;height:150px;background:#fff;border:1px solid #e1e1e1}
+
+/* dialogs */
+.modal{position:absolute;inset:0;background:var(--s-dim);z-index:30;display:flex;align-items:flex-start;justify-content:center;padding-top:42px}
+.mac .modal{background:rgba(0,0,0,.12);padding-top:62px}
+.dlg{width:640px;max-width:96%;height:430px;background:#fff;border-radius:8px;box-shadow:0 24px 70px rgba(0,0,0,.45);display:flex;flex-direction:column;overflow:hidden}
+.dtitle{height:34px;display:flex;align-items:center;padding-left:12px;background:var(--s-chrome);flex:none}
+.mac .dtitle{justify-content:center;padding:0;font-weight:700;background:#f6f5f8;border-bottom:1px solid #e0dfe4}
+.dfoot{flex:none;border-top:1px solid var(--s-line);padding:10px 14px;display:flex;flex-direction:column;gap:8px;background:var(--s-chrome)}
+.mac .dfoot{background:#f6f5f8}
+.frow{display:grid;grid-template-columns:90px 1fr;align-items:center;gap:8px}
+.frow input{height:28px;border:1px solid #c9c9c9;border-radius:4px;padding:0 8px;font:inherit;color:#000}
+.frow input:focus{outline:0;border-color:var(--s-acc);box-shadow:0 0 0 2px rgba(0,103,192,.2)}
+.frow .fake{height:28px;border:1px solid #d6d6d6;border-radius:4px;padding:0 8px;display:flex;align-items:center;background:#fafafa;color:#444}
+.btns{display:flex;justify-content:flex-end;gap:8px;align-items:center}
+.btns .err{margin-right:auto;color:#b42318;font-size:12.5px}
+.pb{min-width:84px;height:30px;border:1px solid #c4c4c4;background:#fff;border-radius:4px;padding:0 14px}
+.pb:hover{background:#f2f2f2}
+.pb.prim{background:var(--s-acc);border-color:var(--s-acc);color:#fff}
+.pb.prim:hover{filter:brightness(1.08)}
+.mac .pb{border-radius:6px}
+.ask{width:420px;background:#fff;border-radius:8px;box-shadow:0 24px 70px rgba(0,0,0,.45);padding:20px 22px;display:flex;flex-direction:column;gap:14px;margin-top:100px}
+.ask h5{margin:0;font-size:15px;font-weight:600}
+.ask p{margin:0;color:#444}
+.mac .ask{text-align:center;border-radius:12px;width:300px}
+.mac .ask .btns{flex-direction:column;align-items:stretch}
+
+.hdr-r{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+@media (max-width:700px){.hdr-r{align-items:flex-start}}
+.langsw{display:inline-flex;background:var(--surface);border:1.5px solid var(--line);border-radius:11px;padding:3px;gap:3px}
+.langsw button{font:inherit;font-size:.9rem;font-weight:700;border:0;background:none;color:var(--ink);padding:6px 12px;border-radius:8px;cursor:pointer}
+.langsw button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+#langnote{margin:0 0 14px;padding:10px 14px;border-radius:10px;background:var(--accent-soft);font-size:.95rem;max-width:90ch}
+dt small{font-weight:400;color:var(--muted)}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <a href="index.html" style="display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.92rem;color:var(--accent);text-decoration:none;margin-bottom:10px" data-i18n="back">← Alle øvelser</a>
+  <header class="top">
+    <div>
+      <div class="eyebrow" data-i18n="eyebrow">Digitale ferdigheter · Windows</div>
+      <h1 data-i18n="h1">Finn frem på <span class="hl">PC-en</span></h1>
+      <p class="lead" data-i18n="lead">Dette er en øvingsmaskin i nettleseren. Du kan ikke ødelegge noe her, så prøv deg fram! Løs oppdragene ett for ett. Når du klarer et oppdrag, kommer det neste automatisk.</p>
+    </div>
+    <div class="hdr-r"><div class="langsw" role="group" aria-label="Språk / Язык / ภาษา"><button data-lang="nb">Norsk</button><button data-lang="ru">Русский</button><button data-lang="th">ไทย</button></div>
+    <a class="other" data-i18n="other" href="finn-frem-mac.html">Bruker du Mac? Gå til Mac-versjonen →</a></div>
+  </header>
+  <p id="langnote" hidden></p>
+  <p class="narrow-note" data-i18n="narrow">Øvelsen fungerer best på en datamaskin med mus eller styreflate. Skjermen under kan skyves sidelengs.</p>
+
+  <div class="work">
+    <div class="stage"><div class="bezel"><div class="screen win" id="screen" tabindex="-1"><div id="layer"></div><div id="toasts"></div></div></div></div>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+
+  <section class="ref">
+    <div class="card">
+      <h3 data-i18n="c1">Ord du bør kunne</h3>
+      <dl data-i18n="dl">
+        <dt>Fil</dt><dd>Et dokument, bilde eller noe annet som er lagret på maskinen.</dd>
+        <dt>Mappe</dt><dd>En «skuff» der du samler filer og andre mapper.</dd>
+        <dt>Undermappe</dt><dd>En mappe som ligger inni en annen mappe.</dd>
+        <dt>Filbane</dt><dd>Adressen til en fil, for eksempel Dokumenter › Skole › Norsk › Om meg.</dd>
+        <dt>Lagre</dt><dd>Lagrer endringene i en fil som allerede har navn og plass.</dd>
+        <dt>Lagre som</dt><dd>Lar deg velge navn og mappe. Brukes første gang, eller når du vil lage en kopi.</dd>
+        <dt>Nedlastinger</dt><dd>Her havner filer fra internett. Flytt dem til riktig mappe!</dd>
+        <dt>Papirkurv</dt><dd>Slettede filer havner her først, og kan legges tilbake.</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h3 data-i18n="c2">Hurtigtaster på PC-en</h3>
+      <table id="keys"></table>
+    </div>
+    <div class="card">
+      <h3 data-i18n="c3">Gode vaner</h3>
+      <ul data-i18n="ul">
+        <li>Gi filen et navn som sier hva den inneholder: <span class="bad">dokument (3)</span> <span class="good">Novelle om høsten</span></li>
+        <li>Lagre i riktig fagmappe med én gang, ikke på skrivebordet.</li>
+        <li>Lagre ofte med <span id="savekey"></span>. Det tar ett sekund.</li>
+        <li>Se i Nedlastinger når du har lastet ned noe fra Teams eller nettet.</li>
+        <li>Bruk søkefeltet hvis du har glemt hvor noe ligger.</li>
+      </ul>
+    </div>
+  </section>
+  <p class="teacher">Til læreren: Fremgangen lagres ikke. Hver gang siden åpnes eller lastes inn på nytt, starter alle oppgavene fra begynnelsen. Elevene kan vise deg skjermen når alle 13 oppdragene er fullført. Nettleserens automatiske oversettelse er slått av på denne siden, slik at elevene ser de samme norske ordene som på skolens maskiner.</p>
+  <p class="creator" style="margin-top:12px;font-size:.88rem;color:var(--muted)">Laget av <b>Silja Nordvik</b> ved Sauda vgs.</p>
+</div>
+
+<script>
+const OS="win", MAC=OS==="mac";
+const KEY="finnfrem-v1-"+OS;
+const L={
+  ex:MAC?"Finder":"Filutforsker",
+  newDir:MAC?"mappe uten navn":"Ny mappe",
+  rename:MAC?"Endre navn":"Gi nytt navn",
+  del:MAC?"Flytt til papirkurv":"Slett",
+  restore:MAC?"Legg tilbake":"Gjenopprett",
+  home:MAC?"elev":"Denne PC-en",
+  modKbd:MAC?"<kbd>⌘ Cmd</kbd>":"<kbd>Ctrl</kbd>"
+};
+const BAD=MAC?/[:\/]/:/[\\\/:*?"<>|]/;
+const BADTXT=MAC?"Navnet kan ikke inneholde : eller /":"Et navn kan ikke inneholde disse tegnene: \\ / : * ? \" < > |";
+const TYPE=MAC?{dir:"Mappe",doc:"Word-dokument",pdf:"PDF-dokument",img:"JPEG-bilde"}:{dir:"Filmappe",doc:"Microsoft Word-dokument",pdf:"PDF-dokument",img:"JPG-fil"};
+
+/* ---------- icons ---------- */
+const FC=MAC?["#58a6e8","#86c3f4"]:["#e5a41a","#ffc94a"];
+const I={
+  dir:`<svg viewBox="0 0 48 40"><path d="M3 6a3 3 0 0 1 3-3h12l4 4h20a3 3 0 0 1 3 3v25a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z" fill="${FC[0]}"/><path d="M3 12h42v23a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z" fill="${FC[1]}"/></svg>`,
+  doc:`<svg viewBox="0 0 40 48"><path d="M7 2h19l10 10v32a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff" stroke="#9aa6b2"/><path d="M26 2v10h10" fill="#e9eef3" stroke="#9aa6b2"/><path d="M11 16h14M11 21h18M11 26h18" stroke="#a8b3be" stroke-width="2"/><rect x="5" y="32" width="31" height="9" fill="#2b5fb8"/></svg>`,
+  pdf:`<svg viewBox="0 0 40 48"><path d="M7 2h19l10 10v32a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff" stroke="#9aa6b2"/><path d="M26 2v10h10" fill="#e9eef3" stroke="#9aa6b2"/><rect x="5" y="28" width="31" height="13" fill="#c8372d"/><text x="20.5" y="38" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" font-family="Arial">PDF</text></svg>`,
+  img:`<svg viewBox="0 0 40 48"><path d="M7 2h19l10 10v32a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff" stroke="#9aa6b2"/><rect x="9" y="16" width="23" height="20" fill="#bfe0f7"/><path d="M9 36l8-10 6 7 3-3 6 6z" fill="#4c9a5a"/><circle cx="26" cy="21" r="3" fill="#f5c542"/></svg>`,
+  word:`<svg viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="10" fill="#1e5fbf"/><rect x="13" y="10" width="22" height="28" rx="2" fill="#fff"/><path d="M17 17h14M17 22h14M17 27h14M17 32h9" stroke="#1e5fbf" stroke-width="2.2"/></svg>`,
+  ex:`<svg viewBox="0 0 48 48"><path d="M4 11a3 3 0 0 1 3-3h12l4 4h18a3 3 0 0 1 3 3v22a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z" fill="#e5a41a"/><path d="M4 17h40v20a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z" fill="#ffc94a"/><rect x="10" y="22" width="28" height="3" rx="1.5" fill="#1e74c9"/></svg>`,
+  finder:`<svg viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="10" fill="#2f8be6"/><path d="M11 17a2 2 0 0 1 2-2h8l3 3h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H13a2 2 0 0 1-2-2z" fill="#fff"/><circle cx="30" cy="29" r="5" fill="none" stroke="#2f8be6" stroke-width="2.4"/><path d="M33.5 32.5l4 4" stroke="#2f8be6" stroke-width="2.6" stroke-linecap="round"/></svg>`,
+  trash:`<svg viewBox="0 0 48 48"><path d="M12 14h24l-2.2 28a3 3 0 0 1-3 2.8H17.2a3 3 0 0 1-3-2.8z" fill="#e7ecf1" stroke="#8c99a6" stroke-width="1.5"/><rect x="9" y="9" width="30" height="5" rx="2" fill="#c9d2db" stroke="#8c99a6" stroke-width="1.5"/><path d="M20 19v20M24 19v20M28 19v20" stroke="#a3afba" stroke-width="1.5"/></svg>`,
+  start:`<svg viewBox="0 0 24 24"><g fill="#1a73c8"><circle cx="5" cy="5" r="2.4"/><circle cx="12" cy="5" r="2.4"/><circle cx="19" cy="5" r="2.4"/><circle cx="5" cy="12" r="2.4"/><circle cx="12" cy="12" r="2.4"/><circle cx="19" cy="12" r="2.4"/><circle cx="5" cy="19" r="2.4"/><circle cx="12" cy="19" r="2.4"/><circle cx="19" cy="19" r="2.4"/></g></svg>`,
+  mag:`<svg viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+  disk:`<svg viewBox="0 0 16 16"><path d="M2 2h10l2 2v10H2z" fill="none" stroke="#fff" stroke-width="1.3"/><rect x="4.5" y="2.6" width="6" height="3.6" fill="none" stroke="#fff" stroke-width="1.2"/><rect x="4" y="9" width="8" height="4.4" fill="#fff"/></svg>`,
+  diskM:`<svg viewBox="0 0 16 16"><path d="M2 2h10l2 2v10H2z" fill="none" stroke="#444" stroke-width="1.3"/><rect x="4.5" y="2.6" width="6" height="3.6" fill="none" stroke="#444" stroke-width="1.2"/><rect x="4" y="9" width="8" height="4.4" fill="#444"/></svg>`,
+  home:`<svg viewBox="0 0 16 16"><path d="M2 8l6-5.5L14 8v6H10v-4H6v4H2z" fill="#7a8794"/></svg>`,
+  pc:`<svg viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="9" rx="1" fill="#5fa3e0"/><rect x="5" y="12.5" width="6" height="1.6" fill="#7a8794"/></svg>`,
+  side:{Skrivebord:"#3d8fd6",Dokumenter:"#7f8ea3",Nedlastinger:"#2c9b6a",Bilder:"#c46ad1"}
+};
+function sideIcon(n){const c=I.side[n]||"#999";return `<svg viewBox="0 0 16 16"><rect x="1.5" y="3" width="13" height="10.5" rx="1.6" fill="${c}"/><rect x="1.5" y="3" width="6" height="2.5" rx="1" fill="${c}"/></svg>`}
+function deco(letter,color){return `<svg viewBox="0 0 48 48"><rect x="3" y="3" width="42" height="42" rx="10" fill="${color}"/><text x="24" y="31" text-anchor="middle" font-size="20" font-weight="700" fill="#fff" font-family="Arial">${letter}</text></svg>`}
+const ico=n=>I[n.type]||I.doc;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm=s=>String(s).trim().toLowerCase().replace(/\.docx$/,"");
+
+/* ---------- file system ---------- */
+function fresh(){
+  let n=0;
+  const F=(name,ch=[])=>({id:++n,name,type:"dir",ch});
+  const D=(name,type="doc",c="")=>({id:++n,name,type,c});
+  const root=F(L.home,[
+    F("Skrivebord",[D("Huskeliste","doc","<p>Ta med gymtøy på torsdag.</p>"),D("Bilde av hunden","img")]),
+    F("Dokumenter",[D("Handleliste","doc","<p>Melk, brød, egg og ost.</p>"),D("Gammel oppgave","doc","<p>Dette er en oppgave fra i fjor.</p>")]),
+    F("Nedlastinger",[D("Ukeplan uke 42","pdf"),D("dokument (3)","doc","<p>Hvem er jeg?</p>"),D("dokument (4)","doc",""),D("Skjermbilde 2026-10-12 kl. 09.14","img")]),
+    F("Bilder",[D("Klassetur","img"),D("Solnedgang","img")])
+  ]);
+  const trash=F("Papirkurv",[]);trash.trash=true;
+  return {root,trash,n,
+    ex:{open:false,min:false,max:false,x:56,y:MAC?44:26,w:660,h:400,cwd:root.id,back:[],fwd:[],sel:null,q:""},
+    wd:{open:false,min:false,max:false,x:150,y:MAC?36:14,w:640,h:470,file:null,html:"",dirty:false},
+    front:"ex",flags:{},m:0};
+}
+let S=load()||fresh();
+const ui={gen:0,start:false,startQ:"",spot:false,spotQ:"",menu:null,menuX:0,ctx:null,dlg:null,ask:null,edit:null,editVal:"",editSel:false,dsel:null,newmenu:false,bs:false,hint:false,resetAsk:false,focus:null,focusPage:false};
+function load(){try{localStorage.removeItem(KEY)}catch(e){}return null} /* fremgang lagres ikke: alt starter på nytt ved hver innlasting */
+function persist(){}
+
+function findN(id,node){if(id==null)return null;if(!node)return findN(id,S.root)||findN(id,S.trash);if(node.id===id)return node;if(node.ch)for(const c of node.ch){const r=findN(id,c);if(r)return r}return null}
+function parentOf(id,node){if(!node)return parentOf(id,S.root)||parentOf(id,S.trash);if(node.ch)for(const c of node.ch){if(c.id===id)return node;const r=parentOf(id,c);if(r)return r}return null}
+function chain(id){const a=[];let n=findN(id);while(n){a.unshift(n);n=parentOf(n.id)}return a}
+function topDir(name){return S.root.ch.find(c=>c.name===name)}
+function byPath(names){let n=S.root;for(const nm of names){n=(n.ch||[]).find(c=>c.type==="dir"&&norm(c.name)===norm(nm));if(!n)return null}return n}
+function hasChild(dir,name,type){return !!dir&&dir.ch.some(c=>norm(c.name)===norm(name)&&(!type||c.type===type))}
+function pathStr(id){return chain(id).slice(1).map(n=>n.name).join(" › ")}
+function sorted(ch){return [...ch].sort((a,b)=>(a.type==="dir"?0:1)-(b.type==="dir"?0:1)||a.name.localeCompare(b.name,"nb"))}
+function textOf(html){const d=document.createElement("div");d.innerHTML=html;return d.textContent.trim()}
+function uniqueName(dir,base){if(!hasChild(dir,base))return base;for(let i=2;;i++){const nm=MAC?`${base} ${i}`:`${base} (${i})`;if(!hasChild(dir,nm))return nm}}
+function searchIn(scope,q){const out=[];const nq=norm(q);(function walk(n){for(const c of n.ch||[]){if(norm(c.name).includes(nq))out.push(c);if(c.type==="dir")walk(c)}})(scope);return out}
+function allDocs(){const out=[];(function walk(n){for(const c of n.ch||[]){if(c.type==="doc")out.push(c);if(c.type==="dir")walk(c)}})(S.root);return out}
+
+/* ---------- missions ---------- */
+const M=[
+ {t:`Åpne ${L.ex}`,d:`${L.ex} er programmet du bruker for å se alle filene og mappene på maskinen.`,
+  h:MAC?"Klikk én gang på Finder-ikonet helt til venstre i Docken nederst på skjermen. På en ekte Mac ser Finder ut som et blått og hvitt smilefjes.":"Klikk én gang på den gule mappen i oppgavelinjen nederst på skjermen. Du kan også dobbeltklikke på Filutforsker-ikonet på skrivebordet.",
+  ok:()=>S.ex.open},
+ {t:"Gå til mappen Dokumenter",d:"Dokumenter er stedet der skolearbeidet ditt bør ligge. Da vet du alltid hvor du skal lete.",
+  h:MAC?"Se i sidefeltet til venstre i Finder-vinduet, under Favoritter. Klikk på Dokumenter.":"Se i listen til venstre i Filutforsker-vinduet. Klikk på Dokumenter.",
+  ok:()=>S.flags.docs},
+ {t:"Lag en mappe som heter «Skole»",d:"En mappe er som en skuff. Én hovedmappe for alt skolearbeid gjør det lett å holde orden.",
+  h:MAC?"Pass på at du står i Dokumenter. Velg <b>Arkiv › Ny mappe</b> i menylinjen øverst på skjermen. Du kan også høyreklikke (klikk med to fingre på styreflaten) på et tomt sted i vinduet. Skriv <b>Skole</b> og trykk <kbd>Enter</kbd>.":"Pass på at du står i Dokumenter. Klikk på <b>+ Ny</b> øverst til venstre i vinduet og velg <b>Mappe</b>. Du kan også høyreklikke på et tomt sted i vinduet. Skriv <b>Skole</b> og trykk <kbd>Enter</kbd>.",
+  ok:()=>hasChild(topDir("Dokumenter"),"Skole","dir")},
+ {t:"Lag mappene Norsk, Engelsk og Matte inni Skole",d:"Mapper inni mapper kalles undermapper. Én mappe per fag gjør det lett å finne igjen ting.",
+  h:"Dobbeltklikk på Skole-mappen for å åpne den. Lag så tre nye mapper på samme måte som i stad.",
+  ok:()=>{const s=byPath(["Dokumenter","Skole"]);return s&&["Norsk","Engelsk","Matte"].every(n=>hasChild(s,n,"dir"))}},
+ {t:"Åpne Word",d:"Nå skal du skrive et dokument.",
+  h:MAC?"Klikk på Word i Docken nederst. Du kan også klikke på forstørrelsesglasset øverst til høyre (Spotlight), skrive <b>word</b> og trykke <kbd>Enter</kbd>.":"Klikk på <b>Start</b>-knappen nederst på skjermen (den første knappen i midten). Klikk på Word, eller skriv <b>word</b> i søkefeltet og trykk <kbd>Enter</kbd>. På en ekte PC ser Start-knappen ut som et vindu med fire ruter.",
+  ok:()=>S.wd.open},
+ {t:"Skriv noen setninger om deg selv",d:"Klikk i det hvite arket og skriv. Skriv minst én hel setning.",
+  h:"Klikk midt på det hvite arket, slik at du ser en blinkende strek. Da kan du skrive.",
+  ok:()=>S.wd.open&&textOf(S.wd.html).length>=15},
+ {t:"Lagre som «Om meg» i Norsk-mappen",d:"Første gang du lagrer, bestemmer du både navnet og hvor filen skal ligge. Se nøye på hvor du lagrer!",
+  h:MAC?"Velg <b>Fil › Lagre som</b> i menylinjen øverst (eller trykk <kbd>⌘ Cmd</kbd> + <kbd>S</kbd>). Gå til Dokumenter › Skole › Norsk. Skriv <b>Om meg</b> i feltet «Lagre som» og klikk <b>Lagre</b>.":"Klikk på <b>Fil</b> øverst til venstre i Word og velg <b>Lagre som</b>. Klikk deg fram til Dokumenter › Skole › Norsk. Skriv <b>Om meg</b> i feltet Filnavn og klikk <b>Lagre</b>.",
+  ok:()=>hasChild(byPath(["Dokumenter","Skole","Norsk"]),"Om meg","doc")},
+ {t:"Lukk Word",d:"Et lagret dokument forsvinner ikke når du lukker programmet.",
+  h:MAC?"Klikk på den røde, runde knappen øverst til venstre i Word-vinduet.":"Klikk på krysset ✕ øverst til høyre i Word-vinduet.",
+  ok:()=>!S.wd.open},
+ {t:"Finn «Om meg» igjen og åpne det",d:"Nå skal du bruke mappene dine til å finne igjen dokumentet.",
+  h:`Åpne ${L.ex}, gå til Dokumenter › Skole › Norsk og dobbeltklikk på Om meg.`,
+  ok:()=>S.flags.opened},
+ {t:`Skriv en setning til og lagre med hurtigtast`,d:"Når dokumentet allerede har et navn, lagrer du bare med en hurtigtast. Gjør det ofte!",
+  h:`Skriv noe nytt i dokumentet. Hold inne ${L.modKbd} og trykk <kbd>S</kbd>. Slipp begge. Du ser en melding nederst når det er lagret.`,
+  ok:()=>S.flags.kbsave},
+ {t:"Bruk søkefeltet til å finne «Om meg»",d:"Hvis du har glemt hvor noe ligger, kan du søke etter det.",
+  h:MAC?"I Finder-vinduet: skriv <b>om meg</b> i søkefeltet øverst til høyre. Dobbeltklikk på dokumentet i resultatlisten.":"Gå til Dokumenter i Filutforsker. Skriv <b>om meg</b> i søkefeltet øverst til høyre. Dobbeltklikk på dokumentet i resultatlisten.",
+  ok:()=>S.flags.found},
+ {t:"Gi mappen Matte det nye navnet «Matematikk»",d:"Du kan endre navn på mapper og filer når du vil.",
+  h:MAC?"Gå til Dokumenter › Skole. Høyreklikk (to fingre) på Matte-mappen og velg <b>Endre navn</b>. Du kan også markere mappen og trykke <kbd>Enter</kbd>.":"Gå til Dokumenter › Skole. Høyreklikk på Matte-mappen og velg <b>Gi nytt navn</b>. Du kan også markere mappen og trykke <kbd>F2</kbd>.",
+  ok:()=>{const s=byPath(["Dokumenter","Skole"]);return s&&hasChild(s,"Matematikk","dir")&&!hasChild(s,"Matte","dir")}},
+ {t:"Lag dokumentet «Gloser» i Engelsk-mappen",d:"Siste oppdrag! Nå skal du gjøre alt på egen hånd.",
+  h:MAC?"Åpne Word. Velg <b>Fil › Nytt dokument</b> hvis et annet dokument er åpent. Skriv noen engelske ord. Velg <b>Fil › Lagre som</b>, gå til Dokumenter › Skole › Engelsk og kall filen <b>Gloser</b>.":"Åpne Word. Velg <b>Fil › Ny › Tomt dokument</b> hvis et annet dokument er åpent. Skriv noen engelske ord. Velg <b>Fil › Lagre som</b>, gå til Dokumenter › Skole › Engelsk og kall filen <b>Gloser</b>.",
+  ok:()=>hasChild(byPath(["Dokumenter","Skole","Engelsk"]),"Gloser","doc")}
+];
+/* ---------- språk / язык / ภาษา ---------- */
+const EXN=MAC?"Finder":"Filutforsker";
+const EXR=MAC?"Finder":"Filutforsker (Проводник)";
+const EXT=MAC?"Finder":"Filutforsker (ตัวสำรวจไฟล์)";
+let LANG=(()=>{let l=null;try{l=new URLSearchParams(location.search).get("lang")}catch(e){}if(!l){try{l=localStorage.getItem("df-lang")}catch(e){}}return ["nb","ru","th"].includes(l)?l:"nb"})();
+const UI_T={
+ ru:{back:"← Все упражнения",eyebrow:`Цифровые навыки · ${MAC?"Mac":"Windows"}`,h1:MAC?'Находите всё на <span class="hl">Mac</span>':'Находите всё на <span class="hl">ПК</span>',
+  lead:"Это учебный компьютер в браузере. Здесь ничего нельзя сломать, так что пробуйте смело! Выполняйте задания по одному. Когда вы выполните задание, следующее появится автоматически.",
+  langnote:"Кнопки и меню на экране — на норвежском, как на школьном компьютере. В заданиях норвежские названия выделены <b>жирным</b>, а перевод дан в скобках.",
+  other:MAC?"У вас ПК? Перейти к версии для ПК →":"У вас Mac? Перейти к версии для Mac →",
+  narrow:"Упражнение лучше всего работает на компьютере с мышью или трекпадом. Экран ниже можно прокручивать в сторону.",
+  c1:"Слова, которые полезно знать",c2:MAC?"Сочетания клавиш на Mac":"Сочетания клавиш на ПК",c3:"Полезные привычки",
+  dl:`<dt>Fil <small>(файл)</small></dt><dd>Документ, изображение или что-то другое, сохранённое на компьютере.</dd>
+<dt>Mappe <small>(папка)</small></dt><dd>«Ящик», в котором вы собираете файлы и другие папки.</dd>
+<dt>Undermappe <small>(вложенная папка)</small></dt><dd>Папка, которая лежит внутри другой папки.</dd>
+<dt>Filbane <small>(путь к файлу)</small></dt><dd>Адрес файла, например Dokumenter › Skole › Norsk › Om meg.</dd>
+<dt>Lagre <small>(сохранить)</small></dt><dd>Сохраняет изменения в файле, у которого уже есть имя и место.</dd>
+<dt>Lagre som <small>(сохранить как)</small></dt><dd>Позволяет выбрать имя и папку. Используется в первый раз или когда нужна копия.</dd>
+<dt>Nedlastinger <small>(загрузки)</small></dt><dd>Сюда попадают файлы из интернета. Перемещайте их в нужную папку!</dd>
+<dt>Papirkurv <small>(корзина)</small></dt><dd>Удалённые файлы сначала попадают сюда, и их можно вернуть.</dd>`,
+  ul:`<li>Давайте файлу имя, по которому понятно, что в нём: <span class="bad">dokument (3)</span> <span class="good">Novelle om høsten</span></li>
+<li>Сразу сохраняйте в нужную папку предмета, а не на рабочий стол.</li>
+<li>Сохраняйте часто с помощью <span id="savekey"></span>. Это занимает одну секунду.</li>
+<li>Загляните в <b>Nedlastinger</b> (Загрузки), когда скачали что-то из Teams или интернета.</li>
+<li>Используйте поле поиска, если забыли, где что-то лежит.</li>`,
+  prog:(a,n)=>`Задание <b>${a}</b> из ${n}`,now:"Ваше задание",show:"Показать подсказку",hide:"Скрыть подсказку",
+  finH:"Вы справились со всем!",finP:"Теперь вы умеете находить нужное, создавать папки, сохранять в правильную папку, искать и переименовывать. Покажите экран учителю.",
+  reset:"Начать заново",resetQ:"Всё будет удалено. Вы уверены?",resetY:"Да, начать заново",resetN:"Отмена",
+  keys:{"Lagre":"Сохранить","Lagre som":"Сохранить как","Angre":"Отменить","Kopier / lim inn":"Копировать / вставить","Ny mappe i Filutforsker":"Новая папка в Filutforsker","Ny mappe i Finder":"Новая папка в Finder","Gi nytt navn":"Переименовать","Endre navn":"Переименовать","Søk":"Поиск","Søk (Spotlight)":"Поиск (Spotlight)","Bytt program":"Переключить программу","Lukk vindu":"Закрыть окно"},
+  kw:{"Windows-tasten":"Windows","Mellomrom":"Пробел"}},
+ th:{back:"← แบบฝึกทั้งหมด",eyebrow:`ทักษะดิจิทัล · ${MAC?"Mac":"Windows"}`,h1:MAC?'ใช้งาน <span class="hl">Mac</span> ให้คล่อง':'ใช้งาน <span class="hl">PC</span> ให้คล่อง',
+  lead:"นี่คือคอมพิวเตอร์จำลองสำหรับฝึกในเบราว์เซอร์ คุณทำอะไรพังไม่ได้ ลองได้เต็มที่! ทำภารกิจทีละข้อ เมื่อทำสำเร็จ ภารกิจถัดไปจะขึ้นมาเอง",
+  langnote:"ปุ่มและเมนูบนหน้าจอเป็นภาษานอร์เวย์ เหมือนคอมพิวเตอร์ที่โรงเรียน ในภารกิจ ชื่อภาษานอร์เวย์จะเป็น<b>ตัวหนา</b> และมีคำแปลในวงเล็บ",
+  other:MAC?"ใช้ PC ใช่ไหม? ไปที่เวอร์ชัน PC →":"ใช้ Mac ใช่ไหม? ไปที่เวอร์ชัน Mac →",
+  narrow:"แบบฝึกนี้ใช้ได้ดีที่สุดบนคอมพิวเตอร์ที่มีเมาส์หรือแทร็กแพด เลื่อนหน้าจอด้านล่างไปด้านข้างได้",
+  c1:"คำที่ควรรู้",c2:MAC?"คีย์ลัดบน Mac":"คีย์ลัดบน PC",c3:"นิสัยที่ดี",
+  dl:`<dt>Fil <small>(ไฟล์)</small></dt><dd>เอกสาร รูปภาพ หรืออย่างอื่นที่บันทึกไว้ในเครื่อง</dd>
+<dt>Mappe <small>(โฟลเดอร์)</small></dt><dd>«ลิ้นชัก» ที่ใช้เก็บไฟล์และโฟลเดอร์อื่นๆ</dd>
+<dt>Undermappe <small>(โฟลเดอร์ย่อย)</small></dt><dd>โฟลเดอร์ที่อยู่ข้างในโฟลเดอร์อื่น</dd>
+<dt>Filbane <small>(ที่อยู่ไฟล์)</small></dt><dd>ที่อยู่ของไฟล์ เช่น Dokumenter › Skole › Norsk › Om meg</dd>
+<dt>Lagre <small>(บันทึก)</small></dt><dd>บันทึกการเปลี่ยนแปลงในไฟล์ที่มีชื่อและที่เก็บแล้ว</dd>
+<dt>Lagre som <small>(บันทึกเป็น)</small></dt><dd>ให้เลือกชื่อและโฟลเดอร์ ใช้ครั้งแรก หรือเมื่ออยากทำสำเนา</dd>
+<dt>Nedlastinger <small>(ดาวน์โหลด)</small></dt><dd>ไฟล์จากอินเทอร์เน็ตจะมาอยู่ที่นี่ ย้ายไปไว้ในโฟลเดอร์ที่ถูกต้องด้วย!</dd>
+<dt>Papirkurv <small>(ถังขยะ)</small></dt><dd>ไฟล์ที่ลบจะมาอยู่ที่นี่ก่อน และย้ายกลับได้</dd>`,
+  ul:`<li>ตั้งชื่อไฟล์ให้บอกว่าข้างในมีอะไร: <span class="bad">dokument (3)</span> <span class="good">Novelle om høsten</span></li>
+<li>บันทึกลงโฟลเดอร์วิชาที่ถูกต้องทันที ไม่ใช่บนเดสก์ท็อป</li>
+<li>บันทึกบ่อยๆ ด้วย <span id="savekey"></span> ใช้เวลาแค่วินาทีเดียว</li>
+<li>ดูใน <b>Nedlastinger</b> (ดาวน์โหลด) เมื่อดาวน์โหลดอะไรจาก Teams หรืออินเทอร์เน็ต</li>
+<li>ใช้ช่องค้นหาถ้าลืมว่าเก็บอะไรไว้ที่ไหน</li>`,
+  prog:(a,n)=>`ภารกิจที่ <b>${a}</b> จาก ${n}`,now:"ภารกิจตอนนี้",show:"ดูคำใบ้",hide:"ซ่อนคำใบ้",
+  finH:"ทำได้ทุกข้อแล้ว!",finP:"ตอนนี้คุณหาของในเครื่อง สร้างโฟลเดอร์ บันทึกในโฟลเดอร์ที่ถูกต้อง ค้นหา และเปลี่ยนชื่อได้แล้ว ให้ครูดูหน้าจอของคุณ",
+  reset:"เริ่มใหม่",resetQ:"ทุกอย่างจะถูกลบ แน่ใจไหม?",resetY:"ใช่ เริ่มใหม่",resetN:"ยกเลิก",
+  keys:{"Lagre":"บันทึก","Lagre som":"บันทึกเป็น","Angre":"เลิกทำ","Kopier / lim inn":"คัดลอก / วาง","Ny mappe i Filutforsker":"โฟลเดอร์ใหม่ใน Filutforsker","Ny mappe i Finder":"โฟลเดอร์ใหม่ใน Finder","Gi nytt navn":"เปลี่ยนชื่อ","Endre navn":"เปลี่ยนชื่อ","Søk":"ค้นหา","Søk (Spotlight)":"ค้นหา (Spotlight)","Bytt program":"สลับโปรแกรม","Lukk vindu":"ปิดหน้าต่าง"},
+  kw:{"Windows-tasten":"Windows","Mellomrom":"เว้นวรรค"}}
+};
+const MT={
+ ru:[
+  {t:`Откройте ${EXR}`,d:`${EXN} — это программа, в которой видны все файлы и папки на компьютере.`,
+   h:MAC?"Нажмите один раз на значок Finder слева в Dock внизу экрана. На настоящем Mac значок Finder похож на сине-белое улыбающееся лицо.":"Нажмите один раз на жёлтую папку на панели задач внизу экрана. Можно также дважды щёлкнуть по значку <b>Filutforsker</b> на рабочем столе."},
+  {t:"Перейдите в папку «Dokumenter» (Документы)",d:"В папке Dokumenter должны лежать ваши школьные работы. Тогда вы всегда знаете, где искать.",
+   h:MAC?"Посмотрите на боковую панель слева в окне Finder, в разделе <b>Favoritter</b> (Избранное). Нажмите <b>Dokumenter</b>.":"Посмотрите на список слева в окне Filutforsker. Нажмите <b>Dokumenter</b>."},
+  {t:"Создайте папку «Skole»",d:"Папка — как ящик. Одна главная папка для всех школьных работ помогает поддерживать порядок. (Skole = школа)",
+   h:MAC?"Убедитесь, что вы находитесь в Dokumenter. Выберите <b>Arkiv › Ny mappe</b> (Файл › Новая папка) в строке меню вверху экрана. Можно также нажать правой кнопкой (двумя пальцами на трекпаде) на пустом месте в окне. Напишите <b>Skole</b> и нажмите <kbd>Enter</kbd>.":"Убедитесь, что вы находитесь в Dokumenter. Нажмите <b>+ Ny</b> (Создать) вверху слева в окне и выберите <b>Mappe</b> (Папка). Можно также нажать правой кнопкой мыши на пустом месте в окне. Напишите <b>Skole</b> и нажмите <kbd>Enter</kbd>."},
+  {t:"Создайте папки Norsk, Engelsk и Matte внутри Skole",d:"Папки внутри других папок называются вложенными папками (undermapper). Одна папка на каждый предмет помогает легко всё находить. (Norsk = норвежский, Engelsk = английский, Matte = математика)",
+   h:"Дважды щёлкните по папке Skole, чтобы открыть её. Затем создайте три новые папки так же, как раньше."},
+  {t:"Откройте Word",d:"Теперь вы напишете документ.",
+   h:MAC?"Нажмите на Word в Dock внизу. Можно также нажать на лупу вверху справа (Spotlight), написать <b>word</b> и нажать <kbd>Enter</kbd>.":"Нажмите кнопку <b>Start</b> (Пуск) внизу экрана (первая кнопка посередине). Нажмите на Word или напишите <b>word</b> в поле поиска и нажмите <kbd>Enter</kbd>. На настоящем ПК кнопка Start выглядит как окно из четырёх квадратов."},
+  {t:"Напишите несколько предложений о себе",d:"Нажмите на белый лист и пишите. Напишите хотя бы одно целое предложение. Можно писать по-норвежски или на своём языке.",
+   h:"Нажмите посередине белого листа, чтобы появилась мигающая черта. Тогда можно писать."},
+  {t:"Сохраните как «Om meg» в папке Norsk",d:"Когда вы сохраняете в первый раз, вы выбираете и имя, и место для файла. Внимательно смотрите, куда сохраняете! (Om meg = обо мне)",
+   h:MAC?"Выберите <b>Fil › Lagre som</b> (Файл › Сохранить как) в строке меню вверху (или нажмите <kbd>⌘ Cmd</kbd> + <kbd>S</kbd>). Перейдите в Dokumenter › Skole › Norsk. Напишите <b>Om meg</b> в поле «Lagre som» и нажмите <b>Lagre</b> (Сохранить).":"Нажмите <b>Fil</b> (Файл) вверху слева в Word и выберите <b>Lagre som</b> (Сохранить как). Перейдите в Dokumenter › Skole › Norsk. Напишите <b>Om meg</b> в поле <b>Filnavn</b> (Имя файла) и нажмите <b>Lagre</b> (Сохранить)."},
+  {t:"Закройте Word",d:"Сохранённый документ не исчезает, когда вы закрываете программу.",
+   h:MAC?"Нажмите на красную круглую кнопку вверху слева в окне Word.":"Нажмите на крестик ✕ вверху справа в окне Word."},
+  {t:"Найдите «Om meg» и откройте его",d:"Теперь используйте свои папки, чтобы снова найти документ.",
+   h:`Откройте ${EXN}, перейдите в Dokumenter › Skole › Norsk и дважды щёлкните по Om meg.`},
+  {t:"Напишите ещё одно предложение и сохраните сочетанием клавиш",d:"Когда у документа уже есть имя, его можно сохранить просто сочетанием клавиш. Делайте это часто!",
+   h:`Напишите что-нибудь новое в документе. Удерживайте ${L.modKbd} и нажмите <kbd>S</kbd>. Отпустите обе клавиши. Внизу появится сообщение, когда документ сохранён.`},
+  {t:"Найдите «Om meg» через поле поиска",d:"Если вы забыли, где что-то лежит, это можно найти через поиск.",
+   h:MAC?"В окне Finder напишите <b>om meg</b> в поле поиска вверху справа. Дважды щёлкните по документу в списке результатов.":"Перейдите в Dokumenter в Filutforsker. Напишите <b>om meg</b> в поле поиска вверху справа. Дважды щёлкните по документу в списке результатов."},
+  {t:"Переименуйте папку Matte в «Matematikk»",d:"Вы можете менять имена папок и файлов когда угодно.",
+   h:MAC?"Перейдите в Dokumenter › Skole. Нажмите правой кнопкой (двумя пальцами) на папку Matte и выберите <b>Endre navn</b> (Переименовать). Можно также выделить папку и нажать <kbd>Enter</kbd>.":"Перейдите в Dokumenter › Skole. Нажмите правой кнопкой мыши на папку Matte и выберите <b>Gi nytt navn</b> (Переименовать). Можно также выделить папку и нажать <kbd>F2</kbd>."},
+  {t:"Создайте документ «Gloser» в папке Engelsk",d:"Последнее задание! Теперь сделайте всё сами. (Gloser = слова для заучивания)",
+   h:MAC?"Откройте Word. Выберите <b>Fil › Nytt dokument</b> (Файл › Новый документ), если открыт другой документ. Напишите несколько английских слов. Выберите <b>Fil › Lagre som</b> (Сохранить как), перейдите в Dokumenter › Skole › Engelsk и назовите файл <b>Gloser</b>.":"Откройте Word. Выберите <b>Fil › Ny › Tomt dokument</b> (Файл › Создать › Новый документ), если открыт другой документ. Напишите несколько английских слов. Выберите <b>Fil › Lagre som</b> (Сохранить как), перейдите в Dokumenter › Skole › Engelsk и назовите файл <b>Gloser</b>."}
+ ],
+ th:[
+  {t:`เปิด ${EXT}`,d:`${EXN} คือโปรแกรมที่ใช้ดูไฟล์และโฟลเดอร์ทั้งหมดในเครื่อง`,
+   h:MAC?"คลิกหนึ่งครั้งที่ไอคอน Finder ทางซ้ายสุดของ Dock ด้านล่างของหน้าจอ บน Mac จริง ไอคอน Finder เป็นรูปหน้ายิ้มสีฟ้ากับสีขาว":"คลิกหนึ่งครั้งที่โฟลเดอร์สีเหลืองบนแถบงานด้านล่างของหน้าจอ หรือดับเบิลคลิกที่ไอคอน <b>Filutforsker</b> บนเดสก์ท็อปก็ได้"},
+  {t:"ไปที่โฟลเดอร์ «Dokumenter» (เอกสาร)",d:"งานโรงเรียนของคุณควรเก็บไว้ใน Dokumenter แล้วคุณจะรู้เสมอว่าต้องหาที่ไหน",
+   h:MAC?"ดูที่แถบด้านข้างทางซ้ายของหน้าต่าง Finder ใต้หัวข้อ <b>Favoritter</b> (รายการโปรด) แล้วคลิก <b>Dokumenter</b>":"ดูที่รายการทางซ้ายของหน้าต่าง Filutforsker แล้วคลิก <b>Dokumenter</b>"},
+  {t:"สร้างโฟลเดอร์ชื่อ «Skole»",d:"โฟลเดอร์เหมือนลิ้นชัก การมีโฟลเดอร์หลักหนึ่งโฟลเดอร์สำหรับงานโรงเรียนทั้งหมดช่วยให้เป็นระเบียบ (Skole = โรงเรียน)",
+   h:MAC?"ตรวจดูว่าคุณอยู่ใน Dokumenter เลือก <b>Arkiv › Ny mappe</b> (ไฟล์ › โฟลเดอร์ใหม่) ในแถบเมนูด้านบนของหน้าจอ หรือคลิกขวา (คลิกด้วยสองนิ้วบนแทร็กแพด) ที่ที่ว่างในหน้าต่าง พิมพ์ <b>Skole</b> แล้วกด <kbd>Enter</kbd>":"ตรวจดูว่าคุณอยู่ใน Dokumenter คลิก <b>+ Ny</b> (ใหม่) ที่มุมซ้ายบนของหน้าต่าง แล้วเลือก <b>Mappe</b> (โฟลเดอร์) หรือคลิกขวาที่ที่ว่างในหน้าต่างก็ได้ พิมพ์ <b>Skole</b> แล้วกด <kbd>Enter</kbd>"},
+  {t:"สร้างโฟลเดอร์ Norsk, Engelsk และ Matte ไว้ใน Skole",d:"โฟลเดอร์ที่อยู่ในโฟลเดอร์อื่นเรียกว่าโฟลเดอร์ย่อย (undermapper) การมีโฟลเดอร์แยกสำหรับแต่ละวิชาช่วยให้หางานเจอง่าย (Norsk = ภาษานอร์เวย์, Engelsk = ภาษาอังกฤษ, Matte = คณิตศาสตร์)",
+   h:"ดับเบิลคลิกที่โฟลเดอร์ Skole เพื่อเปิด แล้วสร้างโฟลเดอร์ใหม่สามโฟลเดอร์ด้วยวิธีเดียวกับเมื่อสักครู่"},
+  {t:"เปิด Word",d:"ตอนนี้คุณจะเขียนเอกสาร",
+   h:MAC?"คลิกที่ Word ใน Dock ด้านล่าง หรือคลิกแว่นขยายที่มุมขวาบน (Spotlight) พิมพ์ <b>word</b> แล้วกด <kbd>Enter</kbd>":"คลิกปุ่ม <b>Start</b> (เริ่ม) ด้านล่างของหน้าจอ (ปุ่มแรกตรงกลาง) คลิกที่ Word หรือพิมพ์ <b>word</b> ในช่องค้นหาแล้วกด <kbd>Enter</kbd> บน PC จริง ปุ่ม Start เป็นรูปหน้าต่างสี่ช่อง"},
+  {t:"เขียนประโยคเกี่ยวกับตัวเองสักสองสามประโยค",d:"คลิกที่กระดาษสีขาวแล้วพิมพ์ เขียนอย่างน้อยหนึ่งประโยคเต็ม จะเขียนเป็นภาษานอร์เวย์หรือภาษาของคุณก็ได้",
+   h:"คลิกตรงกลางกระดาษสีขาวจนเห็นขีดกะพริบ แล้วคุณก็พิมพ์ได้"},
+  {t:"บันทึกเป็น «Om meg» ในโฟลเดอร์ Norsk",d:"การบันทึกครั้งแรก คุณต้องเลือกทั้งชื่อและที่เก็บไฟล์ ดูให้ดีว่าบันทึกไว้ที่ไหน! (Om meg = เกี่ยวกับฉัน)",
+   h:MAC?"เลือก <b>Fil › Lagre som</b> (ไฟล์ › บันทึกเป็น) ในแถบเมนูด้านบน (หรือกด <kbd>⌘ Cmd</kbd> + <kbd>S</kbd>) ไปที่ Dokumenter › Skole › Norsk พิมพ์ <b>Om meg</b> ในช่อง «Lagre som» แล้วคลิก <b>Lagre</b> (บันทึก)":"คลิก <b>Fil</b> (ไฟล์) ที่มุมซ้ายบนของ Word แล้วเลือก <b>Lagre som</b> (บันทึกเป็น) ไปที่ Dokumenter › Skole › Norsk พิมพ์ <b>Om meg</b> ในช่อง <b>Filnavn</b> (ชื่อไฟล์) แล้วคลิก <b>Lagre</b> (บันทึก)"},
+  {t:"ปิด Word",d:"เอกสารที่บันทึกแล้วจะไม่หายไปเมื่อคุณปิดโปรแกรม",
+   h:MAC?"คลิกปุ่มกลมสีแดงที่มุมซ้ายบนของหน้าต่าง Word":"คลิกกากบาท ✕ ที่มุมขวาบนของหน้าต่าง Word"},
+  {t:"หา «Om meg» อีกครั้งแล้วเปิด",d:"ตอนนี้ใช้โฟลเดอร์ของคุณเพื่อหาเอกสารอีกครั้ง",
+   h:`เปิด ${EXN} ไปที่ Dokumenter › Skole › Norsk แล้วดับเบิลคลิกที่ Om meg`},
+  {t:"เขียนเพิ่มอีกหนึ่งประโยคแล้วบันทึกด้วยคีย์ลัด",d:"เมื่อเอกสารมีชื่อแล้ว ให้บันทึกด้วยคีย์ลัดได้เลย ทำบ่อยๆ นะ!",
+   h:`พิมพ์อะไรใหม่ในเอกสาร กด ${L.modKbd} ค้างไว้แล้วกด <kbd>S</kbd> แล้วปล่อยทั้งสองปุ่ม จะมีข้อความขึ้นด้านล่างเมื่อบันทึกแล้ว`},
+  {t:"ใช้ช่องค้นหาเพื่อหา «Om meg»",d:"ถ้าคุณลืมว่าเก็บอะไรไว้ที่ไหน ก็ค้นหาได้",
+   h:MAC?"ในหน้าต่าง Finder พิมพ์ <b>om meg</b> ในช่องค้นหาที่มุมขวาบน แล้วดับเบิลคลิกที่เอกสารในรายการผลลัพธ์":"ไปที่ Dokumenter ใน Filutforsker พิมพ์ <b>om meg</b> ในช่องค้นหาที่มุมขวาบน แล้วดับเบิลคลิกที่เอกสารในรายการผลลัพธ์"},
+  {t:"เปลี่ยนชื่อโฟลเดอร์ Matte เป็น «Matematikk»",d:"คุณเปลี่ยนชื่อโฟลเดอร์และไฟล์ได้ทุกเมื่อ",
+   h:MAC?"ไปที่ Dokumenter › Skole คลิกขวา (สองนิ้ว) ที่โฟลเดอร์ Matte แล้วเลือก <b>Endre navn</b> (เปลี่ยนชื่อ) หรือเลือกโฟลเดอร์แล้วกด <kbd>Enter</kbd> ก็ได้":"ไปที่ Dokumenter › Skole คลิกขวาที่โฟลเดอร์ Matte แล้วเลือก <b>Gi nytt navn</b> (เปลี่ยนชื่อ) หรือเลือกโฟลเดอร์แล้วกด <kbd>F2</kbd> ก็ได้"},
+  {t:"สร้างเอกสาร «Gloser» ในโฟลเดอร์ Engelsk",d:"ภารกิจสุดท้าย! ตอนนี้ลองทำทุกอย่างด้วยตัวเอง (Gloser = คำศัพท์)",
+   h:MAC?"เปิด Word เลือก <b>Fil › Nytt dokument</b> (ไฟล์ › เอกสารใหม่) ถ้ามีเอกสารอื่นเปิดอยู่ พิมพ์คำภาษาอังกฤษสักสองสามคำ เลือก <b>Fil › Lagre som</b> (บันทึกเป็น) ไปที่ Dokumenter › Skole › Engelsk แล้วตั้งชื่อไฟล์ว่า <b>Gloser</b>":"เปิด Word เลือก <b>Fil › Ny › Tomt dokument</b> (ไฟล์ › ใหม่ › เอกสารเปล่า) ถ้ามีเอกสารอื่นเปิดอยู่ พิมพ์คำภาษาอังกฤษสักสองสามคำ เลือก <b>Fil › Lagre som</b> (บันทึกเป็น) ไปที่ Dokumenter › Skole › Engelsk แล้วตั้งชื่อไฟล์ว่า <b>Gloser</b>"}
+ ]
+};
+const TOAST_T={
+ ru:[[/^Alle oppdrag fullført!$/,"Все задания выполнены!"],[/^✓ Oppdrag fullført$/,"✓ Задание выполнено"],
+  [/^Legg filen tilbake før du åpner den \((.+)\)\.$/,"Сначала верните файл обратно ($1)."],
+  [/^PDF-filer åpnes.*$/,"PDF-файлы открываются в программе для PDF. В этом упражнении мы работаем с документами Word."],
+  [/^Bilder åpnes.*$/,"Изображения открываются в программе для просмотра фото. В этом упражнении мы работаем с документами Word."],
+  [/^Du kan ikke lage mapper i papirkurven\.$/,"В корзине нельзя создавать папки."],
+  [/^Gå inn i en mappe først, for eksempel Dokumenter\.$/,"Сначала откройте папку, например Dokumenter."],
+  [/^(?:Navnet|Et navn) kan ikke inneholde (?:disse tegnene: )?(.+)$/,m=>"Имя не может содержать эти знаки: "+m[1].replace(" eller "," или ")],
+  [/^Det finnes allerede noe som heter «(.+)» her\.$/,"Здесь уже есть что-то с именем «$1»."],
+  [/^«(.+)» ble flyttet til papirkurven\.$/,"«$1» перемещён в корзину."],
+  [/^«(.+)» ligger nå i (.+)\.$/,"«$1» теперь лежит в $2."],
+  [/^Lagret: (.+)$/,"Сохранено: $1"],[/^Lagret ✓$/,"Сохранено ✓"],[/^Dokumentet er allerede lagret\.$/,"Документ уже сохранён."],
+  [/^Det programmet er ikke med i denne øvelsen\.$/,"Этой программы нет в упражнении."],[/^Det er ikke med i denne øvelsen\.$/,"Этого нет в упражнении."],
+  [/^Tøm søkefeltet først\.$/,"Сначала очистите поле поиска."],[/^Lag Word-dokumenter fra Word i denne øvelsen\.$/,"В этом упражнении документы Word создаются в Word."],
+  [/^(.+) \+ S lagrer i programmer som Word\. Klikk i Word-vinduet først\.$/,"$1 + S сохраняет в программах вроде Word. Сначала нажмите на окно Word."]],
+ th:[[/^Alle oppdrag fullført!$/,"ทำภารกิจครบทุกข้อแล้ว!"],[/^✓ Oppdrag fullført$/,"✓ ภารกิจสำเร็จ"],
+  [/^Legg filen tilbake før du åpner den \((.+)\)\.$/,"ย้ายไฟล์กลับก่อนเปิด ($1)"],
+  [/^PDF-filer åpnes.*$/,"ไฟล์ PDF เปิดด้วยโปรแกรมอ่าน PDF ในแบบฝึกนี้เราฝึกกับเอกสาร Word"],
+  [/^Bilder åpnes.*$/,"รูปภาพเปิดด้วยโปรแกรมดูรูป ในแบบฝึกนี้เราฝึกกับเอกสาร Word"],
+  [/^Du kan ikke lage mapper i papirkurven\.$/,"สร้างโฟลเดอร์ในถังขยะไม่ได้"],
+  [/^Gå inn i en mappe først, for eksempel Dokumenter\.$/,"เข้าไปในโฟลเดอร์ก่อน เช่น Dokumenter"],
+  [/^(?:Navnet|Et navn) kan ikke inneholde (?:disse tegnene: )?(.+)$/,m=>"ชื่อห้ามมีเครื่องหมายเหล่านี้: "+m[1].replace(" eller "," หรือ ")],
+  [/^Det finnes allerede noe som heter «(.+)» her\.$/,"มีไฟล์หรือโฟลเดอร์ชื่อ «$1» อยู่ที่นี่แล้ว"],
+  [/^«(.+)» ble flyttet til papirkurven\.$/,"ย้าย «$1» ไปที่ถังขยะแล้ว"],
+  [/^«(.+)» ligger nå i (.+)\.$/,"«$1» อยู่ใน $2 แล้ว"],
+  [/^Lagret: (.+)$/,"บันทึกแล้ว: $1"],[/^Lagret ✓$/,"บันทึกแล้ว ✓"],[/^Dokumentet er allerede lagret\.$/,"เอกสารบันทึกไว้แล้ว"],
+  [/^Det programmet er ikke med i denne øvelsen\.$/,"โปรแกรมนี้ไม่มีในแบบฝึกนี้"],[/^Det er ikke med i denne øvelsen\.$/,"สิ่งนี้ไม่มีในแบบฝึกนี้"],
+  [/^Tøm søkefeltet først\.$/,"ล้างช่องค้นหาก่อน"],[/^Lag Word-dokumenter fra Word i denne øvelsen\.$/,"ในแบบฝึกนี้ ให้สร้างเอกสาร Word จากโปรแกรม Word"],
+  [/^(.+) \+ S lagrer i programmer som Word\. Klikk i Word-vinduet først\.$/,"$1 + S ใช้บันทึกในโปรแกรมอย่าง Word คลิกที่หน้าต่าง Word ก่อน"]]
+};
+function trToast(msg){if(LANG==="nb")return msg;for(const [re,out] of TOAST_T[LANG]){const m=msg.match(re);if(m)return typeof out==="function"?out(m):msg.replace(re,out)}return msg}
+const NB_UI={prog:(a,n)=>`Oppdrag <b>${a}</b> av ${n}`,now:"Ditt oppdrag nå",show:"Vis hint",hide:"Skjul hint",finH:"Du klarte alt!",finP:"Du kan nå finne fram, lage mapper, lagre i riktig mappe, søke og gi nytt navn. Vis læreren din skjermen.",reset:"Start på nytt",resetQ:"Alt slettes. Sikker?",resetY:"Ja, start på nytt",resetN:"Avbryt"};
+const U=k=>(LANG==="nb"?NB_UI:UI_T[LANG])[k];
+const MX=i=>LANG==="nb"?M[i]:MT[LANG][i];
+const NB_HTML={};
+function applyLang(){
+  document.documentElement.lang=LANG==="nb"?"nb":LANG;
+  document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(!(k in NB_HTML))NB_HTML[k]=el.innerHTML;el.innerHTML=LANG==="nb"?NB_HTML[k]:UI_T[LANG][k]});
+  const ln=document.getElementById("langnote");ln.hidden=LANG==="nb";if(LANG!=="nb")ln.innerHTML=UI_T[LANG].langnote;
+  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===LANG));
+  const o=document.querySelector("a.other");if(o){const base=o.getAttribute("href").split("?")[0];o.setAttribute("href",LANG==="nb"?base:base+"?lang="+LANG)}
+  renderKeys();renderPanel();
+}
+function renderKeys(){
+  const tk=LANG==="nb"?null:UI_T[LANG];
+  document.getElementById("keys").innerHTML=KEYS.map(([a,b])=>{let lab=a,keys=b;if(tk){lab=tk.keys[a]||a;for(const w in tk.kw)keys=keys.split(w).join(tk.kw[w])}
+    return `<tr><td>${lab}</td><td>${keys.split(" / ").map(p=>p.split(" + ").map(x=>`<kbd>${x}</kbd>`).join(" + ")).join(" / ")}</td></tr>`}).join("");
+  const sk=document.getElementById("savekey");if(sk)sk.innerHTML=MAC?"<kbd>⌘</kbd> + <kbd>S</kbd>":"<kbd>Ctrl</kbd> + <kbd>S</kbd>";
+}
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{LANG=b.dataset.lang;try{localStorage.setItem("df-lang",LANG)}catch(e){}
+  try{const u=new URL(location.href);if(LANG==="nb")u.searchParams.delete("lang");else u.searchParams.set("lang",LANG);history.replaceState(null,"",u)}catch(e){}
+  applyLang()}));
+
+function check(){
+  let adv=false;
+  while(S.m<M.length&&M[S.m].ok()){S.m++;adv=true}
+  if(adv){ui.hint=false;toast(S.m>=M.length?"Alle oppdrag fullført!":"✓ Oppdrag fullført","ok");persist()}
+  renderPanel(adv);
+}
+
+/* ---------- panel ---------- */
+const panel=document.getElementById("panel");
+function renderPanel(pop){
+  const n=M.length,m=Math.min(S.m,n);
+  let h=`<div class="prog"><span>${U("prog")(Math.min(m+1,n),n)}</span><div class="bar"><i style="width:${m/n*100}%"></i></div></div>`;
+  if(S.m>=n){
+    h+=`<div class="fin"><h2>${U("finH")}</h2><p>${U("finP")}</p></div>`;
+  }else{
+    const c=MX(m);
+    h+=`<div class="now${pop?" pop":""}"><div class="eyebrow">${U("now")}</div><h2>${c.t}</h2><p>${c.d}</p>
+      <button class="hintbtn" data-p="hint" aria-expanded="${ui.hint}">${ui.hint?U("hide"):U("show")}</button>
+      ${ui.hint?`<div class="hint">${c.h}</div>`:""}</div>`;
+  }
+  h+=`<ol class="mlist">${M.map((x,i)=>`<li class="${i<S.m?"done":i===S.m?"cur":""}"><span class="n">${i<S.m?"✓":i+1}</span><span>${MX(i).t}</span></li>`).join("")}</ol>`;
+  h+=`<div class="reset">${ui.resetAsk?`${U("resetQ")} <button class="warn" data-p="resetyes">${U("resetY")}</button><button data-p="resetno">${U("resetN")}</button>`:`<button data-p="reset">${U("reset")}</button>`}</div>`;
+  panel.innerHTML=h;
+}
+panel.addEventListener("click",e=>{
+  const b=e.target.closest("[data-p]");if(!b)return;const p=b.dataset.p;
+  if(p==="hint")ui.hint=!ui.hint;
+  if(p==="reset")ui.resetAsk=true;
+  if(p==="resetno")ui.resetAsk=false;
+  if(p==="resetyes"){S=fresh();Object.assign(ui,{start:false,spot:false,menu:null,ctx:null,dlg:null,ask:null,edit:null,dsel:null,newmenu:false,bs:false,hint:false,resetAsk:false});persist();renderAll()}
+  renderPanel();
+});
+
+/* ---------- toast ---------- */
+const toastsEl=document.getElementById("toasts");
+function toast(msg,cls){const t=document.createElement("div");t.className="toast"+(cls?" "+cls:"");t.textContent=trToast(msg);toastsEl.appendChild(t);setTimeout(()=>t.remove(),3400)}
+
+/* ---------- rendering ---------- */
+const screen=document.getElementById("screen"),layer=document.getElementById("layer");
+function clockTxt(){const d=new Date();const t=d.toLocaleTimeString("nb-NO",{hour:"2-digit",minute:"2-digit"});
+  return MAC?`${d.toLocaleDateString("nb-NO",{weekday:"short",day:"numeric",month:"short"})} ${t}`:`${t}<br>${d.toLocaleDateString("nb-NO")}`}
+function geo(w){return `style="left:${w.x}px;top:${w.y}px;width:${w.w}px;height:${w.h}px"`}
+function frontOf(){if(S.front==="wd"&&S.wd.open&&!S.wd.min)return "wd";if(S.ex.open&&!S.ex.min)return "ex";if(S.wd.open&&!S.wd.min)return "wd";return null}
+function nameInput(){return `<input id="ren" value="${esc(ui.editVal)}" spellcheck="false" aria-label="Navn">`}
+
+function desktopHTML(){
+  const desk=topDir("Skrivebord");let h=`<div class="desk" data-bg="desk">`;
+  const di=(key,svg,label,sel)=>`<button class="dicon${ui.dsel===key?" sel":""}" data-dbl="desk" data-k="${key}">${svg}<span>${label}</span></button>`;
+  if(!MAC){h+=di("app:trash",I.trash,"Papirkurv")+di("app:ex",I.ex,"Filutforsker")+di("app:wd",I.word,"Word")}
+  for(const c of sorted(desk.ch)){
+    if(ui.edit&&ui.edit.id===c.id)h+=`<div class="dicon sel">${ico(c)}${nameInput()}</div>`;
+    else h+=di("f:"+c.id,ico(c),esc(c.name));
+  }
+  return h+`</div>`;
+}
+function taskbarHTML(){
+  const f=frontOf();
+  return `<div class="taskbar"><div class="tb-mid">
+    <button class="tb${ui.start?" act":""}" data-a="start" title="Start" aria-label="Start">${I.start}</button>
+    <button class="tb-search" data-a="startsearch">${I.mag}<span>Søk</span></button>
+    <button class="tb${S.ex.open?" on":""}${f==="ex"?" fr":""}" data-a="tbapp" data-app="ex" title="Filutforsker">${I.ex}</button>
+    <button class="tb${S.wd.open?" on":""}${f==="wd"?" fr":""}" data-a="tbapp" data-app="wd" title="Word">${I.word}</button>
+  </div><div class="clock" id="clock">${clockTxt()}</div></div>`;
+}
+function dockHTML(){
+  const dk=(app,svg,tip,on)=>`<button class="dk${on?" on":""}" data-a="dock" data-app="${app}">${svg}<span class="tip">${tip}</span></button>`;
+  return `<div class="dock">${dk("ex",I.finder,"Finder",true)}${dk("wd",I.word,"Microsoft Word",S.wd.open)}${dk("x1",deco("K","#e2483d"),"Kalender")}${dk("x2",deco("⚙","#8e8e93"),"Systeminnstillinger")}<span class="dsep"></span>${dk("trash",I.trash,"Papirkurv")}</div>`;
+}
+function macApp(){return frontOf()==="wd"?"Word":"Finder"}
+function menubarHTML(){
+  const app=macApp();const menus=app==="Word"?["Fil","Rediger","Vis","Sett inn","Format","Verktøy","Vindu","Hjelp"]:["Arkiv","Rediger","Vis","Gå","Vindu","Hjelp"];
+  return `<div class="menubar"><button class="sys" data-a="menu" data-m="sys" aria-label="Systemmeny"><i></i></button><button class="app${ui.menu==="app"?" open":""}" data-a="menu" data-m="app">${app==="Word"?"Word":"Finder"}</button>${menus.map(m=>`<button class="${ui.menu===m?"open":""}" data-a="menu" data-m="${m}">${m}</button>`).join("")}
+  <div class="right"><button data-a="spot" title="Spotlight" aria-label="Spotlight-søk">${I.mag}</button><span id="clock" style="padding:0 6px">${clockTxt()}</span></div></div>`;
+}
+function menuItems(m){
+  const app=macApp();const sel=S.ex.sel&&findN(S.ex.sel);
+  const X=(label,a,kb,dis)=>({label,a,kb,dis});const sep={sep:1};const dis=l=>X(l,null,"",true);
+  if(m==="sys")return [dis("Om denne maskinen"),sep,dis("Systeminnstillinger …"),sep,dis("Slå av …")];
+  if(m==="app")return app==="Word"?[dis("Om Microsoft Word"),sep,X("Avslutt Word","wclose","⌘Q")]:[dis("Om Finder"),sep,dis("Innstillinger …")];
+  if(app==="Word"){
+    if(m==="Fil")return [X("Nytt dokument","wnew","⌘N"),X("Åpne …","wopen","⌘O"),sep,X("Lukk","wclose","⌘W"),X("Lagre","wsave","⌘S"),X("Lagre som …","wsaveas","⇧⌘S")];
+    if(m==="Vindu")return [X("Minimer","min:wd","⌘M")];
+    return [dis("Angre"),dis("Gjør om"),sep,dis("Klipp ut"),dis("Kopier"),dis("Lim inn")];
+  }
+  if(m==="Arkiv")return [X("Nytt Finder-vindu","openex","⌘N"),X("Ny mappe","mkdir","⇧⌘N"),sep,X("Åpne","openSel","⌘O",!sel),X("Lukk vindu","close:ex","⌘W",!S.ex.open),sep,X(L.rename,"renameSel","",!sel),X(L.del,"delSel","⌘⌫",!sel)];
+  if(m==="Gå")return [X("Dokumenter","gotop:Dokumenter","⇧⌘O"),X("Skrivebord","gotop:Skrivebord","⇧⌘D"),X("Nedlastinger","gotop:Nedlastinger","⌥⌘L"),X("Hjem","gotop:home","⇧⌘H")];
+  if(m==="Vindu")return [X("Minimer","min:ex","⌘M",!S.ex.open)];
+  if(m==="Vis")return [dis("Som symboler"),dis("Som liste"),sep,dis("Vis stilinje")];
+  return [dis("Angre"),sep,dis("Klipp ut"),dis("Kopier"),dis("Lim inn")];
+}
+function itemsHTML(items){return items.map(it=>it.sep?`<div class="csep"></div>`:it.sub?`<div class="ci has" tabindex="0">${it.label}<span>›</span><div class="sub">${itemsHTML(it.sub)}</div></div>`:`<button class="ci" ${it.dis?"disabled":""} data-a="${it.a||""}" ${it.id!=null?`data-id="${it.id}"`:""}>${it.label}${it.kb?`<kbd>${it.kb}</kbd>`:""}</button>`).join("")}
+
+function exHTML(){
+  const e=S.ex;if(!e.open)return "";
+  const cwd=findN(e.cwd)||S.root;const inTrash=cwd.trash;
+  const title=e.q?`Søkeresultater`:cwd.name;
+  const crumbs=chain(cwd.id).map((n,i,a)=>`<button data-a="go" data-id="${n.id}">${esc(n.name)}</button>${i<a.length-1?`<span class="ch">›</span>`:""}`).join("");
+  const sideBtn=(n,label,svg)=>`<button class="${!e.q&&e.cwd===n.id?"on":""}" data-a="go" data-id="${n.id}">${svg}${label}</button>`;
+  const favs=["Skrivebord","Dokumenter","Nedlastinger","Bilder"].map(topDir);
+  let list;
+  const items=e.q?searchIn(MAC||cwd===S.root?S.root:cwd,e.q):sorted(cwd.ch);
+  if(!items.length)list=`<div class="empty">${e.q?"Ingen treff. Sjekk stavemåten.":inTrash?"Papirkurven er tom.":"Denne mappen er tom."}</div>`;
+  else if(MAC&&!e.q)list=`<div class="grid">${items.map(c=>`<div class="it${e.sel===c.id?" sel":""}" data-dbl="ex" data-id="${c.id}">${ico(c)}${ui.edit&&ui.edit.id===c.id?nameInput():`<span>${esc(c.name)}</span>`}</div>`).join("")}</div>`;
+  else list=`<div class="lhead"><span>Navn</span><span>${e.q?"Type":"Type"}</span></div>`+items.map(c=>{
+      const nm=ui.edit&&ui.edit.id===c.id?nameInput():`<span>${esc(c.name)}${e.q?`<small>${esc(pathStr(parentOf(c.id).id))}</small>`:""}</span>`;
+      return `<div class="row${e.q?" res":""}${e.sel===c.id?" sel":""}" data-dbl="ex" data-id="${c.id}"><div class="nm">${ico(c)}${nm}</div><div class="ty">${TYPE[c.type]}</div></div>`}).join("");
+  const cls=`w ex${frontOf()==="ex"?" front":""}${e.max?" max":""}`;
+  const cnt=items.length;const status=`${cnt} ${cnt===1?"element":"elementer"}${e.sel&&items.some(c=>c.id===e.sel)?" · 1 element er merket":""}`;
+  const srch=`<input class="srch" id="exq" data-model="exq" placeholder="${MAC?"Søk":"Søk i "+esc(cwd.name)}" value="${esc(e.q)}" spellcheck="false">`;
+  if(MAC){
+    return `<div class="${cls}" data-win="ex" ${geo(e)} ${e.min?"hidden":""}>
+      <div class="tbar" data-drag="ex"><div class="lights"><button class="r" data-a="close:ex" aria-label="Lukk"></button><button class="y" data-a="min:ex" aria-label="Minimer"></button><button class="g" data-a="max:ex" aria-label="Fullskjerm"></button></div>
+        <button class="ib" data-a="back" ${e.back.length?"":"disabled"} aria-label="Tilbake">‹</button><button class="ib" data-a="fwd" ${e.fwd.length?"":"disabled"} aria-label="Frem">›</button>
+        <span class="ftitle">${esc(title)}</span>${srch}</div>
+      <div class="exbody"><div class="side"><div class="lbl">Favoritter</div>${favs.map(n=>sideBtn(n,n.name,sideIcon(n.name))).join("")}${sideBtn(S.root,L.home,I.home)}</div>
+      <div class="main" data-bg="ex">${list}</div></div>
+      <div class="pathbar">${chain(cwd.id).map((n,i,a)=>`<button data-a="go" data-id="${n.id}">${n===S.root?I.home:n.trash?"":sideIcon(n.name)}${esc(n.name)}</button>${i<a.length-1?"›":""}`).join("")}</div></div>`;
+  }
+  const sel=e.sel&&findN(e.sel);
+  return `<div class="${cls}" data-win="ex" ${geo(e)} ${e.min?"hidden":""}>
+    <div class="tbar" data-drag="ex"><div class="tab">${cwd.trash?I.trash:I.ex}<span>${esc(title)}</span></div>
+      <div class="wctl"><button data-a="min:ex" aria-label="Minimer">─</button><button data-a="max:ex" aria-label="Maksimer">▢</button><button class="x" data-a="close:ex" aria-label="Lukk">✕</button></div></div>
+    <div class="navrow"><button class="ib" data-a="back" ${e.back.length?"":"disabled"} aria-label="Tilbake">←</button><button class="ib" data-a="fwd" ${e.fwd.length?"":"disabled"} aria-label="Frem">→</button><button class="ib" data-a="up" ${cwd===S.root||cwd.trash?"disabled":""} aria-label="Opp ett nivå">↑</button>
+      <div class="addr">${I.pc.replace("<svg","<svg width=16 height=16")}${crumbs}</div>${srch}</div>
+    <div class="cmdrow"><button class="cb new" data-a="newmenu"><span class="plus">+</span> Ny ▾</button><span class="vsep"></span>
+      <button class="cb" data-a="renameSel" ${sel&&!cwd.trash?"":"disabled"}>Gi nytt navn</button><button class="cb" data-a="${cwd.trash?"restoreSel":"delSel"}" ${sel?"":"disabled"}>${cwd.trash?"Gjenopprett":"Slett"}</button>
+      ${ui.newmenu?`<div class="ctx newmenu">${itemsHTML([{label:"Mappe",a:"mkdir"},{sep:1},{label:"Microsoft Word-dokument",a:"mkdoc"},{label:"Tekstdokument",a:"nope"}])}</div>`:""}</div>
+    <div class="exbody"><div class="side">${favs.map(n=>sideBtn(n,n.name,sideIcon(n.name))).join("")}<div class="hr"></div>${sideBtn(S.root,"Denne PC-en",I.pc)}</div>
+      <div class="main" data-bg="ex">${list}</div></div>
+    <div class="status">${status}</div></div>`;
+}
+function wdTitle(){const n=S.wd.file?findN(S.wd.file).name:"Dokument1";return MAC?esc(n)+(S.wd.dirty?" — Redigert":""):esc(n)+" - Word"}
+function wdHTML(){
+  const w=S.wd;if(!w.open)return "";
+  const cls=`w wd${frontOf()==="wd"?" front":""}${w.max?" max":""}`;
+  const ribbon=`<div class="ribbon"><div class="rgroup"><span class="sel">Calibri (Brødtekst)</span><span class="sel">11</span></div>
+    <div class="rgroup"><button class="fmt" data-fmt="bold" title="Fet"><b>F</b></button><button class="fmt" data-fmt="italic" title="Kursiv"><i>K</i></button><button class="fmt" data-fmt="underline" title="Understreking"><u>U</u></button></div>
+    <span class="rlabel">Stiler: Normal · Overskrift 1 · Tittel</span></div>`;
+  const wc=textOf(w.html).split(/\s+/).filter(Boolean).length;
+  const page=`<div class="docarea"><div class="page" id="wpage" data-g="${ui.gen}" contenteditable="true" spellcheck="false"></div></div><div class="wstat"><span>Side 1 av 1</span><span id="wcount">${wc} ord</span><span>Norsk (bokmål)</span></div>`;
+  if(MAC)return `<div class="${cls}" data-win="wd" ${geo(w)} ${w.min?"hidden":""}>
+    <div class="tbar" data-drag="wd" style="background:#f3f3f5"><div class="lights"><button class="r" data-a="wclose" aria-label="Lukk"></button><button class="y" data-a="min:wd" aria-label="Minimer"></button><button class="g" data-a="max:wd" aria-label="Fullskjerm"></button></div>
+      <div class="qa"><button data-a="wsave" title="Lagre (⌘S)">${I.diskM}</button></div><div class="wtitle" id="wtitle" style="color:#333">${wdTitle()}</div></div>
+    <div class="ribtabs"><button class="on">Hjem</button><button>Sett inn</button><button>Tegn</button><button>Utforming</button><button>Oppsett</button><button>Se gjennom</button></div>${ribbon}${page}</div>`;
+  return `<div class="${cls}" data-win="wd" ${geo(w)} ${w.min?"hidden":""}>
+    <div class="tbar" data-drag="wd"><div class="qa"><button data-a="wsave" title="Lagre (Ctrl+S)">${I.disk}</button></div><div class="wtitle" id="wtitle">${wdTitle()}</div>
+      <div class="wctl"><button data-a="min:wd" aria-label="Minimer">─</button><button data-a="max:wd" aria-label="Maksimer">▢</button><button class="x" data-a="wclose" aria-label="Lukk">✕</button></div></div>
+    <div class="ribtabs"><button class="filetab" data-a="bs">Fil</button><button class="on">Hjem</button><button>Sett inn</button><button>Utforming</button><button>Oppsett</button><button>Se gjennom</button><button>Visning</button></div>${ribbon}${page}
+    ${ui.bs?`<div class="bs"><div class="bsl"><button class="back" data-a="bsclose" aria-label="Tilbake">←</button><button class="on" data-a="nop">Ny</button><button data-a="wopen">Åpne</button><button data-a="wsave">Lagre</button><button data-a="wsaveas">Lagre som</button><button data-a="wclose">Lukk</button></div>
+      <div class="bsr"><h4>Ny</h4><button class="tile" data-a="wnew"><i></i>Tomt dokument</button></div></div>`:""}</div>`;
+}
+function dlgHTML(){
+  const d=ui.dlg;if(!d)return "";
+  const cwd=findN(d.cwd)||S.root;
+  const favs=["Skrivebord","Dokumenter","Nedlastinger","Bilder"].map(topDir);
+  const side=favs.map(n=>`<button class="${d.cwd===n.id?"on":""}" data-a="dgo" data-id="${n.id}">${sideIcon(n.name)}${n.name}</button>`).join("")+(MAC?`<button class="${d.cwd===S.root.id?"on":""}" data-a="dgo" data-id="${S.root.id}">${I.home}${L.home}</button>`:`<div class="hr"></div><button class="${d.cwd===S.root.id?"on":""}" data-a="dgo" data-id="${S.root.id}">${I.pc}Denne PC-en</button>`);
+  const items=sorted(cwd.ch);
+  const list=items.length?`<div class="lhead"><span>Navn</span><span>Type</span></div>`+items.map(c=>`<div class="row${d.sel===c.id?" sel":""}" data-dbl="dlg" data-id="${c.id}" style="${c.type!=="dir"&&c.type!=="doc"?"opacity:.45":""}"><div class="nm">${ico(c)}${ui.edit&&ui.edit.id===c.id?nameInput():`<span>${esc(c.name)}</span>`}</div><div class="ty">${TYPE[c.type]}</div></div>`).join(""):`<div class="empty">Denne mappen er tom.</div>`;
+  const crumbs=chain(cwd.id).map((n,i,a)=>`<button data-a="dgo" data-id="${n.id}">${esc(n.name)}</button>${i<a.length-1?`<span class="ch">›</span>`:""}`).join("");
+  const save=d.kind==="save";
+  const foot=save?`<div class="frow"><label for="dname">${MAC?"Lagre som:":"Filnavn:"}</label><input id="dname" data-model="dname" value="${esc(d.name)}" spellcheck="false"></div>
+      <div class="frow"><span>${MAC?"Filformat:":"Filtype:"}</span><span class="fake">Word-dokument (.docx)</span></div>`:"";
+  const btns=d.replace?`<span class="err">«${esc(d.name)}» finnes allerede her. Vil du erstatte den?</span><button class="pb" data-a="dnorep">Nei</button><button class="pb prim" data-a="drep">Erstatt</button>`
+    :`${d.err?`<span class="err">${esc(d.err)}</span>`:""}${MAC?`<button class="pb" data-a="dnew" style="margin-right:auto">Ny mappe</button>`:""}<button class="pb" data-a="dcancel">Avbryt</button><button class="pb prim" data-a="dok">${save?"Lagre":"Åpne"}</button>`;
+  return `<div class="modal"><div class="dlg" role="dialog" aria-label="${save?"Lagre som":"Åpne"}">
+    <div class="dtitle">${save?"Lagre som":"Åpne"}${MAC?"":`<div class="wctl"><button class="x" data-a="dcancel" aria-label="Lukk">✕</button></div>`}</div>
+    <div class="navrow"><button class="ib" data-a="dup" ${cwd===S.root?"disabled":""} aria-label="Opp ett nivå">${MAC?"‹":"↑"}</button><div class="addr">${crumbs}</div></div>
+    ${MAC?"":`<div class="cmdrow"><button class="cb" data-a="dnew">Ny mappe</button></div>`}
+    <div class="exbody"><div class="side">${side}</div><div class="main" data-bg="dlg">${list}</div></div>
+    <div class="dfoot">${foot}<div class="btns">${btns}</div></div></div></div>`;
+}
+function askHTML(){
+  const a=ui.ask;if(!a)return "";
+  const n=S.wd.file?findN(S.wd.file).name:"Dokument1";
+  return `<div class="modal"><div class="ask" role="dialog"><h5>${MAC?`Vil du lagre endringene i dokumentet «${esc(n)}»?`:"Microsoft Word"}</h5><p>${MAC?"Endringene går tapt hvis du ikke lagrer dem.":`Vil du lagre endringene i «${esc(n)}»?`}</p>
+    <div class="btns"><button class="pb prim" data-a="asksave">Lagre</button><button class="pb" data-a="asknosave">${MAC?"Ikke lagre":"Ikke lagre"}</button><button class="pb" data-a="askcancel">Avbryt</button></div></div></div>`;
+}
+function resultsList(q,apps){
+  const r=[];const nq=norm(q);
+  for(const a of apps)if(norm(a.label).includes(nq)||a.alt.some(x=>x.startsWith(nq)))r.push(`<button data-a="${a.a}" data-app="${a.app||""}">${a.svg}<span>${a.label}<small>Program</small></span></button>`);
+  for(const d of allDocs())if(norm(d.name).includes(nq))r.push(`<button data-a="sopen" data-id="${d.id}">${ico(d)}<span>${esc(d.name)}<small>${esc(pathStr(parentOf(d.id).id))}</small></span></button>`);
+  if(!r.length)return `<div class="empty">Ingen treff for «${esc(q)}»</div>`;
+  r[0]=r[0].replace("<button ","<button class=\"first\" ");return r.join("");
+}
+function overlaysHTML(){
+  let h="";
+  if(!MAC&&ui.start){
+    const apps=[{label:"Word",app:"wd",a:"app",svg:I.word,alt:["word","microsoft"]},{label:"Filutforsker",app:"ex",a:"app",svg:I.ex,alt:["fil","utforsker","explorer","mapper"]},{label:"Innstillinger",a:"nope",svg:deco("⚙","#6b7a8a"),alt:["innst"]},{label:"Kalkulator",a:"nope",svg:deco("=","#3d4a57"),alt:["kalk"]}];
+    h+=`<div class="startm" data-keep="1"><div class="ss">${I.mag}<input id="startq" data-model="startq" placeholder="Søk etter apper, innstillinger og dokumenter" value="${esc(ui.startQ)}" spellcheck="false"></div>
+      ${ui.startQ.trim()?`<div class="sres">${resultsList(ui.startQ,apps)}</div>`:`<div class="sh">Festet</div><div class="pins">
+      <button class="pin" data-a="app" data-app="wd">${I.word}Word</button><button class="pin" data-a="app" data-app="ex">${I.ex}Filutforsker</button>
+      <button class="pin" data-a="nope">${deco("⚙","#6b7a8a")}Innstillinger</button><button class="pin" data-a="nope">${deco("=","#3d4a57")}Kalkulator</button>
+      <button class="pin" data-a="nope">${deco("K","#d1453b")}Kalender</button><button class="pin" data-a="nope">${deco("P","#b4632c")}Paint</button></div>`}
+      <div class="sfoot"><span class="user"><i></i>Elev</span><button data-a="nope" aria-label="Av/på">⏻</button></div></div>`;
+  }
+  if(MAC&&ui.spot){
+    const apps=[{label:"Microsoft Word",app:"wd",a:"app",svg:I.word,alt:["word"]},{label:"Finder",app:"ex",a:"app",svg:I.finder,alt:["finder","fil"]}];
+    h+=`<div class="spot" data-keep="1"><div class="ssin">${I.mag}<input id="spotq" data-model="spotq" placeholder="Spotlight-søk" value="${esc(ui.spotQ)}" spellcheck="false"></div>${ui.spotQ.trim()?`<div class="sres">${resultsList(ui.spotQ,apps)}</div>`:""}</div>`;
+  }
+  if(MAC&&ui.menu)h+=`<div class="mdrop" data-keep="1" style="left:${ui.menuX}px">${itemsHTML(menuItems(ui.menu))}</div>`;
+  if(ui.ctx)h+=`<div class="ctx" data-keep="1" style="left:${ui.ctx.x}px;top:${ui.ctx.y}px">${itemsHTML(ui.ctx.items)}</div>`;
+  return h+dlgHTML()+askHTML();
+}
+function renderAll(){
+  syncPage();
+  layer.innerHTML=desktopHTML()+exHTML()+wdHTML()+(MAC?menubarHTML()+dockHTML():taskbarHTML())+overlaysHTML();
+  const np=document.getElementById("wpage");
+  if(np){np.innerHTML=S.wd.html;if(ui.focusPage&&!ui.dlg){ui.focusPage=false;np.focus();caretEnd(np)}}
+  if(ui.edit){const r=document.getElementById("ren");if(r){r.focus();if(ui.editSel){r.select();ui.editSel=false}}}
+  if(ui.focus){const f=document.getElementById(ui.focus.id);if(f){f.focus();try{f.setSelectionRange(ui.focus.s,ui.focus.e??ui.focus.s)}catch(e){}}ui.focus=null}
+  persist();
+}
+function caretEnd(el){try{const r=document.createRange();r.selectNodeContents(el);r.collapse(false);const s=getSelection();s.removeAllRanges();s.addRange(r)}catch(e){}}
+setInterval(()=>{const c=document.getElementById("clock");if(c)c.innerHTML=clockTxt()},20000);
+
+/* ---------- actions ---------- */
+function openApp(app){
+  ui.start=false;ui.spot=false;ui.menu=null;
+  if(app==="trash"){S.ex.open=true;S.ex.min=false;goEx(S.trash.id);S.front="ex";return}
+  const w=S[app];
+  if(!w.open){w.open=true;w.min=false;if(app==="ex"){S.ex.cwd=S.root.id;S.ex.back=[];S.ex.fwd=[];S.ex.q="";S.ex.sel=null}else{w.file=null;w.html="";w.dirty=false;ui.focusPage=true;ui.gen++}}
+  w.min=false;S.front=app;
+}
+function goEx(id){const e=S.ex;if(e.cwd!==id){e.back.push(e.cwd);e.fwd=[]}e.cwd=id;e.sel=null;e.q="";const n=findN(id);if(n&&n.name==="Dokumenter"&&parentOf(id)===S.root)S.flags.docs=true}
+function openDoc(n,src){
+  if(!n)return;
+  if(n.type==="dir"){S.ex.open=true;S.ex.min=false;goEx(n.id);S.front="ex";return}
+  if(parentOf(n.id)===S.trash){toast(`Legg filen tilbake før du åpner den (${L.restore}).`);return}
+  if(n.type!=="doc"){toast(n.type==="pdf"?"PDF-filer åpnes i en PDF-leser. I denne øvelsen øver vi på Word-dokumenter.":"Bilder åpnes i et bildeprogram. I denne øvelsen øver vi på Word-dokumenter.");return}
+  const go=()=>{
+    S.wd.open=true;S.wd.min=false;S.wd.file=n.id;S.wd.html=n.c||"";S.wd.dirty=false;S.front="wd";ui.focusPage=true;ui.bs=false;ui.gen++;
+    if(norm(n.name)==="om meg"){if(S.m>=8&&src!=="desk")S.flags.opened=true;if(S.m>=10&&src==="search")S.flags.found=true}
+  };
+  if(S.wd.open&&S.wd.file===n.id){S.wd.min=false;S.front="wd";if(norm(n.name)==="om meg"){if(S.m>=8&&src!=="desk")S.flags.opened=true;if(S.m>=10&&src==="search")S.flags.found=true}return}
+  if(S.wd.open&&S.wd.dirty){syncPage();ui.ask={then:()=>{go();renderAll();check()}};return}
+  go();
+}
+function syncPage(){const pg=document.getElementById("wpage");if(pg&&S.wd.open&&+pg.dataset.g===ui.gen)S.wd.html=pg.innerHTML}
+function mkdirIn(dir,where){
+  if(!dir||dir.trash){toast("Du kan ikke lage mapper i papirkurven.");return}
+  if(!MAC&&dir===S.root){toast("Gå inn i en mappe først, for eksempel Dokumenter.");return}
+  const n={id:++S.n,name:uniqueName(dir,L.newDir),type:"dir",ch:[]};dir.ch.push(n);
+  ui.edit={id:n.id,where};ui.editVal=n.name;ui.editSel=true;
+  if(where==="ex")S.ex.sel=n.id;if(where==="dlg")ui.dlg.sel=n.id;if(where==="desk")ui.dsel="f:"+n.id;
+}
+function startRename(id,where){const n=findN(id);if(!n||parentOf(id)===S.trash)return;ui.edit={id,where};ui.editVal=n.name;ui.editSel=true}
+function commitEdit(){
+  const ed=ui.edit;if(!ed)return true;const n=findN(ed.id);if(!n){ui.edit=null;return true}
+  let v=ui.editVal.trim();if(n.type==="doc")v=v.replace(/\.docx$/i,"");
+  if(!v){ui.edit=null;return true}
+  if(BAD.test(v)){toast(BADTXT);return false}
+  const p=parentOf(n.id);if(p.ch.some(c=>c.id!==n.id&&norm(c.name)===norm(v))){toast(`Det finnes allerede noe som heter «${v}» her.`);return false}
+  n.name=v;ui.edit=null;return true;
+}
+function trashItem(id){
+  const n=findN(id),p=parentOf(id);if(!n||!p||p===S.trash)return;
+  p.ch=p.ch.filter(c=>c.id!==id);n.orig=p.id;S.trash.ch.push(n);S.ex.sel=null;ui.dsel=null;
+  toast(`«${n.name}» ble flyttet til papirkurven.`);
+}
+function restoreItem(id){
+  const n=findN(id);if(!n||parentOf(id)!==S.trash)return;
+  S.trash.ch=S.trash.ch.filter(c=>c.id!==id);let dest=findN(n.orig);if(!dest||parentOf(dest.id)===S.trash||dest.trash)dest=topDir("Skrivebord");
+  n.name=uniqueName(dest,n.name);delete n.orig;dest.ch.push(n);S.ex.sel=null;toast(`«${n.name}» ligger nå i ${pathStr(dest.id)}.`);
+}
+function suggestName(){const t=textOf(S.wd.html).split(/[.!?\n]/)[0].replace(BAD,"").trim();return t?t.slice(0,40).trim():"Dokument1"}
+function openSave(then){syncPage();const f=S.wd.file&&findN(S.wd.file);ui.bs=false;
+  ui.dlg={kind:"save",cwd:f&&parentOf(f.id)!==S.trash?parentOf(f.id).id:topDir("Dokumenter").id,name:f?f.name:suggestName(),sel:null,err:"",replace:null,then};
+  ui.focus={id:"dname",s:0,e:9999};}
+function openOpen(){ui.bs=false;ui.dlg={kind:"open",cwd:topDir("Dokumenter").id,sel:null,err:""}}
+function doSave(dir,name,replaceId){
+  syncPage();
+  if(replaceId){const old=findN(replaceId),p=parentOf(replaceId);p.ch=p.ch.filter(c=>c.id!==replaceId)}
+  const n={id:++S.n,name,type:"doc",c:S.wd.html};dir.ch.push(n);S.wd.file=n.id;S.wd.dirty=false;
+  toast(`Lagret: ${pathStr(n.id)}`,"ok");
+  const then=ui.dlg&&ui.dlg.then;ui.dlg=null;ui.focusPage=!then;if(then)then();
+}
+function dlgOk(){
+  const d=ui.dlg;const dir=findN(d.cwd)||S.root;
+  if(d.kind==="open"){const n=findN(d.sel);if(!n||n.type!=="doc"){d.err="Velg et Word-dokument i listen.";return}ui.dlg=null;openDoc(n,"dlg");return}
+  let name=(document.getElementById("dname")?.value??d.name).trim().replace(/\.docx$/i,"");d.name=name;
+  if(!name){d.err="Skriv et filnavn.";return}
+  if(BAD.test(name)){d.err=BADTXT;return}
+  if(dir.trash){d.err="Du kan ikke lagre i papirkurven.";return}
+  if(!MAC&&dir===S.root){d.err="Velg en mappe, for eksempel Dokumenter.";return}
+  const ex=dir.ch.find(c=>c.type==="doc"&&norm(c.name)===norm(name));
+  if(ex&&ex.id!==S.wd.file){d.replace=ex.id;return}
+  if(ex&&ex.id===S.wd.file){ex.c=S.wd.html;S.wd.dirty=false;toast(`Lagret: ${pathStr(ex.id)}`,"ok");const t=d.then;ui.dlg=null;if(t)t();return}
+  doSave(dir,name,null);
+}
+function quickSave(viaKb){
+  syncPage();
+  if(!S.wd.file){openSave();renderAll();return}
+  const n=findN(S.wd.file);const was=S.wd.dirty;n.c=S.wd.html;S.wd.dirty=false;
+  if(viaKb&&was&&S.m>=9&&norm(n.name)==="om meg")S.flags.kbsave=true;
+  const t=document.getElementById("wtitle");if(t)t.innerHTML=wdTitle();
+  toast(was?"Lagret ✓":"Dokumentet er allerede lagret.","ok");persist();check();
+}
+function closeWord(){syncPage();ui.bs=false;const go=()=>{S.wd.open=false;S.wd.file=null;S.wd.html="";S.wd.dirty=false;S.wd.max=false;ui.gen++};
+  if(S.wd.dirty){ui.ask={then:()=>{go();renderAll();check()}};return}go()}
+function newDoc(){syncPage();ui.bs=false;const go=()=>{S.wd.file=null;S.wd.html="";S.wd.dirty=false;S.wd.open=true;S.wd.min=false;S.front="wd";ui.focusPage=true;ui.gen++};
+  if(S.wd.open&&S.wd.dirty){ui.ask={then:()=>{go();renderAll();check()}};return}go()}
+function closeEx(){S.ex.open=false;S.ex.max=false;S.ex.q="";S.ex.sel=null;ui.newmenu=false}
+
+function act(a,el){
+  const id=el&&el.dataset.id!=null?+el.dataset.id:null;
+  const [base,arg]=a.split(":");
+  const closeMenus=()=>{ui.start=false;ui.spot=false;ui.menu=null;ui.ctx=null;ui.newmenu=false};
+  switch(base){
+    case "start":ui.start=!ui.start;ui.startQ="";if(ui.start)ui.focus={id:"startq",s:0};break;
+    case "startsearch":ui.start=true;ui.startQ="";ui.focus={id:"startq",s:0};break;
+    case "spot":ui.spot=!ui.spot;ui.spotQ="";ui.menu=null;if(ui.spot)ui.focus={id:"spotq",s:0};break;
+    case "app":closeMenus();openApp(el.dataset.app);break;
+    case "tbapp":{closeMenus();const app=el.dataset.app,w=S[app];if(w.open&&!w.min&&frontOf()===app)w.min=true;else openApp(app);break}
+    case "dock":{closeMenus();const app=el.dataset.app;if(app==="x1"||app==="x2"){toast("Det programmet er ikke med i denne øvelsen.");break}
+      if(app==="ex"&&S.ex.open&&!S.ex.min&&frontOf()==="ex"){break}openApp(app);break}
+    case "nope":closeMenus();toast("Det er ikke med i denne øvelsen.");break;
+    case "nop":break;
+    case "menu":{const m=el.dataset.m;if(ui.menu===m)ui.menu=null;else{ui.menu=m;ui.menuX=el.offsetLeft}ui.spot=false;break}
+    case "min":closeMenus();S[arg].min=true;if(arg==="wd")syncPage();break;
+    case "max":S[arg].max=!S[arg].max;break;
+    case "close":closeMenus();if(arg==="ex")closeEx();break;
+    case "openex":closeMenus();S.ex.open=false;openApp("ex");break;
+    case "go":ui.newmenu=false;if(id===S.ex.cwd&&S.ex.q){S.ex.q=""}else goEx(id);break;
+    case "gotop":closeMenus();S.ex.open=true;S.ex.min=false;S.front="ex";goEx(arg==="home"?S.root.id:topDir(arg).id);break;
+    case "back":{const e=S.ex;if(e.back.length){e.fwd.push(e.cwd);e.cwd=e.back.pop();e.sel=null;e.q="";if(findN(e.cwd)?.name==="Dokumenter")S.flags.docs=true}break}
+    case "fwd":{const e=S.ex;if(e.fwd.length){e.back.push(e.cwd);e.cwd=e.fwd.pop();e.sel=null;e.q="";if(findN(e.cwd)?.name==="Dokumenter")S.flags.docs=true}break}
+    case "up":{const p=parentOf(S.ex.cwd);if(p)goEx(p.id);break}
+    case "newmenu":ui.newmenu=!ui.newmenu;break;
+    case "mkdir":{const where=ui.ctx?.where||(MAC&&!(S.ex.open&&!S.ex.min)?"desk":"ex");closeMenus();
+      if(where==="desk")mkdirIn(topDir("Skrivebord"),"desk");
+      else if(where==="dlg")mkdirIn(findN(ui.dlg.cwd),"dlg");
+      else{if(S.ex.q){toast("Tøm søkefeltet først.");break}mkdirIn(findN(S.ex.cwd),"ex")}break}
+    case "mkdoc":closeMenus();toast("Lag Word-dokumenter fra Word i denne øvelsen.");break;
+    case "openSel":case "open":{closeMenus();const n=findN(id??S.ex.sel);openDoc(n,S.ex.q?"search":"ex");break}
+    case "renameSel":{closeMenus();const t=id??S.ex.sel;if(t)startRename(t,ui.dsel&&ui.dsel==="f:"+t&&!S.ex.sel?"desk":"ex");break}
+    case "renameDesk":closeMenus();startRename(id,"desk");break;
+    case "delSel":{closeMenus();const t=id??S.ex.sel;if(t)trashItem(t);break}
+    case "restoreSel":{closeMenus();const t=id??S.ex.sel;if(t)restoreItem(t);break}
+    case "sopen":closeMenus();openDoc(findN(id),"search");break;
+    /* word */
+    case "bs":syncPage();ui.bs=true;break;
+    case "bsclose":ui.bs=false;break;
+    case "wsave":closeMenus();ui.bs=false;if(!S.wd.file)openSave();else quickSave(false);break;
+    case "wsaveas":closeMenus();openSave();break;
+    case "wopen":closeMenus();openOpen();break;
+    case "wnew":closeMenus();newDoc();break;
+    case "wclose":closeMenus();closeWord();break;
+    /* dialogs */
+    case "dgo":ui.dlg.cwd=id;ui.dlg.sel=null;ui.dlg.err="";break;
+    case "dup":{const p=parentOf(ui.dlg.cwd);if(p)ui.dlg.cwd=p.id;ui.dlg.sel=null;break}
+    case "dnew":{const dir=findN(ui.dlg.cwd);if(dir===S.root&&!MAC){ui.dlg.err="Velg en mappe først, for eksempel Dokumenter.";break}mkdirIn(dir,"dlg");break}
+    case "dcancel":{const d=ui.dlg;ui.dlg=null;break}
+    case "dok":dlgOk();break;
+    case "drep":{const d=ui.dlg,rid=d.replace;d.replace=null;doSave(findN(d.cwd),d.name,rid);break}
+    case "dnorep":ui.dlg.replace=null;break;
+    case "asksave":{const t=ui.ask.then;ui.ask=null;if(S.wd.file){const n=findN(S.wd.file);n.c=S.wd.html;S.wd.dirty=false;toast("Lagret ✓","ok");t()}else openSave(t);break}
+    case "asknosave":{const t=ui.ask.then;ui.ask=null;S.wd.dirty=false;t();break}
+    case "askcancel":ui.ask=null;break;
+  }
+  renderAll();check();
+}
+
+/* ---------- double-click detection ---------- */
+let last={k:null,t:0};
+function isDbl(k){const now=Date.now();const d=last.k===k&&now-last.t<480;last=d?{k:null,t:0}:{k,t:now};return d}
+
+screen.addEventListener("click",e=>{
+  const t=e.target;
+  if(ui.edit&&t.id!=="ren"){if(!commitEdit()){renderAll();return}renderAll();check()}
+  const keep=t.closest("[data-keep]");
+  const actEl=t.closest("[data-a]");
+  if(!keep&&!actEl?.closest("[data-keep]")){const was=ui.start||ui.spot||ui.menu||ui.ctx||ui.newmenu;
+    if(!(actEl&&["start","startsearch","spot","menu","newmenu"].includes(actEl.dataset.a))){ui.start=false;ui.spot=false;ui.menu=null;ui.ctx=null;if(!(actEl&&actEl.dataset.a==="newmenu"))ui.newmenu=false}
+    if(was&&!actEl&&!t.closest("[data-dbl]")){renderAll();return}}
+  if(actEl&&actEl.dataset.a){if(actEl.hasAttribute("disabled"))return;act(actEl.dataset.a,actEl);return}
+  const it=t.closest("[data-dbl]");
+  if(it){
+    if(t.id==="ren")return;
+    const where=it.dataset.dbl;const key=where+":"+(it.dataset.id||it.dataset.k);
+    const dbl=isDbl(key);
+    if(where==="ex"){if(dbl)return act("open",it);S.ex.sel=+it.dataset.id;ui.dsel=null;S.front="ex"}
+    else if(where==="desk"){const k=it.dataset.k;if(dbl){if(k.startsWith("app:"))return act("app",{dataset:{app:k.slice(4)}});return openDocAct(findN(+k.slice(2)),"desk")}ui.dsel=k;S.ex.sel=null}
+    else if(where==="dlg"){const n=findN(+it.dataset.id);if(dbl){if(n.type==="dir"){ui.dlg.cwd=n.id;ui.dlg.sel=null}else if(ui.dlg.kind==="open"&&n.type==="doc")return act("dok",null)}else{ui.dlg.sel=n.id;if(ui.dlg.kind==="save"&&n.type==="doc")ui.dlg.name=n.name;ui.dlg.err=""}}
+    renderAll();return;
+  }
+  const bg=t.closest("[data-bg]");
+  if(bg){const w=bg.dataset.bg;if(w==="ex"&&S.ex.sel){S.ex.sel=null;renderAll()}else if(w==="desk"&&ui.dsel){ui.dsel=null;renderAll()}else if(w==="dlg"&&ui.dlg.sel){ui.dlg.sel=null;renderAll()}}
+});
+function openDocAct(n,src){openDoc(n,src);renderAll();check()}
+
+/* right click */
+screen.addEventListener("contextmenu",e=>{
+  e.preventDefault();
+  if(ui.edit){commitEdit()}
+  const r=screen.getBoundingClientRect();
+  const it=e.target.closest("[data-dbl]");const bg=e.target.closest("[data-bg]");
+  let items=null,where=null;
+  if(it&&it.dataset.dbl!=="dlg"){
+    where=it.dataset.dbl;
+    if(where==="desk"&&it.dataset.k.startsWith("app:")){items=[{label:"Åpne",a:"app",app:it.dataset.k.slice(4)}];ui.dsel=it.dataset.k}
+    else{
+      const id=where==="ex"?+it.dataset.id:+it.dataset.k.slice(2);
+      const inTrash=parentOf(id)===S.trash;
+      if(where==="ex")S.ex.sel=id;else ui.dsel="f:"+id;
+      items=inTrash?[{label:L.restore,a:"restoreSel",id}]:[{label:"Åpne",a:"open",id},{sep:1},{label:L.rename,a:where==="desk"?"renameDesk":"renameSel",id,kb:MAC?"":"F2"},{label:L.del,a:"delSel",id,kb:MAC?"⌘⌫":"Del"}];
+    }
+  }else if(bg){
+    where=bg.dataset.bg;
+    const nf=MAC?[{label:"Ny mappe",a:"mkdir"}]:[{label:"Ny",sub:[{label:"Mappe",a:"mkdir"},{sep:1},{label:"Microsoft Word-dokument",a:"mkdoc"}]}];
+    items=where==="ex"&&findN(S.ex.cwd)?.trash?[{label:"Papirkurven",a:"nop",dis:true}]:[...nf,{sep:1},{label:"Vis",a:"nop",dis:true},{label:"Sorter etter",a:"nop",dis:true}];
+  }
+  if(!items){ui.ctx=null;renderAll();return}
+  let x=e.clientX-r.left,y=e.clientY-r.top;x=Math.min(x,r.width-240);y=Math.min(y,r.height-items.length*30-20);
+  ui.start=false;ui.spot=false;ui.menu=null;ui.newmenu=false;
+  ui.ctx={x,y,items:items.map(i=>i.app?{...i,a:"app"}:i),where};
+  renderAll();
+  if(items.some(i=>i.app)){/* desktop app shortcut: set data-app on button */const b=layer.querySelector(".ctx .ci");if(b)b.dataset.app=items[0].app}
+});
+
+/* inputs */
+screen.addEventListener("input",e=>{
+  const t=e.target;
+  if(t.id==="ren"){ui.editVal=t.value;return}
+  if(t.id==="wpage"){S.wd.html=t.innerHTML;const was=S.wd.dirty;S.wd.dirty=true;const wc=document.getElementById("wcount");if(wc)wc.textContent=textOf(S.wd.html).split(/\s+/).filter(Boolean).length+" ord";
+    if(!was){const tt=document.getElementById("wtitle");if(tt)tt.innerHTML=wdTitle()}clearTimeout(inputT);inputT=setTimeout(()=>{persist();check()},500);return}
+  const m=t.dataset.model;if(!m)return;
+  if(m==="dname"){ui.dlg.name=t.value;ui.dlg.err="";return}
+  const pos=t.selectionStart;
+  if(m==="exq")S.ex.q=t.value,S.ex.sel=null;
+  if(m==="startq")ui.startQ=t.value;
+  if(m==="spotq")ui.spotQ=t.value;
+  ui.focus={id:t.id,s:pos};renderAll();
+});
+let inputT;
+screen.addEventListener("mousedown",e=>{const f=e.target.closest("[data-fmt]");if(f){e.preventDefault();document.execCommand(f.dataset.fmt);const pg=document.getElementById("wpage");if(pg){S.wd.html=pg.innerHTML;S.wd.dirty=true}}});
+
+/* focus + drag */
+let drag=null;
+screen.addEventListener("pointerdown",e=>{
+  const w=e.target.closest("[data-win]");
+  if(w){const k=w.dataset.win;if(S.front!==k){S.front=k;layer.querySelectorAll("[data-win]").forEach(x=>x.classList.toggle("front",x.dataset.win===k));
+      if(MAC){const mb=layer.querySelector(".menubar");if(mb){const tmp=document.createElement("div");tmp.innerHTML=menubarHTML();mb.replaceWith(tmp.firstElementChild)}}
+      else{const tb=layer.querySelector(".taskbar");if(tb){const tmp=document.createElement("div");tmp.innerHTML=taskbarHTML();tb.replaceWith(tmp.firstElementChild)}}}}
+  const h=e.target.closest("[data-drag]");
+  if(h&&!e.target.closest("button,input")&&e.button===0){const k=h.dataset.drag;if(S[k].max)return;
+    const r=screen.getBoundingClientRect();drag={k,el:h.closest("[data-win]"),sx:e.clientX,sy:e.clientY,ox:S[k].x,oy:S[k].y,W:r.width,H:r.height};h.setPointerCapture(e.pointerId)}
+});
+screen.addEventListener("pointermove",e=>{if(!drag)return;const w=S[drag.k];
+  w.x=Math.round(Math.max(-(w.w-100),Math.min(drag.W-100,drag.ox+e.clientX-drag.sx)));
+  w.y=Math.round(Math.max(MAC?26:0,Math.min(drag.H-90,drag.oy+e.clientY-drag.sy)));
+  drag.el.style.left=w.x+"px";drag.el.style.top=w.y+"px"});
+screen.addEventListener("pointerup",()=>{if(drag){drag=null;persist()}});
+screen.addEventListener("dblclick",e=>{const h=e.target.closest("[data-drag]");if(h&&!e.target.closest("button,input")){const k=h.dataset.drag;S[k].max=!S[k].max;renderAll()}});
+
+/* keyboard */
+document.addEventListener("keydown",e=>{
+  const t=e.target;
+  if(t.id==="ren"){if(e.key==="Enter"){e.preventDefault();if(commitEdit()){renderAll();check()}}else if(e.key==="Escape"){ui.edit=null;renderAll()}return}
+  if(t.id==="dname"&&e.key==="Enter"){e.preventDefault();act("dok",null);return}
+  if((t.id==="startq"||t.id==="spotq")&&e.key==="Enter"){e.preventDefault();const f=layer.querySelector(".sres button.first");if(f)f.click();return}
+  if(t.id==="exq"&&e.key==="Escape"){S.ex.q="";renderAll();return}
+  const mod=MAC?(e.metaKey||e.ctrlKey):e.ctrlKey;
+  const k=e.key.toLowerCase();
+  if(mod&&k==="s"){e.preventDefault();
+    if(S.wd.open&&!S.wd.min&&frontOf()==="wd"&&!ui.dlg&&!ui.ask){if(e.shiftKey){openSave();renderAll()}else quickSave(true)}
+    else toast(`${MAC?"⌘ Cmd":"Ctrl"} + S lagrer i programmer som Word. Klikk i Word-vinduet først.`);return}
+  if(e.key==="Escape"){if(ui.dlg)ui.dlg=null;else if(ui.ask)ui.ask=null;ui.start=false;ui.spot=false;ui.menu=null;ui.ctx=null;ui.newmenu=false;ui.bs=false;renderAll();return}
+  const typing=t.isContentEditable||t.tagName==="INPUT";if(typing)return;
+  if(!screen.contains(t)&&t!==document.body)return;
+  if(S.ex.open&&!S.ex.min&&frontOf()==="ex"&&S.ex.sel&&!ui.dlg){
+    if(!MAC&&e.key==="F2"){e.preventDefault();act("renameSel",null);return}
+    if(MAC&&e.key==="Enter"){e.preventDefault();act("renameSel",null);return}
+    if(!MAC&&e.key==="Enter"){e.preventDefault();act("open",null);return}
+    if(MAC&&mod&&k==="o"){e.preventDefault();act("open",null);return}
+    if((!MAC&&e.key==="Delete")||(MAC&&mod&&e.key==="Backspace")){e.preventDefault();act("delSel",null);return}
+  }
+  if(ui.dsel&&ui.dsel.startsWith("f:")&&!ui.dlg){const id=+ui.dsel.slice(2);
+    if((!MAC&&e.key==="F2")||(MAC&&e.key==="Enter")){e.preventDefault();startRename(id,"desk");renderAll()}}
+});
+
+/* reference tables */
+const KEYS=MAC?[["Lagre","⌘ + S"],["Lagre som","⇧ + ⌘ + S"],["Angre","⌘ + Z"],["Kopier / lim inn","⌘ + C / ⌘ + V"],["Ny mappe i Finder","⇧ + ⌘ + N"],["Endre navn","Enter"],["Søk (Spotlight)","⌘ + Mellomrom"],["Bytt program","⌘ + Tab"],["Lukk vindu","⌘ + W"]]
+ :[["Lagre","Ctrl + S"],["Lagre som","F12"],["Angre","Ctrl + Z"],["Kopier / lim inn","Ctrl + C / Ctrl + V"],["Ny mappe i Filutforsker","Ctrl + Shift + N"],["Gi nytt navn","F2"],["Søk","Windows-tasten + S"],["Bytt program","Alt + Tab"],["Lukk vindu","Alt + F4"]];
+
+applyLang();
+ui.dlg=null;renderAll();renderPanel();
+screen.addEventListener("pointerdown",e=>{if(e.target.closest("input,[contenteditable]"))return;setTimeout(()=>{if(!screen.contains(document.activeElement))screen.focus({preventScroll:true})},0)});
+</script>
+
+</body>
+</html>
